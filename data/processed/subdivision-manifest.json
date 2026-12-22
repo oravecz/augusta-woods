@@ -1,0 +1,5456 @@
+{
+  "project": "augusta-woods",
+  "generatedAt": "2026-12-21T18:34:16.361Z",
+  "boundsWgs84": {
+    "minLon": -82.9432,
+    "minLat": 40.148488,
+    "maxLon": -82.9308,
+    "maxLat": 40.15226
+  },
+  "centerWgs84": [
+    -82.937,
+    40.150374
+  ],
+  "extentMeters": {
+    "widthX": 1056.56,
+    "depthZ": 418.83
+  },
+  "coordinateConvention": {
+    "axes": "+X = East, +Y = Elevation, -Z = North",
+    "units": "meters",
+    "sourceCrs": "EPSG:3734 (NAD83 / Ohio North ftUS) -> EPSG:4326 -> Local Tangent",
+    "metersPerDegLon": 85206.2453,
+    "metersPerDegLat": 111037.5237
+  },
+  "dem": {
+    "source": "USGS 3DEP Bare-Earth DEM (Float32)",
+    "rawTiff": "data/raw/dem_3dep_f32.tif",
+    "binaryFloat32": "data/processed/dem_heightmap_f32.bin",
+    "width": 1280,
+    "height": 507,
+    "minElevation": 250.61,
+    "maxElevation": 275.069,
+    "meanElevation": 261.557,
+    "reliefMeters": 24.459
+  },
+  "summary": {
+    "counts": {
+      "subdivisions": 2,
+      "parcels": 218,
+      "augustaWoodsParcels": 45,
+      "addresses": 180,
+      "streets": 20,
+      "buildings": 130,
+      "contours2ft": 233
+    },
+    "detectedParcelPropertyKeys": [
+      "OBJECTID",
+      "PARCEL_NO",
+      "SPLITDATE",
+      "SUB_NAME",
+      "CONDO",
+      "MAPSHEET",
+      "SUBPARCEL",
+      "NGHBRHDCD",
+      "MAILNAME1",
+      "MAILNAME2",
+      "MAILADDR1",
+      "MAILADDR2",
+      "OWNER1",
+      "OWNER2",
+      "ADDR1",
+      "ADDR2",
+      "TAXDIST",
+      "LEGAL",
+      "CLASS",
+      "ACRES",
+      "MARKET_LAN",
+      "MARKET_IMP",
+      "MARKET_TOT",
+      "TAXABLE_LA",
+      "TAXABLE_IM",
+      "TAXABLE_TO",
+      "CAUV",
+      "ANNUALTAX",
+      "YRBUILT",
+      "YRREMOD",
+      "ROOMS_TOT",
+      "BDROOMS",
+      "FAMROOMS",
+      "DINROOMS",
+      "HAFBATHS",
+      "FULBATHS",
+      "GRADE",
+      "GRADEADJS",
+      "STORYHGT",
+      "AIRCOND",
+      "FIREPL_STA",
+      "HEATING",
+      "SALE_DATE",
+      "SALE_AMNT",
+      "SQFT",
+      "BASEMENT",
+      "ATTIC",
+      "SCHOOL",
+      "TWP_NAME",
+      "MUN_NAME",
+      "SHAPE_Length",
+      "SHAPE_Area"
+    ],
+    "augustaWoodsYearBuiltHistogram": {
+      "1985": 1,
+      "1988": 1,
+      "2000": 10,
+      "2001": 14,
+      "2002": 4,
+      "2003": 6,
+      "2004": 3,
+      "2005": 3,
+      "2006": 1,
+      "2015": 1,
+      "UNBUILT": 1
+    }
+  },
+  "subdivisions": [
+    {
+      "objectId": 95,
+      "name": "AUGUSTA WOODS 2",
+      "recordedDate": 20010828,
+      "lotCount": 15,
+      "platBook": "C2",
+      "platPage": 586,
+      "centroidXZ": [
+        -185.24,
+        -114.832
+      ]
+    },
+    {
+      "objectId": 2547,
+      "name": "AUGUSTA WOODS",
+      "recordedDate": 20000412,
+      "lotCount": 32,
+      "platBook": "C2",
+      "platPage": 351,
+      "centroidXZ": [
+        162.918,
+        25.105
+      ]
+    }
+  ],
+  "parcels": [
+    {
+      "objectId": 9680,
+      "parcelNo": "31732408091000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5353 AINSLEY DR",
+      "yearBuilt": 1997,
+      "yearRemodeled": 2014,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2296,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        441.671,
+        -218.703
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 9681,
+      "parcelNo": "31732408092000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5369 AINSLEY DR",
+      "yearBuilt": 1998,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2868,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        465.629,
+        -234.34
+      ],
+      "ringVertexCount": 15
+    },
+    {
+      "objectId": 9769,
+      "parcelNo": "31733102001000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7455 FRASIER RD",
+      "yearBuilt": 1996,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3643,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        203.999,
+        -100.501
+      ],
+      "ringVertexCount": 16
+    },
+    {
+      "objectId": 9770,
+      "parcelNo": "31733102004000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5218 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": 2001,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3485,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        293.022,
+        -66.208
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 9771,
+      "parcelNo": "31733102014000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5380 AINSLEY DR",
+      "yearBuilt": 1996,
+      "yearRemodeled": 2017,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2600,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        502.302,
+        -180.706
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 9833,
+      "parcelNo": "31733102033000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7550 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 1,
+      "sqft": 2227,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        255.334,
+        84.792
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 9834,
+      "parcelNo": "31733102039000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7638 FRASIER RD",
+      "yearBuilt": 2002,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 4004,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        432.323,
+        67.665
+      ],
+      "ringVertexCount": 22
+    },
+    {
+      "objectId": 9835,
+      "parcelNo": "31733102043000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7611 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2892,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        379.316,
+        10.244
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 9836,
+      "parcelNo": "31733102045000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7579 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2902,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        315.447,
+        -14.619
+      ],
+      "ringVertexCount": 7
+    },
+    {
+      "objectId": 9837,
+      "parcelNo": "31733102046000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7563 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3263,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        283.933,
+        -11.477
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 9838,
+      "parcelNo": "31733103001008",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "POLARIS PKWY",
+      "yearBuilt": null,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": null,
+      "sqft": null,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        565.362,
+        229.232
+      ],
+      "ringVertexCount": 53
+    },
+    {
+      "objectId": 9900,
+      "parcelNo": "31733201003000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4884 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 2300,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -143.914,
+        -201.08
+      ],
+      "ringVertexCount": 15
+    },
+    {
+      "objectId": 9901,
+      "parcelNo": "31733201004000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4872 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 3288,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -176.918,
+        -196.747
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 9902,
+      "parcelNo": "31733201014000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "AFRICA RD",
+      "yearBuilt": null,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": null,
+      "sqft": null,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -262.374,
+        12.754
+      ],
+      "ringVertexCount": 22
+    },
+    {
+      "objectId": 9903,
+      "parcelNo": "31733201014013",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7506 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3505,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        173.895,
+        28.731
+      ],
+      "ringVertexCount": 12
+    },
+    {
+      "objectId": 9937,
+      "parcelNo": "31733201014014",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7522 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3187,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        189.754,
+        68.428
+      ],
+      "ringVertexCount": 19
+    },
+    {
+      "objectId": 9938,
+      "parcelNo": "31733202001505",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7591 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 9939,
+      "parcelNo": "31733202001509",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7582 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 9940,
+      "parcelNo": "31733202001510",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7588 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1134,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 9941,
+      "parcelNo": "31733202001515",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7621 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": 2020,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9942,
+      "parcelNo": "31733202001516",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7625 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9943,
+      "parcelNo": "31733202001517",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7627 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9944,
+      "parcelNo": "31733202001518",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7637 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9945,
+      "parcelNo": "31733202001523",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7653 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9946,
+      "parcelNo": "31733202001533",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7758 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1134,
+      "basement": null,
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9947,
+      "parcelNo": "31733202001540",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7610 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 9982,
+      "parcelNo": "31733202017501",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "369 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9983,
+      "parcelNo": "31733202017502",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "371 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1350,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9984,
+      "parcelNo": "31733202017503",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "373 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1392,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9985,
+      "parcelNo": "31733202017506",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "379 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1350,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9986,
+      "parcelNo": "31733202017507",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "381 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1392,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9987,
+      "parcelNo": "31733202017508",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "383 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9988,
+      "parcelNo": "31733202017509",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "370 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 1,
+      "sqft": 1534,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 9989,
+      "parcelNo": "31733202017513",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "384 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 1.5,
+      "sqft": 1760,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 10000,
+      "parcelNo": "31732408093001",
+      "subName": "HIGHLAND LAKES EAST SEC 9",
+      "isAugustaWoods": false,
+      "address": "5401 AINSLEY DR",
+      "yearBuilt": 1998,
+      "yearRemodeled": null,
+      "splitDate": 19970826,
+      "storyHeight": 2,
+      "sqft": 2867,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        521.266,
+        -235.298
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 10014,
+      "parcelNo": "31733202017529",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "385 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -332.058,
+        152.562
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 10015,
+      "parcelNo": "31733202017531",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "389 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 2,
+      "sqft": 1392,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -332.058,
+        152.562
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 10016,
+      "parcelNo": "31733202017532",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "391 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -332.058,
+        152.562
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 10017,
+      "parcelNo": "31733202017533",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "416 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 1,
+      "sqft": 1534,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -436.701,
+        130.395
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 10018,
+      "parcelNo": "31733202017534",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "420 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -436.701,
+        130.395
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 10019,
+      "parcelNo": "31733202017536",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "428 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 1,
+      "sqft": 1582,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -436.701,
+        130.395
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 10020,
+      "parcelNo": "31733202017537",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "393 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -355.357,
+        139.145
+      ],
+      "ringVertexCount": 100
+    },
+    {
+      "objectId": 10021,
+      "parcelNo": "31733202017538",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "395 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -355.357,
+        139.145
+      ],
+      "ringVertexCount": 100
+    },
+    {
+      "objectId": 10022,
+      "parcelNo": "31733202017539",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "397 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -355.357,
+        139.145
+      ],
+      "ringVertexCount": 100
+    },
+    {
+      "objectId": 10034,
+      "parcelNo": "31733202017540",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "413 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -433.858,
+        146.441
+      ],
+      "ringVertexCount": 33
+    },
+    {
+      "objectId": 10038,
+      "parcelNo": "31733202017556",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 6TH AMEND",
+      "isAugustaWoods": false,
+      "address": "427 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20090416,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -470.34,
+        148.924
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 10039,
+      "parcelNo": "31733202017557",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 7TH AMEND",
+      "isAugustaWoods": false,
+      "address": "437 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20090803,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -526.428,
+        137.058
+      ],
+      "ringVertexCount": 97
+    },
+    {
+      "objectId": 10040,
+      "parcelNo": "31733202017560",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 7TH AMEND",
+      "isAugustaWoods": false,
+      "address": "443 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20090803,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -526.428,
+        137.058
+      ],
+      "ringVertexCount": 97
+    },
+    {
+      "objectId": 10085,
+      "parcelNo": "31733101004000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5277 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": 2022,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2753,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        357.242,
+        -156.93
+      ],
+      "ringVertexCount": 16
+    },
+    {
+      "objectId": 10086,
+      "parcelNo": "31733101007000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5215 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2726,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        279.516,
+        -181.281
+      ],
+      "ringVertexCount": 12
+    },
+    {
+      "objectId": 10101,
+      "parcelNo": "31733202017583",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 11TH AMEND",
+      "isAugustaWoods": false,
+      "address": "361 WESTGREEN LN",
+      "yearBuilt": 2010,
+      "yearRemodeled": null,
+      "splitDate": 20110107,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -219.877,
+        151.128
+      ],
+      "ringVertexCount": 58
+    },
+    {
+      "objectId": 10102,
+      "parcelNo": "31733202017584",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 11TH AMEND",
+      "isAugustaWoods": false,
+      "address": "363 WESTGREEN LN",
+      "yearBuilt": 2010,
+      "yearRemodeled": null,
+      "splitDate": 20110107,
+      "storyHeight": 2,
+      "sqft": 1350,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -219.877,
+        151.128
+      ],
+      "ringVertexCount": 58
+    },
+    {
+      "objectId": 10103,
+      "parcelNo": "31733202017586",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 11TH AMEND",
+      "isAugustaWoods": false,
+      "address": "367 WESTGREEN LN",
+      "yearBuilt": 2010,
+      "yearRemodeled": null,
+      "splitDate": 20110107,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -219.877,
+        151.128
+      ],
+      "ringVertexCount": 58
+    },
+    {
+      "objectId": 10116,
+      "parcelNo": "31733101008000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5193 AINSLEY DR",
+      "yearBuilt": 1997,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3161,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        255.683,
+        -151.195
+      ],
+      "ringVertexCount": 7
+    },
+    {
+      "objectId": 10117,
+      "parcelNo": "31733101009000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5167 AINSLEY DR",
+      "yearBuilt": 1997,
+      "yearRemodeled": 2016,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3039,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        209.843,
+        -142.482
+      ],
+      "ringVertexCount": 18
+    },
+    {
+      "objectId": 10118,
+      "parcelNo": "31733102002000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5180 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": 2013,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2731,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        239.715,
+        -68.9
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 10119,
+      "parcelNo": "31733102003000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5200 AINSLEY DR",
+      "yearBuilt": 1996,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2694,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        266.312,
+        -67.557
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 10120,
+      "parcelNo": "31733102005000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5240 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2390,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        318.345,
+        -84.54
+      ],
+      "ringVertexCount": 8
+    },
+    {
+      "objectId": 10121,
+      "parcelNo": "31733102010000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5314 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 1.5,
+      "sqft": 3710,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        448.249,
+        -84.876
+      ],
+      "ringVertexCount": 16
+    },
+    {
+      "objectId": 10122,
+      "parcelNo": "31733102015000",
+      "subName": "HIGHLAND LAKES EAST SEC 9",
+      "isAugustaWoods": false,
+      "address": "5404 AINSLEY DR",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 19970826,
+      "storyHeight": 2,
+      "sqft": 2796,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        536.905,
+        -157.739
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 10124,
+      "parcelNo": "31733102035000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7582 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 1,
+      "sqft": 2518,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        315.645,
+        87.81
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 10125,
+      "parcelNo": "31733102038000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7628 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2900,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        404.622,
+        66.107
+      ],
+      "ringVertexCount": 21
+    },
+    {
+      "objectId": 10126,
+      "parcelNo": "31733102041000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7639 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 4142,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        433.382,
+        11.225
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10162,
+      "parcelNo": "31733203013000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7483 AUGUSTA WOODS TER",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3366,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -54.209,
+        -77.37
+      ],
+      "ringVertexCount": 32
+    },
+    {
+      "objectId": 10179,
+      "parcelNo": "31733102044000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7595 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2920,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        347.466,
+        -8.347
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 10180,
+      "parcelNo": "31733102048000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7505 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": 2015,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3185,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        209.191,
+        -2.559
+      ],
+      "ringVertexCount": 36
+    },
+    {
+      "objectId": 10346,
+      "parcelNo": "31733201006000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4834 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 2477,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -231.919,
+        -205.152
+      ],
+      "ringVertexCount": 12
+    },
+    {
+      "objectId": 10347,
+      "parcelNo": "31733201007000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4822 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 2771,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -262.426,
+        -208.219
+      ],
+      "ringVertexCount": 15
+    },
+    {
+      "objectId": 10349,
+      "parcelNo": "31733201014003",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4832 AUGUSTA WOODS CT",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2546,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -180.157,
+        62.289
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 10350,
+      "parcelNo": "31733201014004",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4858 AUGUSTA WOODS CT",
+      "yearBuilt": 2005,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2994,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -138.8,
+        50.056
+      ],
+      "ringVertexCount": 9
+    },
+    {
+      "objectId": 10351,
+      "parcelNo": "31733201014005",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4882 AUGUSTA WOODS CT",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3456,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -107.804,
+        38.179
+      ],
+      "ringVertexCount": 22
+    },
+    {
+      "objectId": 10352,
+      "parcelNo": "31733201014010",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4863 AUGUSTA WOODS CT",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3232,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -133.471,
+        -0.405
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 10353,
+      "parcelNo": "31733201023000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7378 FRASIER RD",
+      "yearBuilt": 1997,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2901,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        162.08,
+        -207.053
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 10355,
+      "parcelNo": "31733202001502",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7583 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 10356,
+      "parcelNo": "31733202001504",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7589 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1481,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 10357,
+      "parcelNo": "31733202001513",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7605 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10358,
+      "parcelNo": "31733202001520",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7643 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10359,
+      "parcelNo": "31733202001521",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7645 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10360,
+      "parcelNo": "31733202001526",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7776 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10361,
+      "parcelNo": "31733202001527",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7778 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10362,
+      "parcelNo": "31733202001528",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7764 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1134,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10363,
+      "parcelNo": "31733202001530",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7770 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1225,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10364,
+      "parcelNo": "31733202001535",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7762 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1134,
+      "basement": null,
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10365,
+      "parcelNo": "31733202001536",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7746 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10377,
+      "parcelNo": "31733202001539",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7754 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10378,
+      "parcelNo": "31733202001543",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7628 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 10404,
+      "parcelNo": "31733202006000",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "4666 SHARELANE",
+      "yearBuilt": 1977,
+      "yearRemodeled": null,
+      "splitDate": 88888888,
+      "storyHeight": 2,
+      "sqft": 3200,
+      "basement": null,
+      "grade": "C",
+      "centroidXZ": [
+        -557.075,
+        -38.982
+      ],
+      "ringVertexCount": 10
+    },
+    {
+      "objectId": 10405,
+      "parcelNo": "31733202007000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4690 SHARELANE",
+      "yearBuilt": 1973,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 2,
+      "sqft": 2032,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -472.482,
+        -71.124
+      ],
+      "ringVertexCount": 21
+    },
+    {
+      "objectId": 10406,
+      "parcelNo": "31733202008000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "7662 AFRICA RD",
+      "yearBuilt": 1970,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 2,
+      "sqft": 2128,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -404.297,
+        -108.745
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 10407,
+      "parcelNo": "31733202016000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "7740 AFRICA RD",
+      "yearBuilt": 1962,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 1,
+      "sqft": 1456,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -289.135,
+        57.072
+      ],
+      "ringVertexCount": 9
+    },
+    {
+      "objectId": 10408,
+      "parcelNo": "31733202017515",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "392 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1472,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 10410,
+      "parcelNo": "31733202017530",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "387 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 2,
+      "sqft": 1350,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -332.058,
+        152.562
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 10411,
+      "parcelNo": "31733202017541",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "415 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 2,
+      "sqft": 1350,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -433.858,
+        146.441
+      ],
+      "ringVertexCount": 33
+    },
+    {
+      "objectId": 10412,
+      "parcelNo": "31733202017542",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "417 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 2,
+      "sqft": 1392,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -433.858,
+        146.441
+      ],
+      "ringVertexCount": 33
+    },
+    {
+      "objectId": 10413,
+      "parcelNo": "31733202017544",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 4TH AMEND",
+      "isAugustaWoods": false,
+      "address": "400 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": 2014,
+      "splitDate": 20080515,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -393.776,
+        127.315
+      ],
+      "ringVertexCount": 25
+    },
+    {
+      "objectId": 10414,
+      "parcelNo": "31733202017548",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 5TH AMEND",
+      "isAugustaWoods": false,
+      "address": "401 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20081210,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -400.16,
+        151.752
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 10415,
+      "parcelNo": "31733202017549",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 5TH AMEND",
+      "isAugustaWoods": false,
+      "address": "403 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20081210,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -400.16,
+        151.752
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 10416,
+      "parcelNo": "31733202017555",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 6TH AMEND",
+      "isAugustaWoods": false,
+      "address": "425 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20090416,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -470.34,
+        148.924
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 10449,
+      "parcelNo": "31733202017566",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 9TH AMEND",
+      "isAugustaWoods": false,
+      "address": "436 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20091001,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -524.114,
+        131.751
+      ],
+      "ringVertexCount": 96
+    },
+    {
+      "objectId": 10450,
+      "parcelNo": "31733202017568",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 9TH AMEND",
+      "isAugustaWoods": false,
+      "address": "444 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20091001,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -524.114,
+        131.751
+      ],
+      "ringVertexCount": 96
+    },
+    {
+      "objectId": 10530,
+      "parcelNo": "31733203004000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7566 AUGUSTA WOODS TER",
+      "yearBuilt": 2002,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3602,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -273.757,
+        -109.095
+      ],
+      "ringVertexCount": 22
+    },
+    {
+      "objectId": 10531,
+      "parcelNo": "31733203006000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7560 AUGUSTA WOODS TER",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3114,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -218.782,
+        -150.734
+      ],
+      "ringVertexCount": 9
+    },
+    {
+      "objectId": 10532,
+      "parcelNo": "31733203011000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7475 AUGUSTA WOODS TER",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3408,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -50.441,
+        -110.938
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 10533,
+      "parcelNo": "31733203012000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7479 AUGUSTA WOODS TER",
+      "yearBuilt": 2002,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3854,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -12.315,
+        -108.969
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 10659,
+      "parcelNo": "31732310005000",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "FRASIER RD",
+      "yearBuilt": null,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": null,
+      "sqft": null,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        54.322,
+        -195.133
+      ],
+      "ringVertexCount": 40
+    },
+    {
+      "objectId": 10791,
+      "parcelNo": "31732308009000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "AFRICA RD",
+      "yearBuilt": null,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": null,
+      "sqft": null,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -437.917,
+        -269.143
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 10935,
+      "parcelNo": "31732408090000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7361 FRASIER RD",
+      "yearBuilt": 1996,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2762,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        243.582,
+        -224.155
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 10936,
+      "parcelNo": "31732408093000",
+      "subName": "HIGHLAND LAKES EAST SEC 9",
+      "isAugustaWoods": false,
+      "address": "5383 AINSLEY DR",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19970826,
+      "storyHeight": 2,
+      "sqft": 3210,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        497.902,
+        -224.882
+      ],
+      "ringVertexCount": 12
+    },
+    {
+      "objectId": 11056,
+      "parcelNo": "31733101001000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5335 AINSLEY DR",
+      "yearBuilt": 1998,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2578,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        405.411,
+        -213.016
+      ],
+      "ringVertexCount": 9
+    },
+    {
+      "objectId": 11057,
+      "parcelNo": "31733102008000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5292 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2521,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        393.564,
+        -96.867
+      ],
+      "ringVertexCount": 30
+    },
+    {
+      "objectId": 11058,
+      "parcelNo": "31733102009000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5306 AINSLEY DR",
+      "yearBuilt": 1994,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2857,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        422.368,
+        -79.773
+      ],
+      "ringVertexCount": 18
+    },
+    {
+      "objectId": 11059,
+      "parcelNo": "31733102011000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5320 AINSLEY DR",
+      "yearBuilt": 1994,
+      "yearRemodeled": 2012,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3850,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        440.083,
+        -124.679
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 11156,
+      "parcelNo": "31733102032000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7534 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3236,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        228.652,
+        62.332
+      ],
+      "ringVertexCount": 11
+    },
+    {
+      "objectId": 11157,
+      "parcelNo": "31733102034000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7566 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2955,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        288.048,
+        81.832
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 11158,
+      "parcelNo": "31733102036000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7598 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": 2015,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2723,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        343.111,
+        92.471
+      ],
+      "ringVertexCount": 7
+    },
+    {
+      "objectId": 11159,
+      "parcelNo": "31733102037000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7614 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3665,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        381.965,
+        60.807
+      ],
+      "ringVertexCount": 15
+    },
+    {
+      "objectId": 11160,
+      "parcelNo": "31733102040000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7646 FRASIER RD",
+      "yearBuilt": 2002,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3195,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        437.919,
+        40.292
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 11161,
+      "parcelNo": "31733102042000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7627 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": 2007,
+      "splitDate": 20000412,
+      "storyHeight": 1,
+      "sqft": 2079,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        401.343,
+        9.472
+      ],
+      "ringVertexCount": 22
+    },
+    {
+      "objectId": 11238,
+      "parcelNo": "31733101002000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5317 AINSLEY DR",
+      "yearBuilt": 1994,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 1,
+      "sqft": 2459,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        398.903,
+        -184.691
+      ],
+      "ringVertexCount": 16
+    },
+    {
+      "objectId": 11239,
+      "parcelNo": "31733101003000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5299 AINSLEY DR",
+      "yearBuilt": 1994,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2528,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        376.195,
+        -173.468
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 11240,
+      "parcelNo": "31733101005000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5255 AINSLEY DR",
+      "yearBuilt": 1994,
+      "yearRemodeled": 2013,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3499,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        332.016,
+        -153.698
+      ],
+      "ringVertexCount": 16
+    },
+    {
+      "objectId": 11241,
+      "parcelNo": "31733101006000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5233 AINSLEY DR",
+      "yearBuilt": 1994,
+      "yearRemodeled": 2017,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3564,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        309.557,
+        -179.542
+      ],
+      "ringVertexCount": 12
+    },
+    {
+      "objectId": 11242,
+      "parcelNo": "31733101010000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7373 FRASIER RD",
+      "yearBuilt": 1996,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2829,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        246.227,
+        -194.211
+      ],
+      "ringVertexCount": 7
+    },
+    {
+      "objectId": 11243,
+      "parcelNo": "31733102006000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5258 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2912,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        340.672,
+        -76.057
+      ],
+      "ringVertexCount": 8
+    },
+    {
+      "objectId": 11244,
+      "parcelNo": "31733102007000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5276 AINSLEY DR",
+      "yearBuilt": 1996,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 3338,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        371.409,
+        -92.395
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 11245,
+      "parcelNo": "31733102012000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5332 AINSLEY DR",
+      "yearBuilt": 1996,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2508,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        455.347,
+        -140.079
+      ],
+      "ringVertexCount": 11
+    },
+    {
+      "objectId": 11246,
+      "parcelNo": "31733102013000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "5356 AINSLEY DR",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 1,
+      "sqft": 2552,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        480.552,
+        -164.161
+      ],
+      "ringVertexCount": 15
+    },
+    {
+      "objectId": 11249,
+      "parcelNo": "31733102047000",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7547 FRASIER RD",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3823,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        254.393,
+        -12.971
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 11284,
+      "parcelNo": "31733201002000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4904 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": 2015,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 2558,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -129.994,
+        -224.89
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 11285,
+      "parcelNo": "31733201005000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4856 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 2652,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -205.073,
+        -197.985
+      ],
+      "ringVertexCount": 11
+    },
+    {
+      "objectId": 11318,
+      "parcelNo": "31733201009000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4810 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 3660,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -296.873,
+        -247.48
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 11320,
+      "parcelNo": "31733201014001",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4914 AUGUSTA WOODS CT",
+      "yearBuilt": 1988,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 5552,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -7.629,
+        22.824
+      ],
+      "ringVertexCount": 31
+    },
+    {
+      "objectId": 11321,
+      "parcelNo": "31733201014007",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4918 AUGUSTA WOODS CT",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3050,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -54.331,
+        -4.3
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11322,
+      "parcelNo": "31733201014008",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4907 AUGUSTA WOODS CT",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 1,
+      "sqft": 3872,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -81.354,
+        -16.197
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 11323,
+      "parcelNo": "31733201014012",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7494 FRASIER RD",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3217,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        156.003,
+        -0.731
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 11324,
+      "parcelNo": "31733201015000",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "238 POLARIS PKWY",
+      "yearBuilt": 1956,
+      "yearRemodeled": null,
+      "splitDate": 88888888,
+      "storyHeight": 1,
+      "sqft": 1750,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        293.657,
+        188.924
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 11325,
+      "parcelNo": "31733201018000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7464 FRASIER RD",
+      "yearBuilt": 1997,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2789,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        153.883,
+        -59.118
+      ],
+      "ringVertexCount": 7
+    },
+    {
+      "objectId": 11326,
+      "parcelNo": "31733201020000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7436 FRASIER RD",
+      "yearBuilt": 1994,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2746,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        157.911,
+        -111.043
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 11327,
+      "parcelNo": "31733201021000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7420 FRASIER RD",
+      "yearBuilt": 1997,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2751,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        160.551,
+        -140.095
+      ],
+      "ringVertexCount": 8
+    },
+    {
+      "objectId": 11328,
+      "parcelNo": "31733202001500",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7577 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11366,
+      "parcelNo": "31733201008000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 1",
+      "isAugustaWoods": false,
+      "address": "4816 ST ANDREWS CIR",
+      "yearBuilt": 1990,
+      "yearRemodeled": null,
+      "splitDate": 19891128,
+      "storyHeight": 2,
+      "sqft": 2392,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -288.826,
+        -218.326
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11368,
+      "parcelNo": "31733201014002",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4802 AUGUSTA WOODS CT",
+      "yearBuilt": 2005,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2574,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -241.184,
+        38.15
+      ],
+      "ringVertexCount": 24
+    },
+    {
+      "objectId": 11369,
+      "parcelNo": "31733201014006",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4900 AUGUSTA WOODS CT",
+      "yearBuilt": 2000,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2427,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -76.887,
+        41.485
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 11370,
+      "parcelNo": "31733201014009",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "4889 AUGUSTA WOODS CT",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 2954,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -107.984,
+        -5.513
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11371,
+      "parcelNo": "31733201014011",
+      "subName": "AUGUSTA WOODS",
+      "isAugustaWoods": true,
+      "address": "7478 FRASIER RD",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20000412,
+      "storyHeight": 2,
+      "sqft": 3544,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        143.36,
+        -33.611
+      ],
+      "ringVertexCount": 8
+    },
+    {
+      "objectId": 11373,
+      "parcelNo": "31733201019000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7450 FRASIER RD",
+      "yearBuilt": 1994,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2528,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        156.714,
+        -85.201
+      ],
+      "ringVertexCount": 5
+    },
+    {
+      "objectId": 11374,
+      "parcelNo": "31733201022000",
+      "subName": "HIGHLAND LAKES SOUTH SEC 2",
+      "isAugustaWoods": false,
+      "address": "7394 FRASIER RD",
+      "yearBuilt": 1997,
+      "yearRemodeled": null,
+      "splitDate": 19920309,
+      "storyHeight": 2,
+      "sqft": 2876,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        164.438,
+        -179.894
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 11375,
+      "parcelNo": "31733202001503",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7585 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1134,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11376,
+      "parcelNo": "31733202001519",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7639 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11377,
+      "parcelNo": "31733202001522",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7651 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11378,
+      "parcelNo": "31733202001524",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7665 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11379,
+      "parcelNo": "31733202001531",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7772 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11380,
+      "parcelNo": "31733202001532",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7756 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11381,
+      "parcelNo": "31733202001534",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7760 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11382,
+      "parcelNo": "31733202001537",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7748 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11383,
+      "parcelNo": "31733202001538",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7752 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11399,
+      "parcelNo": "31733202010000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4685 INDIAN CT",
+      "yearBuilt": 1995,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 2,
+      "sqft": 2526,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -418.621,
+        -12.368
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11400,
+      "parcelNo": "31733202012000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4650 INDIAN CT",
+      "yearBuilt": 1962,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 1,
+      "sqft": 2266,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -469.001,
+        23.736
+      ],
+      "ringVertexCount": 25
+    },
+    {
+      "objectId": 11401,
+      "parcelNo": "31733202015000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "7720 AFRICA RD",
+      "yearBuilt": 1962,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 2,
+      "sqft": 2928,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -335.655,
+        -9.467
+      ],
+      "ringVertexCount": 30
+    },
+    {
+      "objectId": 11402,
+      "parcelNo": "31733202017504",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "375 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11403,
+      "parcelNo": "31733202017505",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "377 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": 2015,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11404,
+      "parcelNo": "31733202017511",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "376 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11410,
+      "parcelNo": "31733202017512",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "380 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 1,
+      "sqft": 1534,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11411,
+      "parcelNo": "31733202017514",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "388 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1472,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11412,
+      "parcelNo": "31733202017516",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "396 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 1.5,
+      "sqft": 1760,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11416,
+      "parcelNo": "31733202017535",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 2ND AMEND",
+      "isAugustaWoods": false,
+      "address": "424 WESTGREEN LN",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070619,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -436.701,
+        130.395
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 11417,
+      "parcelNo": "31733202017543",
+      "subName": "ESTATES AT POLARIS VILLAGE 3RD CORRECTION",
+      "isAugustaWoods": false,
+      "address": "419 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080409,
+      "storyHeight": 2,
+      "sqft": 1320,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -433.858,
+        146.441
+      ],
+      "ringVertexCount": 33
+    },
+    {
+      "objectId": 11418,
+      "parcelNo": "31733202017546",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 4TH AMEND",
+      "isAugustaWoods": false,
+      "address": "408 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080515,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -393.776,
+        127.315
+      ],
+      "ringVertexCount": 25
+    },
+    {
+      "objectId": 11419,
+      "parcelNo": "31733202017547",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 4TH AMEND",
+      "isAugustaWoods": false,
+      "address": "412 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080515,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -393.776,
+        127.315
+      ],
+      "ringVertexCount": 25
+    },
+    {
+      "objectId": 11420,
+      "parcelNo": "31733202001501",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7579 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1134,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11421,
+      "parcelNo": "31733202001506",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7597 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1481,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11422,
+      "parcelNo": "31733202001507",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7599 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1,
+      "sqft": 1481,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11423,
+      "parcelNo": "31733202001508",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7580 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11424,
+      "parcelNo": "31733202001511",
+      "subName": "VILLAS AT MAPLE CREEK CONDO",
+      "isAugustaWoods": false,
+      "address": "7590 RED MAPLE PL",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20031205,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -577.59,
+        -230.646
+      ],
+      "ringVertexCount": 17
+    },
+    {
+      "objectId": 11425,
+      "parcelNo": "31733202001512",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7603 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11426,
+      "parcelNo": "31733202001514",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7619 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11427,
+      "parcelNo": "31733202001525",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7667 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11428,
+      "parcelNo": "31733202001529",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7766 BLUE JUNIPER DR",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1.5,
+      "sqft": 1665,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11429,
+      "parcelNo": "31733202001541",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7612 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1393,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11447,
+      "parcelNo": "31733202017554",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 6TH AMEND",
+      "isAugustaWoods": false,
+      "address": "423 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20090416,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -470.34,
+        148.924
+      ],
+      "ringVertexCount": 13
+    },
+    {
+      "objectId": 11448,
+      "parcelNo": "31733202017558",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 7TH AMEND",
+      "isAugustaWoods": false,
+      "address": "439 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20090803,
+      "storyHeight": 2,
+      "sqft": 1350,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -526.428,
+        137.058
+      ],
+      "ringVertexCount": 97
+    },
+    {
+      "objectId": 11449,
+      "parcelNo": "31733202017559",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 7TH AMEND",
+      "isAugustaWoods": false,
+      "address": "441 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20090803,
+      "storyHeight": 2,
+      "sqft": 1392,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -526.428,
+        137.058
+      ],
+      "ringVertexCount": 97
+    },
+    {
+      "objectId": 11451,
+      "parcelNo": "31733202017567",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 9TH AMEND",
+      "isAugustaWoods": false,
+      "address": "440 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20091001,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -524.114,
+        131.751
+      ],
+      "ringVertexCount": 96
+    },
+    {
+      "objectId": 11453,
+      "parcelNo": "31733202017585",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 11TH AMEND",
+      "isAugustaWoods": false,
+      "address": "365 WESTGREEN LN",
+      "yearBuilt": 2010,
+      "yearRemodeled": null,
+      "splitDate": 20110107,
+      "storyHeight": 2,
+      "sqft": 1392,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -219.877,
+        151.128
+      ],
+      "ringVertexCount": 58
+    },
+    {
+      "objectId": 11455,
+      "parcelNo": "31733202001542",
+      "subName": "VILLAS AT MAPLE CREEK CONDO 1ST AMEND",
+      "isAugustaWoods": false,
+      "address": "7626 RED MAPLE PL",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20040126,
+      "storyHeight": 1,
+      "sqft": 1336,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -574.364,
+        -56.418
+      ],
+      "ringVertexCount": 23
+    },
+    {
+      "objectId": 11487,
+      "parcelNo": "31733202003000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4685 SHARELANE",
+      "yearBuilt": 1978,
+      "yearRemodeled": 2014,
+      "splitDate": 19590918,
+      "storyHeight": 1.5,
+      "sqft": 2168,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -488.069,
+        -111.577
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 11488,
+      "parcelNo": "31733202004000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "7660 AFRICA RD",
+      "yearBuilt": 1970,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 1,
+      "sqft": 1747,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -430.136,
+        -148.244
+      ],
+      "ringVertexCount": 22
+    },
+    {
+      "objectId": 11489,
+      "parcelNo": "31733202009000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4707 INDIAN CT",
+      "yearBuilt": 1961,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 2,
+      "sqft": 1982,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -375.115,
+        -45.587
+      ],
+      "ringVertexCount": 8
+    },
+    {
+      "objectId": 11490,
+      "parcelNo": "31733202011000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4655 INDIAN CT",
+      "yearBuilt": 1976,
+      "yearRemodeled": 2017,
+      "splitDate": 19590918,
+      "storyHeight": 1.5,
+      "sqft": 2364,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -466.298,
+        -3.792
+      ],
+      "ringVertexCount": 34
+    },
+    {
+      "objectId": 11491,
+      "parcelNo": "31733202013000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4670 INDIAN CT",
+      "yearBuilt": 1964,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 2,
+      "sqft": 2352,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -430.566,
+        26.662
+      ],
+      "ringVertexCount": 24
+    },
+    {
+      "objectId": 11492,
+      "parcelNo": "31733202014000",
+      "subName": "INDIAN RUN ESTATES",
+      "isAugustaWoods": false,
+      "address": "4700 INDIAN CT",
+      "yearBuilt": 1966,
+      "yearRemodeled": null,
+      "splitDate": 19590918,
+      "storyHeight": 1,
+      "sqft": 1450,
+      "basement": "PART",
+      "grade": "C",
+      "centroidXZ": [
+        -374.81,
+        27.303
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 11493,
+      "parcelNo": "31733202017510",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "374 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 2,
+      "sqft": 1623,
+      "basement": "NONE",
+      "grade": "C",
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 11505,
+      "parcelNo": "31733202017545",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 4TH AMEND",
+      "isAugustaWoods": false,
+      "address": "404 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20080515,
+      "storyHeight": 2,
+      "sqft": 1654,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -393.776,
+        127.315
+      ],
+      "ringVertexCount": 25
+    },
+    {
+      "objectId": 11506,
+      "parcelNo": "31733202017550",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 5TH AMEND",
+      "isAugustaWoods": false,
+      "address": "405 WESTGREEN LN",
+      "yearBuilt": 2008,
+      "yearRemodeled": null,
+      "splitDate": 20081210,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -400.16,
+        151.752
+      ],
+      "ringVertexCount": 20
+    },
+    {
+      "objectId": 11507,
+      "parcelNo": "31733202017565",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO 9TH AMEND",
+      "isAugustaWoods": false,
+      "address": "432 WESTGREEN LN",
+      "yearBuilt": 2009,
+      "yearRemodeled": null,
+      "splitDate": 20091001,
+      "storyHeight": 1,
+      "sqft": 1630,
+      "basement": "FULL",
+      "grade": "C",
+      "centroidXZ": [
+        -524.114,
+        131.751
+      ],
+      "ringVertexCount": 96
+    },
+    {
+      "objectId": 11513,
+      "parcelNo": "31733203003000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7572 AUGUSTA WOODS TER",
+      "yearBuilt": 2015,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 1,
+      "sqft": 2966,
+      "basement": "FULL",
+      "grade": "A",
+      "centroidXZ": [
+        -293.01,
+        -85.663
+      ],
+      "ringVertexCount": 6
+    },
+    {
+      "objectId": 11514,
+      "parcelNo": "31733203009000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7504 AUGUSTA WOODS TER",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3923,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -110.987,
+        -100.228
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 11534,
+      "parcelNo": "31733203001000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7604 AUGUSTA WOODS TER",
+      "yearBuilt": 2004,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3550,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -246.694,
+        0.369
+      ],
+      "ringVertexCount": 14
+    },
+    {
+      "objectId": 11535,
+      "parcelNo": "31733203002000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7582 AUGUSTA WOODS TER",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3828,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -238.749,
+        -49.061
+      ],
+      "ringVertexCount": 21
+    },
+    {
+      "objectId": 11536,
+      "parcelNo": "31733203008000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7528 AUGUSTA WOODS TER",
+      "yearBuilt": 1985,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 2779,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -184.886,
+        -99.31
+      ],
+      "ringVertexCount": 26
+    },
+    {
+      "objectId": 11537,
+      "parcelNo": "31733203010000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7482 AUGUSTA WOODS TER",
+      "yearBuilt": 2001,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 3143,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -80.013,
+        -98.059
+      ],
+      "ringVertexCount": 37
+    },
+    {
+      "objectId": 11581,
+      "parcelNo": "31733203014000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7553 AUGUSTA WOODS TER",
+      "yearBuilt": 2005,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 4893,
+      "basement": "FULL",
+      "grade": "B",
+      "centroidXZ": [
+        -193.299,
+        -58.374
+      ],
+      "ringVertexCount": 31
+    },
+    {
+      "objectId": 11582,
+      "parcelNo": "31733203015000",
+      "subName": "AUGUSTA WOODS 2",
+      "isAugustaWoods": true,
+      "address": "7601 AUGUSTA WOODS TER",
+      "yearBuilt": 2003,
+      "yearRemodeled": null,
+      "splitDate": 20010828,
+      "storyHeight": 2,
+      "sqft": 2912,
+      "basement": "PART",
+      "grade": "B",
+      "centroidXZ": [
+        -209.834,
+        -3.984
+      ],
+      "ringVertexCount": 21
+    },
+    {
+      "objectId": 99545,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 2184,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        646.514,
+        97.641
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99546,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 2532,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99547,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 2272,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99548,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 2876,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99549,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 3764,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99550,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 5864,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99551,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 2270,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99552,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 2758,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99553,
+      "parcelNo": "31733103001009",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "865 GLENMORE WAY",
+      "yearBuilt": 1999,
+      "yearRemodeled": null,
+      "splitDate": 19990401,
+      "storyHeight": 1,
+      "sqft": 3548,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        648.688,
+        94.977
+      ],
+      "ringVertexCount": 126
+    },
+    {
+      "objectId": 99570,
+      "parcelNo": "31733201015001",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "300 POLARIS PKWY",
+      "yearBuilt": 2007,
+      "yearRemodeled": null,
+      "splitDate": 20070701,
+      "storyHeight": 3,
+      "sqft": 170587,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -143.672,
+        402.857
+      ],
+      "ringVertexCount": 429
+    },
+    {
+      "objectId": 99571,
+      "parcelNo": "31733201015001",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "300 POLARIS PKWY",
+      "yearBuilt": 2011,
+      "yearRemodeled": 2018,
+      "splitDate": 20070701,
+      "storyHeight": 2,
+      "sqft": 48304,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -144.018,
+        407.732
+      ],
+      "ringVertexCount": 512
+    },
+    {
+      "objectId": 99572,
+      "parcelNo": "31733202017500",
+      "subName": "ESTATES AT POLARIS VILLAGE CONDO",
+      "isAugustaWoods": false,
+      "address": "364 WESTGREEN LN",
+      "yearBuilt": 2006,
+      "yearRemodeled": null,
+      "splitDate": 20061108,
+      "storyHeight": 1,
+      "sqft": 1536,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -328.043,
+        136.659
+      ],
+      "ringVertexCount": 140
+    },
+    {
+      "objectId": 99573,
+      "parcelNo": "31733202018000",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "460 POLARIS PKWY",
+      "yearBuilt": 2008,
+      "yearRemodeled": 2023,
+      "splitDate": 88888888,
+      "storyHeight": 1,
+      "sqft": 144691,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -540.29,
+        305.741
+      ],
+      "ringVertexCount": 206
+    },
+    {
+      "objectId": 99578,
+      "parcelNo": "31733202018008",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "340 POLARIS PKWY",
+      "yearBuilt": 2022,
+      "yearRemodeled": null,
+      "splitDate": 20111229,
+      "storyHeight": 1,
+      "sqft": 80608,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -274.41,
+        304.241
+      ],
+      "ringVertexCount": 129
+    },
+    {
+      "objectId": 99579,
+      "parcelNo": "31733202018010",
+      "subName": "",
+      "isAugustaWoods": false,
+      "address": "380 POLARIS PKWY",
+      "yearBuilt": 2014,
+      "yearRemodeled": null,
+      "splitDate": 20131220,
+      "storyHeight": 4,
+      "sqft": 112384,
+      "basement": null,
+      "grade": null,
+      "centroidXZ": [
+        -410.556,
+        380.821
+      ],
+      "ringVertexCount": 255
+    }
+  ],
+  "buildings": [
+    {
+      "objectId": 702,
+      "outlineId": 1190602323,
+      "areaSqFt": 2492.0023496503536,
+      "centroidXZ": [
+        -238.827,
+        -197.809
+      ]
+    },
+    {
+      "objectId": 942,
+      "outlineId": 1190628927,
+      "areaSqFt": 261.391996323909,
+      "centroidXZ": [
+        391.95,
+        -201.105
+      ]
+    },
+    {
+      "objectId": 2103,
+      "outlineId": 1190611463,
+      "areaSqFt": 3068.840318510361,
+      "centroidXZ": [
+        260.877,
+        -90.429
+      ]
+    },
+    {
+      "objectId": 3344,
+      "outlineId": 1190595659,
+      "areaSqFt": 2285.5397480268475,
+      "centroidXZ": [
+        505.54,
+        -171.135
+      ]
+    },
+    {
+      "objectId": 3687,
+      "outlineId": 1190621661,
+      "areaSqFt": 3799.078721998757,
+      "centroidXZ": [
+        367.718,
+        -79.456
+      ]
+    },
+    {
+      "objectId": 6466,
+      "outlineId": 1190595656,
+      "areaSqFt": 2483.2327319596498,
+      "centroidXZ": [
+        458.112,
+        -142.593
+      ]
+    },
+    {
+      "objectId": 6541,
+      "outlineId": 1190620413,
+      "areaSqFt": 5439.836264799926,
+      "centroidXZ": [
+        -436.52,
+        150.895
+      ]
+    },
+    {
+      "objectId": 6653,
+      "outlineId": 1190604700,
+      "areaSqFt": 3467.4837616846503,
+      "centroidXZ": [
+        252.804,
+        2.677
+      ]
+    },
+    {
+      "objectId": 7215,
+      "outlineId": 1190591638,
+      "areaSqFt": 3957.1413641826607,
+      "centroidXZ": [
+        144.382,
+        -10.191
+      ]
+    },
+    {
+      "objectId": 11138,
+      "outlineId": 1190591504,
+      "areaSqFt": 2534.8994283755774,
+      "centroidXZ": [
+        -227.638,
+        -140.501
+      ]
+    },
+    {
+      "objectId": 11239,
+      "outlineId": 1190595938,
+      "areaSqFt": 3866.50435870297,
+      "centroidXZ": [
+        398.366,
+        82.74
+      ]
+    },
+    {
+      "objectId": 11512,
+      "outlineId": 1190592059,
+      "areaSqFt": 3969.356563733265,
+      "centroidXZ": [
+        -479.304,
+        39.017
+      ]
+    },
+    {
+      "objectId": 11585,
+      "outlineId": 1190594097,
+      "areaSqFt": 3095.3233598417933,
+      "centroidXZ": [
+        -139.241,
+        -9.908
+      ]
+    },
+    {
+      "objectId": 12191,
+      "outlineId": 1190597707,
+      "areaSqFt": 177.1361292127752,
+      "centroidXZ": [
+        -64.785,
+        -53.114
+      ]
+    },
+    {
+      "objectId": 13562,
+      "outlineId": 1190594098,
+      "areaSqFt": 4194.625596501071,
+      "centroidXZ": [
+        -108.696,
+        -33.942
+      ]
+    },
+    {
+      "objectId": 13655,
+      "outlineId": 1190594372,
+      "areaSqFt": 342.0255126644757,
+      "centroidXZ": [
+        -193.288,
+        -134.826
+      ]
+    },
+    {
+      "objectId": 14182,
+      "outlineId": 1190595500,
+      "areaSqFt": 4086.7129826793794,
+      "centroidXZ": [
+        -56.165,
+        -109.618
+      ]
+    },
+    {
+      "objectId": 14551,
+      "outlineId": 1190597235,
+      "areaSqFt": 2364.0956732691643,
+      "centroidXZ": [
+        426.045,
+        -190.437
+      ]
+    },
+    {
+      "objectId": 14554,
+      "outlineId": 1190620414,
+      "areaSqFt": 5659.968975648897,
+      "centroidXZ": [
+        -502.566,
+        139.81
+      ]
+    },
+    {
+      "objectId": 15773,
+      "outlineId": 1190597231,
+      "areaSqFt": 2874.9106040280553,
+      "centroidXZ": [
+        358.861,
+        -147.945
+      ]
+    },
+    {
+      "objectId": 15811,
+      "outlineId": 1190593109,
+      "areaSqFt": 4097.773571747902,
+      "centroidXZ": [
+        282.935,
+        72.857
+      ]
+    },
+    {
+      "objectId": 15815,
+      "outlineId": 1190598214,
+      "areaSqFt": 2487.202332275458,
+      "centroidXZ": [
+        157.381,
+        -86.733
+      ]
+    },
+    {
+      "objectId": 15921,
+      "outlineId": 1190590999,
+      "areaSqFt": 2811.018865024397,
+      "centroidXZ": [
+        -447.471,
+        -156.272
+      ]
+    },
+    {
+      "objectId": 17175,
+      "outlineId": 1190597232,
+      "areaSqFt": 2485.930583289483,
+      "centroidXZ": [
+        387.36,
+        -160.724
+      ]
+    },
+    {
+      "objectId": 20536,
+      "outlineId": 1190594635,
+      "areaSqFt": 2974.423323292033,
+      "centroidXZ": [
+        -375.596,
+        24.894
+      ]
+    },
+    {
+      "objectId": 21467,
+      "outlineId": 1190597229,
+      "areaSqFt": 3786.2314912588117,
+      "centroidXZ": [
+        404.233,
+        -176.333
+      ]
+    },
+    {
+      "objectId": 23159,
+      "outlineId": 1190621660,
+      "areaSqFt": 3744.7315802449925,
+      "centroidXZ": [
+        392.924,
+        -73.642
+      ]
+    },
+    {
+      "objectId": 23255,
+      "outlineId": 1190596898,
+      "areaSqFt": 2647.415705269875,
+      "centroidXZ": [
+        165.503,
+        -209.909
+      ]
+    },
+    {
+      "objectId": 23742,
+      "outlineId": 1190591612,
+      "areaSqFt": 2995.0094547005046,
+      "centroidXZ": [
+        192.166,
+        53.469
+      ]
+    },
+    {
+      "objectId": 24254,
+      "outlineId": 1190597144,
+      "areaSqFt": 3668.779096326417,
+      "centroidXZ": [
+        -71.862,
+        -35.972
+      ]
+    },
+    {
+      "objectId": 24510,
+      "outlineId": 1190611459,
+      "areaSqFt": 3308.1388312373356,
+      "centroidXZ": [
+        254.642,
+        -146.835
+      ]
+    },
+    {
+      "objectId": 24638,
+      "outlineId": 1190591505,
+      "areaSqFt": 3573.222252737125,
+      "centroidXZ": [
+        -299.836,
+        -134.812
+      ]
+    },
+    {
+      "objectId": 26612,
+      "outlineId": 1190594926,
+      "areaSqFt": 5721.706906035018,
+      "centroidXZ": [
+        -298.735,
+        162.893
+      ]
+    },
+    {
+      "objectId": 27052,
+      "outlineId": 1190602328,
+      "areaSqFt": 3437.4413584628865,
+      "centroidXZ": [
+        -261.823,
+        -205.017
+      ]
+    },
+    {
+      "objectId": 31515,
+      "outlineId": 1190594639,
+      "areaSqFt": 8146.1771078385655,
+      "centroidXZ": [
+        -393.9,
+        110.212
+      ]
+    },
+    {
+      "objectId": 32072,
+      "outlineId": 1190591635,
+      "areaSqFt": 4805.242253365076,
+      "centroidXZ": [
+        147.157,
+        -35.399
+      ]
+    },
+    {
+      "objectId": 32599,
+      "outlineId": 1190591503,
+      "areaSqFt": 5234.461161514604,
+      "centroidXZ": [
+        -274.099,
+        -88.931
+      ]
+    },
+    {
+      "objectId": 32760,
+      "outlineId": 1190598211,
+      "areaSqFt": 3025.554059886779,
+      "centroidXZ": [
+        155.895,
+        -184.754
+      ]
+    },
+    {
+      "objectId": 32781,
+      "outlineId": 1190590998,
+      "areaSqFt": 2062.722818782498,
+      "centroidXZ": [
+        -413.025,
+        -101.391
+      ]
+    },
+    {
+      "objectId": 33106,
+      "outlineId": 1190591506,
+      "areaSqFt": 158.60217283057742,
+      "centroidXZ": [
+        -228.333,
+        -156.729
+      ]
+    },
+    {
+      "objectId": 33856,
+      "outlineId": 1190592065,
+      "areaSqFt": 8727.385362631725,
+      "centroidXZ": [
+        -485.699,
+        95.978
+      ]
+    },
+    {
+      "objectId": 34953,
+      "outlineId": 1190590869,
+      "areaSqFt": 8186.634608710415,
+      "centroidXZ": [
+        499.327,
+        142.323
+      ]
+    },
+    {
+      "objectId": 36310,
+      "outlineId": 1190594928,
+      "areaSqFt": 5752.698253040368,
+      "centroidXZ": [
+        -231.177,
+        149.213
+      ]
+    },
+    {
+      "objectId": 36894,
+      "outlineId": 1190621664,
+      "areaSqFt": 3192.2467709571283,
+      "centroidXZ": [
+        369.876,
+        3.405
+      ]
+    },
+    {
+      "objectId": 37285,
+      "outlineId": 1190598216,
+      "areaSqFt": 3002.0766469641717,
+      "centroidXZ": [
+        160.338,
+        -141.507
+      ]
+    },
+    {
+      "objectId": 37300,
+      "outlineId": 1190592162,
+      "areaSqFt": 4088.360658490542,
+      "centroidXZ": [
+        439.471,
+        5.313
+      ]
+    },
+    {
+      "objectId": 38529,
+      "outlineId": 1190588990,
+      "areaSqFt": 3721.477485297008,
+      "centroidXZ": [
+        -302.272,
+        46.158
+      ]
+    },
+    {
+      "objectId": 38711,
+      "outlineId": 1190592274,
+      "areaSqFt": 3152.822975166965,
+      "centroidXZ": [
+        -180.215,
+        -203.071
+      ]
+    },
+    {
+      "objectId": 39007,
+      "outlineId": 1190598213,
+      "areaSqFt": 2670.6988245456982,
+      "centroidXZ": [
+        218.095,
+        -151.942
+      ]
+    },
+    {
+      "objectId": 39503,
+      "outlineId": 1190595937,
+      "areaSqFt": 3243.6293302455338,
+      "centroidXZ": [
+        370.749,
+        71.486
+      ]
+    },
+    {
+      "objectId": 39948,
+      "outlineId": 1190604698,
+      "areaSqFt": 2432.6326861866382,
+      "centroidXZ": [
+        314.826,
+        -88.483
+      ]
+    },
+    {
+      "objectId": 40149,
+      "outlineId": 1190588989,
+      "areaSqFt": 2642.095152569942,
+      "centroidXZ": [
+        -211.899,
+        47.93
+      ]
+    },
+    {
+      "objectId": 40168,
+      "outlineId": 1190604699,
+      "areaSqFt": 3156.847637859767,
+      "centroidXZ": [
+        290.885,
+        -88.38
+      ]
+    },
+    {
+      "objectId": 40923,
+      "outlineId": 1190595942,
+      "areaSqFt": 3518.823406437114,
+      "centroidXZ": [
+        340.952,
+        71.446
+      ]
+    },
+    {
+      "objectId": 41491,
+      "outlineId": 1190588223,
+      "areaSqFt": 2367.061212062056,
+      "centroidXZ": [
+        -383.187,
+        -56.466
+      ]
+    },
+    {
+      "objectId": 46653,
+      "outlineId": 1190596157,
+      "areaSqFt": 3812.043797172062,
+      "centroidXZ": [
+        -264.064,
+        -16.421
+      ]
+    },
+    {
+      "objectId": 46800,
+      "outlineId": 1190594637,
+      "areaSqFt": 191.02380071750952,
+      "centroidXZ": [
+        -387.595,
+        62.04
+      ]
+    },
+    {
+      "objectId": 46928,
+      "outlineId": 1190601440,
+      "areaSqFt": 2220.93162863403,
+      "centroidXZ": [
+        525.645,
+        101.907
+      ]
+    },
+    {
+      "objectId": 47421,
+      "outlineId": 1190591636,
+      "areaSqFt": 3075.832273860612,
+      "centroidXZ": [
+        158.9,
+        -65.999
+      ]
+    },
+    {
+      "objectId": 47741,
+      "outlineId": 1190591637,
+      "areaSqFt": 2764.899696655196,
+      "centroidXZ": [
+        216.883,
+        -18.713
+      ]
+    },
+    {
+      "objectId": 47980,
+      "outlineId": 1190595499,
+      "areaSqFt": 3750.299672548744,
+      "centroidXZ": [
+        -23.31,
+        -99.823
+      ]
+    },
+    {
+      "objectId": 48141,
+      "outlineId": 1190604701,
+      "areaSqFt": 3171.4007886091636,
+      "centroidXZ": [
+        278.479,
+        7.394
+      ]
+    },
+    {
+      "objectId": 48774,
+      "outlineId": 1190597141,
+      "areaSqFt": 3655.6615372835395,
+      "centroidXZ": [
+        4.028,
+        -73.086
+      ]
+    },
+    {
+      "objectId": 48926,
+      "outlineId": 1190587073,
+      "areaSqFt": 1308.7077746115929,
+      "centroidXZ": [
+        -311.021,
+        -159.804
+      ]
+    },
+    {
+      "objectId": 49377,
+      "outlineId": 1190604798,
+      "areaSqFt": 3683.370183934941,
+      "centroidXZ": [
+        -475.708,
+        -14.726
+      ]
+    },
+    {
+      "objectId": 49394,
+      "outlineId": 1190621713,
+      "areaSqFt": 263.4440350509204,
+      "centroidXZ": [
+        382.477,
+        -44.595
+      ]
+    },
+    {
+      "objectId": 49715,
+      "outlineId": 1190588992,
+      "areaSqFt": 657.3414735575973,
+      "centroidXZ": [
+        -271.258,
+        119.516
+      ]
+    },
+    {
+      "objectId": 49775,
+      "outlineId": 1190588993,
+      "areaSqFt": 8328.429681630289,
+      "centroidXZ": [
+        -299.836,
+        117.683
+      ]
+    },
+    {
+      "objectId": 50204,
+      "outlineId": 1190597230,
+      "areaSqFt": 2606.0965640508807,
+      "centroidXZ": [
+        341.291,
+        -89.655
+      ]
+    },
+    {
+      "objectId": 51281,
+      "outlineId": 1190611461,
+      "areaSqFt": 2975.769701184197,
+      "centroidXZ": [
+        304.558,
+        -147.893
+      ]
+    },
+    {
+      "objectId": 52081,
+      "outlineId": 1190601439,
+      "areaSqFt": 8283.454117612711,
+      "centroidXZ": [
+        502.136,
+        85.893
+      ]
+    },
+    {
+      "objectId": 52313,
+      "outlineId": 1190594927,
+      "areaSqFt": 5611.527088418222,
+      "centroidXZ": [
+        -264.493,
+        159.516
+      ]
+    },
+    {
+      "objectId": 52836,
+      "outlineId": 1190598215,
+      "areaSqFt": 2382.406014025975,
+      "centroidXZ": [
+        156.989,
+        -113.059
+      ]
+    },
+    {
+      "objectId": 54767,
+      "outlineId": 1190597142,
+      "areaSqFt": 3346.0700538817105,
+      "centroidXZ": [
+        -40.289,
+        -9.138
+      ]
+    },
+    {
+      "objectId": 55500,
+      "outlineId": 1190604697,
+      "areaSqFt": 3703.0187751510853,
+      "centroidXZ": [
+        309.898,
+        5.078
+      ]
+    },
+    {
+      "objectId": 55797,
+      "outlineId": 1190602329,
+      "areaSqFt": 2077.322537441074,
+      "centroidXZ": [
+        -207.904,
+        -198.361
+      ]
+    },
+    {
+      "objectId": 58211,
+      "outlineId": 1190598212,
+      "areaSqFt": 3075.912363031912,
+      "centroidXZ": [
+        213.347,
+        -92.867
+      ]
+    },
+    {
+      "objectId": 59439,
+      "outlineId": 1190601438,
+      "areaSqFt": 3746.6250984725866,
+      "centroidXZ": [
+        435.516,
+        74.406
+      ]
+    },
+    {
+      "objectId": 59997,
+      "outlineId": 1190611458,
+      "areaSqFt": 167.07205120324545,
+      "centroidXZ": [
+        311.463,
+        -173.933
+      ]
+    },
+    {
+      "objectId": 60270,
+      "outlineId": 1190589940,
+      "areaSqFt": 5657.204614980829,
+      "centroidXZ": [
+        -331.413,
+        160.189
+      ]
+    },
+    {
+      "objectId": 61224,
+      "outlineId": 1190589939,
+      "areaSqFt": 6658.962969772234,
+      "centroidXZ": [
+        -399.033,
+        152.636
+      ]
+    },
+    {
+      "objectId": 61318,
+      "outlineId": 1190593106,
+      "areaSqFt": 4141.439664092493,
+      "centroidXZ": [
+        315.445,
+        70.208
+      ]
+    },
+    {
+      "objectId": 61597,
+      "outlineId": 1190621665,
+      "areaSqFt": 3224.387862607024,
+      "centroidXZ": [
+        401.619,
+        -4.378
+      ]
+    },
+    {
+      "objectId": 63648,
+      "outlineId": 1190620415,
+      "areaSqFt": 6705.431207047904,
+      "centroidXZ": [
+        -469.052,
+        142.867
+      ]
+    },
+    {
+      "objectId": 64234,
+      "outlineId": 1190592163,
+      "areaSqFt": 4589.679163620495,
+      "centroidXZ": [
+        451.904,
+        -81.524
+      ]
+    },
+    {
+      "objectId": 66357,
+      "outlineId": 1190604797,
+      "areaSqFt": 2978.222174320587,
+      "centroidXZ": [
+        -420.303,
+        -33.687
+      ]
+    },
+    {
+      "objectId": 67034,
+      "outlineId": 1190591611,
+      "areaSqFt": 3029.246905550266,
+      "centroidXZ": [
+        166.189,
+        30.063
+      ]
+    },
+    {
+      "objectId": 67084,
+      "outlineId": 1190588855,
+      "areaSqFt": 619.492655055055,
+      "centroidXZ": [
+        -59.581,
+        52.383
+      ]
+    },
+    {
+      "objectId": 67129,
+      "outlineId": 1190591610,
+      "areaSqFt": 219.76588186650775,
+      "centroidXZ": [
+        147.454,
+        29.772
+      ]
+    },
+    {
+      "objectId": 67170,
+      "outlineId": 1190592813,
+      "areaSqFt": 896.05265920732,
+      "centroidXZ": [
+        85.721,
+        -31.128
+      ]
+    },
+    {
+      "objectId": 68027,
+      "outlineId": 1190594373,
+      "areaSqFt": 2855.060894979871,
+      "centroidXZ": [
+        -160.285,
+        -119.637
+      ]
+    },
+    {
+      "objectId": 68187,
+      "outlineId": 1190593108,
+      "areaSqFt": 3992.6205666487117,
+      "centroidXZ": [
+        256.408,
+        64.521
+      ]
+    },
+    {
+      "objectId": 68318,
+      "outlineId": 1190596156,
+      "areaSqFt": 3719.1497622329994,
+      "centroidXZ": [
+        -262.309,
+        -49.93
+      ]
+    },
+    {
+      "objectId": 69850,
+      "outlineId": 1190594638,
+      "areaSqFt": 7915.980747373973,
+      "centroidXZ": [
+        -345.191,
+        111.81
+      ]
+    },
+    {
+      "objectId": 70367,
+      "outlineId": 1190594925,
+      "areaSqFt": 5156.1758568158,
+      "centroidXZ": [
+        70.622,
+        70.052
+      ]
+    },
+    {
+      "objectId": 71223,
+      "outlineId": 1190592066,
+      "areaSqFt": 8402.771006097699,
+      "centroidXZ": [
+        -439.879,
+        104.699
+      ]
+    },
+    {
+      "objectId": 71429,
+      "outlineId": 1190588222,
+      "areaSqFt": 151.9164816336041,
+      "centroidXZ": [
+        -392.763,
+        -71.343
+      ]
+    },
+    {
+      "objectId": 71807,
+      "outlineId": 1190611460,
+      "areaSqFt": 2651.933536655129,
+      "centroidXZ": [
+        278.487,
+        -144.966
+      ]
+    },
+    {
+      "objectId": 73070,
+      "outlineId": 1190594099,
+      "areaSqFt": 2697.2418603051383,
+      "centroidXZ": [
+        -197.417,
+        -15.768
+      ]
+    },
+    {
+      "objectId": 73699,
+      "outlineId": 1190595658,
+      "areaSqFt": 2686.6902829439405,
+      "centroidXZ": [
+        532.777,
+        -174.68
+      ]
+    },
+    {
+      "objectId": 74563,
+      "outlineId": 1190589265,
+      "areaSqFt": 3896.4153415054866,
+      "centroidXZ": [
+        -111.292,
+        56.157
+      ]
+    },
+    {
+      "objectId": 74604,
+      "outlineId": 1190597234,
+      "areaSqFt": 161.5055259182252,
+      "centroidXZ": [
+        363.461,
+        -188.106
+      ]
+    },
+    {
+      "objectId": 74907,
+      "outlineId": 1190589266,
+      "areaSqFt": 2249.0794043692017,
+      "centroidXZ": [
+        -176.908,
+        51.237
+      ]
+    },
+    {
+      "objectId": 77292,
+      "outlineId": 1190588991,
+      "areaSqFt": 2172.590304021434,
+      "centroidXZ": [
+        -251.467,
+        109.128
+      ]
+    },
+    {
+      "objectId": 78120,
+      "outlineId": 1190592061,
+      "areaSqFt": 2596.723038334559,
+      "centroidXZ": [
+        -419.606,
+        38.749
+      ]
+    },
+    {
+      "objectId": 78180,
+      "outlineId": 1190597963,
+      "areaSqFt": 6597.04160411064,
+      "centroidXZ": [
+        545.444,
+        183.566
+      ]
+    },
+    {
+      "objectId": 80181,
+      "outlineId": 1190595657,
+      "areaSqFt": 3569.3806508938346,
+      "centroidXZ": [
+        480.395,
+        -157.046
+      ]
+    },
+    {
+      "objectId": 81381,
+      "outlineId": 1190594375,
+      "areaSqFt": 589.935015777119,
+      "centroidXZ": [
+        -167.326,
+        -138.928
+      ]
+    },
+    {
+      "objectId": 81953,
+      "outlineId": 1190597233,
+      "areaSqFt": 2487.810837291334,
+      "centroidXZ": [
+        332.154,
+        -142.615
+      ]
+    },
+    {
+      "objectId": 84330,
+      "outlineId": 1190588856,
+      "areaSqFt": 3084.099986243319,
+      "centroidXZ": [
+        -74.582,
+        57.557
+      ]
+    },
+    {
+      "objectId": 86794,
+      "outlineId": 1190594100,
+      "areaSqFt": 3915.9505393824447,
+      "centroidXZ": [
+        -175.11,
+        -39.983
+      ]
+    },
+    {
+      "objectId": 89454,
+      "outlineId": 1190601436,
+      "areaSqFt": 3964.850511332704,
+      "centroidXZ": [
+        451.895,
+        43.995
+      ]
+    },
+    {
+      "objectId": 90817,
+      "outlineId": 1190621663,
+      "areaSqFt": 2835.1915069394895,
+      "centroidXZ": [
+        420.302,
+        -70.675
+      ]
+    },
+    {
+      "objectId": 91176,
+      "outlineId": 1190589941,
+      "areaSqFt": 6630.726683455586,
+      "centroidXZ": [
+        -365.238,
+        151.951
+      ]
+    },
+    {
+      "objectId": 91332,
+      "outlineId": 1190589267,
+      "areaSqFt": 3412.325973774412,
+      "centroidXZ": [
+        -148.407,
+        50.464
+      ]
+    },
+    {
+      "objectId": 91894,
+      "outlineId": 1190595660,
+      "areaSqFt": 2784.9600725685773,
+      "centroidXZ": [
+        455.198,
+        -116.811
+      ]
+    },
+    {
+      "objectId": 97390,
+      "outlineId": 1190621662,
+      "areaSqFt": 3889.6794274643694,
+      "centroidXZ": [
+        341.602,
+        2.807
+      ]
+    },
+    {
+      "objectId": 97749,
+      "outlineId": 1190590871,
+      "areaSqFt": 2198.7669188089803,
+      "centroidXZ": [
+        523.102,
+        140.722
+      ]
+    },
+    {
+      "objectId": 98588,
+      "outlineId": 1190601437,
+      "areaSqFt": 8461.860995395757,
+      "centroidXZ": [
+        528.995,
+        57.321
+      ]
+    },
+    {
+      "objectId": 99530,
+      "outlineId": 1190596897,
+      "areaSqFt": 2840.363526431051,
+      "centroidXZ": [
+        217.96,
+        -199.957
+      ]
+    },
+    {
+      "objectId": 100159,
+      "outlineId": 1190590997,
+      "areaSqFt": 3013.869809105225,
+      "centroidXZ": [
+        -485.615,
+        -143.524
+      ]
+    },
+    {
+      "objectId": 100912,
+      "outlineId": 1190604799,
+      "areaSqFt": 2008.5947344033127,
+      "centroidXZ": [
+        -469.66,
+        -50.71
+      ]
+    },
+    {
+      "objectId": 101432,
+      "outlineId": 1190611462,
+      "areaSqFt": 2455.050946034903,
+      "centroidXZ": [
+        236.121,
+        -92.764
+      ]
+    },
+    {
+      "objectId": 101482,
+      "outlineId": 1190590870,
+      "areaSqFt": 6542.709220289879,
+      "centroidXZ": [
+        494.292,
+        186.951
+      ]
+    },
+    {
+      "objectId": 101684,
+      "outlineId": 1190593107,
+      "areaSqFt": 3111.320286084871,
+      "centroidXZ": [
+        223.147,
+        65.2
+      ]
+    },
+    {
+      "objectId": 102005,
+      "outlineId": 1190594374,
+      "areaSqFt": 3289.966997256076,
+      "centroidXZ": [
+        -114.312,
+        -129.919
+      ]
+    },
+    {
+      "objectId": 102928,
+      "outlineId": 1190594633,
+      "areaSqFt": 3016.7312419422688,
+      "centroidXZ": [
+        -344.488,
+        25.665
+      ]
+    },
+    {
+      "objectId": 103004,
+      "outlineId": 1190592270,
+      "areaSqFt": 2756.478339302947,
+      "centroidXZ": [
+        -149.206,
+        -214.054
+      ]
+    },
+    {
+      "objectId": 103420,
+      "outlineId": 1190591000,
+      "areaSqFt": 210.37786563151823,
+      "centroidXZ": [
+        -493.801,
+        -136.962
+      ]
+    },
+    {
+      "objectId": 105364,
+      "outlineId": 1190595501,
+      "areaSqFt": 2811.2936179762164,
+      "centroidXZ": [
+        -83.981,
+        -126.779
+      ]
+    }
+  ]
+}

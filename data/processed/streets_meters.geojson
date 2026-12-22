@@ -1,0 +1,3502 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "coordinateConvention": "+X = East, +Y = Elevation, -Z = North (meters)",
+    "centerWgs84": [
+      -82.937,
+      40.150374
+    ],
+    "boundsWgs84": [
+      -82.9432,
+      40.148488,
+      -82.9308,
+      40.15226
+    ],
+    "extentMeters": {
+      "widthX": 1056.56,
+      "depthZ": 418.83
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": 3283,
+      "properties": {
+        "OBJECTID": 3283,
+        "GRID_HIGH": 7740,
+        "GRID_LOW": 7432,
+        "ENG_UNIQUE": "AFRICA-1",
+        "TWP_ID": null,
+        "ROAD_ID": 31,
+        "SEGMENT_ID": 538,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 45,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "C",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 631053800,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "7660",
+        "L_ADD_FROM": "7660",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AFRICA",
+        "STR_TYPE": "RD",
+        "RD_NUM": 21,
+        "NLFID": "CDELCR00021**C",
+        "PRE_TYPE": " ",
+        "LSN": "AFRICA RD",
+        "PNAME": "AFRICA",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 607.6472282315381
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -403.109,
+            -144.257
+          ],
+          [
+            -424.169,
+            -173.595
+          ],
+          [
+            -451.37,
+            -212.348
+          ],
+          [
+            -487.211,
+            -264.001
+          ],
+          [
+            -511.192,
+            -294.592
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3284,
+      "properties": {
+        "OBJECTID": 3284,
+        "GRID_HIGH": 5600,
+        "GRID_LOW": 5100,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 551,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642055100,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "5597",
+        "L_ADD_FROM": "5317",
+        "R_ADD_TO": "5586",
+        "R_ADD_FROM": "5332",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AINSLEY",
+        "STR_TYPE": "DR",
+        "RD_NUM": 628,
+        "NLFID": "TDELTR00628**C",
+        "PRE_TYPE": " ",
+        "LSN": "AINSLEY DR",
+        "PNAME": "AINSLEY",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 1370.3815814255859
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            417.551,
+            -147.518
+          ],
+          [
+            417.82,
+            -147.702
+          ],
+          [
+            427.079,
+            -154.866
+          ],
+          [
+            438.296,
+            -164.243
+          ],
+          [
+            447.576,
+            -172.64
+          ],
+          [
+            456.469,
+            -180.84
+          ],
+          [
+            465.372,
+            -187.098
+          ],
+          [
+            475.633,
+            -193.364
+          ],
+          [
+            486.294,
+            -197.689
+          ],
+          [
+            496.572,
+            -200.652
+          ],
+          [
+            515.738,
+            -203.108
+          ],
+          [
+            518.337,
+            -203.255
+          ],
+          [
+            548.898,
+            -205.95
+          ],
+          [
+            571.137,
+            -207.822
+          ],
+          [
+            584.226,
+            -207.833
+          ],
+          [
+            598.689,
+            -206.793
+          ],
+          [
+            612.259,
+            -204.704
+          ],
+          [
+            628.565,
+            -200.682
+          ],
+          [
+            640.771,
+            -196.531
+          ],
+          [
+            661.093,
+            -189.882
+          ],
+          [
+            675.141,
+            -184.54
+          ],
+          [
+            689.185,
+            -179.935
+          ],
+          [
+            699.775,
+            -177.527
+          ],
+          [
+            709.867,
+            -176.101
+          ],
+          [
+            719.956,
+            -175.413
+          ],
+          [
+            731.27,
+            -175.714
+          ],
+          [
+            739.388,
+            -175.754
+          ],
+          [
+            748.368,
+            -175.099
+          ],
+          [
+            761.261,
+            -171.307
+          ],
+          [
+            767.999,
+            -168.284
+          ],
+          [
+            773.87,
+            -164.977
+          ],
+          [
+            806.837,
+            -148.146
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3291,
+      "properties": {
+        "OBJECTID": 3291,
+        "GRID_HIGH": 5600,
+        "GRID_LOW": 5100,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 552,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642055200,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "5299",
+        "L_ADD_FROM": "5299",
+        "R_ADD_TO": "5320",
+        "R_ADD_FROM": "5292",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AINSLEY",
+        "STR_TYPE": "DR",
+        "RD_NUM": 628,
+        "NLFID": "TDELTR00628**C",
+        "PRE_TYPE": " ",
+        "LSN": "AINSLEY DR",
+        "PNAME": "AINSLEY",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 130.60017654886983
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            382.516,
+            -128.785
+          ],
+          [
+            383.605,
+            -129.178
+          ],
+          [
+            392.342,
+            -133.058
+          ],
+          [
+            400.87,
+            -137.377
+          ],
+          [
+            409.168,
+            -142.124
+          ],
+          [
+            417.551,
+            -147.518
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3292,
+      "properties": {
+        "OBJECTID": 3292,
+        "GRID_HIGH": 7700,
+        "GRID_LOW": 7300,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 556,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642055600,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "7332",
+        "L_ADD_FROM": "7426",
+        "R_ADD_TO": "7325",
+        "R_ADD_FROM": "7373",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "FRASIER",
+        "STR_TYPE": "RD",
+        "RD_NUM": 495,
+        "NLFID": "TDELTR00495**C",
+        "PRE_TYPE": " ",
+        "LSN": "FRASIER RD",
+        "PNAME": "FRASIER",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 716.0158852089359
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            187.377,
+            -122.777
+          ],
+          [
+            187.774,
+            -132.279
+          ],
+          [
+            189.955,
+            -179.721
+          ],
+          [
+            192.119,
+            -214.483
+          ],
+          [
+            193.987,
+            -251.893
+          ],
+          [
+            194.108,
+            -258.857
+          ],
+          [
+            194.702,
+            -266.196
+          ],
+          [
+            195.775,
+            -273.483
+          ],
+          [
+            197.74,
+            -284.121
+          ],
+          [
+            200.178,
+            -294.657
+          ],
+          [
+            208.301,
+            -328.34
+          ],
+          [
+            211.189,
+            -338.918
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3295,
+      "properties": {
+        "OBJECTID": 3295,
+        "GRID_HIGH": 5600,
+        "GRID_LOW": 5100,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 554,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642055400,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "5277",
+        "L_ADD_FROM": "5167",
+        "R_ADD_TO": "5276",
+        "R_ADD_FROM": "5180",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AINSLEY",
+        "STR_TYPE": "DR",
+        "RD_NUM": 628,
+        "NLFID": "TDELTR00628**C",
+        "PRE_TYPE": " ",
+        "LSN": "AINSLEY DR",
+        "PNAME": "AINSLEY",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 645.7523263674289
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            187.377,
+            -122.777
+          ],
+          [
+            202.544,
+            -122.06
+          ],
+          [
+            214.188,
+            -121.844
+          ],
+          [
+            222.282,
+            -121.384
+          ],
+          [
+            240.958,
+            -120.551
+          ],
+          [
+            278.812,
+            -118.258
+          ],
+          [
+            293.379,
+            -117.983
+          ],
+          [
+            306.812,
+            -117.172
+          ],
+          [
+            321.042,
+            -116.67
+          ],
+          [
+            329.347,
+            -116.867
+          ],
+          [
+            337.624,
+            -117.548
+          ],
+          [
+            345.851,
+            -118.716
+          ],
+          [
+            353.993,
+            -120.363
+          ],
+          [
+            365.962,
+            -123.333
+          ],
+          [
+            375.059,
+            -126.103
+          ],
+          [
+            382.516,
+            -128.785
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3296,
+      "properties": {
+        "OBJECTID": 3296,
+        "GRID_HIGH": 4800,
+        "GRID_LOW": 4600,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 539,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": "SHARE",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": "LN",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642053900,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "4711",
+        "L_ADD_FROM": "4685",
+        "R_ADD_TO": "4690",
+        "R_ADD_FROM": "4666",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "SHARELANE",
+        "STR_TYPE": " ",
+        "RD_NUM": 380,
+        "NLFID": "TDELTR00380**C",
+        "PRE_TYPE": " ",
+        "LSN": "SHARELANE",
+        "PNAME": "SHARELANE",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 329.7660880211729
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -485.359,
+            -88.037
+          ],
+          [
+            -471.528,
+            -100.535
+          ],
+          [
+            -466.327,
+            -105.082
+          ],
+          [
+            -454.433,
+            -112.6
+          ],
+          [
+            -445.303,
+            -114.74
+          ],
+          [
+            -427.298,
+            -127.673
+          ],
+          [
+            -409.894,
+            -140.08
+          ],
+          [
+            -403.109,
+            -144.257
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3305,
+      "properties": {
+        "OBJECTID": 3305,
+        "GRID_HIGH": 5600,
+        "GRID_LOW": 5100,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 553,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642055300,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "0",
+        "L_ADD_FROM": "0",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AINSLEY",
+        "STR_TYPE": "DR",
+        "RD_NUM": 628,
+        "NLFID": "TDELTR00628*AC",
+        "PRE_TYPE": " ",
+        "LSN": "AINSLEY DR",
+        "PNAME": "AINSLEY",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 345.54927253310376
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            382.516,
+            -128.785
+          ],
+          [
+            386.196,
+            -126.591
+          ],
+          [
+            389.22,
+            -124.192
+          ],
+          [
+            391.915,
+            -121.432
+          ],
+          [
+            393.833,
+            -119.588
+          ],
+          [
+            396.377,
+            -116.574
+          ],
+          [
+            398.527,
+            -113.275
+          ],
+          [
+            400.257,
+            -109.73
+          ],
+          [
+            401.535,
+            -106.003
+          ],
+          [
+            402.984,
+            -103.946
+          ],
+          [
+            404.889,
+            -102.057
+          ],
+          [
+            407.103,
+            -100.544
+          ],
+          [
+            409.556,
+            -99.456
+          ],
+          [
+            412.162,
+            -98.829
+          ],
+          [
+            414.842,
+            -98.684
+          ],
+          [
+            417.501,
+            -99.023
+          ],
+          [
+            420.057,
+            -99.837
+          ],
+          [
+            422.422,
+            -101.101
+          ],
+          [
+            424.52,
+            -102.77
+          ],
+          [
+            425.644,
+            -104.049
+          ],
+          [
+            427.132,
+            -106.343
+          ],
+          [
+            428.196,
+            -108.866
+          ],
+          [
+            428.792,
+            -111.535
+          ],
+          [
+            428.907,
+            -114.27
+          ],
+          [
+            428.534,
+            -116.98
+          ],
+          [
+            427.688,
+            -119.582
+          ],
+          [
+            421.78,
+            -129.236
+          ],
+          [
+            420.904,
+            -134.901
+          ],
+          [
+            419.462,
+            -141.273
+          ],
+          [
+            417.551,
+            -147.518
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3334,
+      "properties": {
+        "OBJECTID": 3334,
+        "GRID_HIGH": 7740,
+        "GRID_LOW": 7432,
+        "ENG_UNIQUE": "AFRICA-1",
+        "TWP_ID": null,
+        "ROAD_ID": 31,
+        "SEGMENT_ID": 540,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 45,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "C",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 631054000,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "7662",
+        "L_ADD_FROM": "7696",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AFRICA",
+        "STR_TYPE": "RD",
+        "RD_NUM": 21,
+        "NLFID": "CDELCR00021**C",
+        "PRE_TYPE": " ",
+        "LSN": "AFRICA RD",
+        "PNAME": "AFRICA",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 407.13923467160356
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -329.699,
+            -44.224
+          ],
+          [
+            -337.259,
+            -54.968
+          ],
+          [
+            -355.658,
+            -79.529
+          ],
+          [
+            -375.37,
+            -105.641
+          ],
+          [
+            -403.109,
+            -144.257
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3355,
+      "properties": {
+        "OBJECTID": 3355,
+        "GRID_HIGH": 4800,
+        "GRID_LOW": 4600,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 541,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642054100,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "4707",
+        "L_ADD_FROM": "4655",
+        "R_ADD_TO": "4700",
+        "R_ADD_FROM": "4650",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "INDIAN",
+        "STR_TYPE": "CT",
+        "RD_NUM": 352,
+        "NLFID": "TDELTR00352**C",
+        "PRE_TYPE": " ",
+        "LSN": "INDIAN CT",
+        "PNAME": "INDIAN",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 425.2628886712266
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -446.136,
+            4.268
+          ],
+          [
+            -436.414,
+            3.632
+          ],
+          [
+            -423.203,
+            2.629
+          ],
+          [
+            -416.728,
+            1.649
+          ],
+          [
+            -406.792,
+            -0.108
+          ],
+          [
+            -399.488,
+            -1.599
+          ],
+          [
+            -392.183,
+            -3.468
+          ],
+          [
+            -384.395,
+            -6.354
+          ],
+          [
+            -377.043,
+            -10.034
+          ],
+          [
+            -369.668,
+            -14.344
+          ],
+          [
+            -361.634,
+            -19.767
+          ],
+          [
+            -329.699,
+            -44.224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3372,
+      "properties": {
+        "OBJECTID": 3372,
+        "GRID_HIGH": 7740,
+        "GRID_LOW": 7432,
+        "ENG_UNIQUE": "AFRICA-1",
+        "TWP_ID": null,
+        "ROAD_ID": 31,
+        "SEGMENT_ID": 2,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 45,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "C",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 631000200,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "7720",
+        "L_ADD_FROM": "7740",
+        "R_ADD_TO": "7711",
+        "R_ADD_FROM": "7711",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AFRICA",
+        "STR_TYPE": "RD",
+        "RD_NUM": 21,
+        "NLFID": "CDELCR00021**C",
+        "PRE_TYPE": " ",
+        "LSN": "AFRICA RD",
+        "PNAME": "AFRICA",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 316.80777614064453
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -271.532,
+            32.834
+          ],
+          [
+            -275.594,
+            27.756
+          ],
+          [
+            -279.799,
+            21.935
+          ],
+          [
+            -283.044,
+            17.879
+          ],
+          [
+            -287.865,
+            11.405
+          ],
+          [
+            -305.823,
+            -12.247
+          ],
+          [
+            -329.457,
+            -43.816
+          ],
+          [
+            -329.699,
+            -44.224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3383,
+      "properties": {
+        "OBJECTID": 3383,
+        "GRID_HIGH": 7700,
+        "GRID_LOW": 7300,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 555,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642055500,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "7436",
+        "L_ADD_FROM": "7646",
+        "R_ADD_TO": "7455",
+        "R_ADD_FROM": "7639",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "FRASIER",
+        "STR_TYPE": "RD",
+        "RD_NUM": 495,
+        "NLFID": "TDELTR00495**C",
+        "PRE_TYPE": " ",
+        "LSN": "FRASIER RD",
+        "PNAME": "FRASIER",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 1156.710781317332
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            405.457,
+            37.092
+          ],
+          [
+            236.274,
+            29.432
+          ],
+          [
+            231.475,
+            28.893
+          ],
+          [
+            230.532,
+            28.805
+          ],
+          [
+            229.591,
+            28.701
+          ],
+          [
+            228.651,
+            28.58
+          ],
+          [
+            227.713,
+            28.443
+          ],
+          [
+            226.778,
+            28.29
+          ],
+          [
+            225.846,
+            28.12
+          ],
+          [
+            224.916,
+            27.934
+          ],
+          [
+            223.99,
+            27.731
+          ],
+          [
+            223.068,
+            27.513
+          ],
+          [
+            222.149,
+            27.278
+          ],
+          [
+            221.235,
+            27.027
+          ],
+          [
+            220.326,
+            26.76
+          ],
+          [
+            219.42,
+            26.477
+          ],
+          [
+            218.52,
+            26.179
+          ],
+          [
+            217.626,
+            25.865
+          ],
+          [
+            216.737,
+            25.535
+          ],
+          [
+            215.853,
+            25.19
+          ],
+          [
+            214.976,
+            24.829
+          ],
+          [
+            214.106,
+            24.453
+          ],
+          [
+            213.242,
+            24.062
+          ],
+          [
+            212.385,
+            23.655
+          ],
+          [
+            211.535,
+            23.234
+          ],
+          [
+            210.692,
+            22.798
+          ],
+          [
+            209.857,
+            22.347
+          ],
+          [
+            209.031,
+            21.882
+          ],
+          [
+            208.212,
+            21.402
+          ],
+          [
+            207.402,
+            20.908
+          ],
+          [
+            206.6,
+            20.4
+          ],
+          [
+            205.808,
+            19.879
+          ],
+          [
+            205.025,
+            19.343
+          ],
+          [
+            204.251,
+            18.794
+          ],
+          [
+            203.486,
+            18.231
+          ],
+          [
+            202.732,
+            17.655
+          ],
+          [
+            201.988,
+            17.066
+          ],
+          [
+            201.255,
+            16.464
+          ],
+          [
+            200.531,
+            15.849
+          ],
+          [
+            199.819,
+            15.222
+          ],
+          [
+            199.118,
+            14.583
+          ],
+          [
+            198.428,
+            13.931
+          ],
+          [
+            197.749,
+            13.267
+          ],
+          [
+            197.082,
+            12.592
+          ],
+          [
+            196.427,
+            11.905
+          ],
+          [
+            195.784,
+            11.207
+          ],
+          [
+            195.153,
+            10.497
+          ],
+          [
+            194.535,
+            9.777
+          ],
+          [
+            193.929,
+            9.046
+          ],
+          [
+            193.337,
+            8.305
+          ],
+          [
+            192.757,
+            7.554
+          ],
+          [
+            192.19,
+            6.792
+          ],
+          [
+            191.637,
+            6.021
+          ],
+          [
+            191.097,
+            5.24
+          ],
+          [
+            190.571,
+            4.45
+          ],
+          [
+            190.059,
+            3.651
+          ],
+          [
+            189.561,
+            2.844
+          ],
+          [
+            189.076,
+            2.027
+          ],
+          [
+            188.607,
+            1.203
+          ],
+          [
+            188.152,
+            0.37
+          ],
+          [
+            187.711,
+            -0.471
+          ],
+          [
+            187.285,
+            -1.318
+          ],
+          [
+            186.873,
+            -2.174
+          ],
+          [
+            186.477,
+            -3.036
+          ],
+          [
+            186.096,
+            -3.905
+          ],
+          [
+            185.73,
+            -4.78
+          ],
+          [
+            185.38,
+            -5.662
+          ],
+          [
+            185.044,
+            -6.549
+          ],
+          [
+            184.724,
+            -7.442
+          ],
+          [
+            184.42,
+            -8.34
+          ],
+          [
+            184.132,
+            -9.244
+          ],
+          [
+            183.859,
+            -10.152
+          ],
+          [
+            183.602,
+            -11.065
+          ],
+          [
+            183.362,
+            -11.982
+          ],
+          [
+            183.137,
+            -12.904
+          ],
+          [
+            182.928,
+            -13.828
+          ],
+          [
+            182.735,
+            -14.757
+          ],
+          [
+            182.337,
+            -22.416
+          ],
+          [
+            183.751,
+            -51.082
+          ],
+          [
+            183.74,
+            -52.008
+          ],
+          [
+            187.377,
+            -122.777
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3399,
+      "properties": {
+        "OBJECTID": 3399,
+        "GRID_HIGH": 7740,
+        "GRID_LOW": 7432,
+        "ENG_UNIQUE": "AFRICA-1",
+        "TWP_ID": null,
+        "ROAD_ID": 31,
+        "SEGMENT_ID": 2,
+        "SUBSEG_ID": 1,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 45,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "C",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 631000201,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "0",
+        "L_ADD_FROM": "0",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AFRICA",
+        "STR_TYPE": "RD",
+        "RD_NUM": 21,
+        "NLFID": "CDELCR00021**C",
+        "PRE_TYPE": " ",
+        "LSN": "AFRICA RD",
+        "PNAME": "AFRICA",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 196.0921165391289
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -235.211,
+            80.283
+          ],
+          [
+            -238.912,
+            75.3
+          ],
+          [
+            -264.513,
+            42.68
+          ],
+          [
+            -270.824,
+            33.837
+          ],
+          [
+            -271.532,
+            32.834
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4299,
+      "properties": {
+        "OBJECTID": 4299,
+        "GRID_HIGH": 5000,
+        "GRID_LOW": 4700,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 566,
+        "SUBSEG_ID": 1,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642056601,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "0",
+        "L_ADD_FROM": "0",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AUGUSTA WOODS",
+        "STR_TYPE": "CT",
+        "RD_NUM": 980,
+        "NLFID": "TDELTR00980**C",
+        "PRE_TYPE": " ",
+        "LSN": "AUGUSTA WOODS CT",
+        "PNAME": "AUGUSTA WOODS",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 150.9234326834573
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -271.532,
+            32.834
+          ],
+          [
+            -255.536,
+            22.839
+          ],
+          [
+            -255.083,
+            22.604
+          ],
+          [
+            -254.752,
+            22.438
+          ],
+          [
+            -254.309,
+            22.223
+          ],
+          [
+            -253.751,
+            21.962
+          ],
+          [
+            -253.301,
+            21.76
+          ],
+          [
+            -252.849,
+            21.565
+          ],
+          [
+            -252.509,
+            21.423
+          ],
+          [
+            -252.166,
+            21.285
+          ],
+          [
+            -251.593,
+            21.062
+          ],
+          [
+            -251.131,
+            20.892
+          ],
+          [
+            -250.668,
+            20.727
+          ],
+          [
+            -250.318,
+            20.609
+          ],
+          [
+            -249.734,
+            20.419
+          ],
+          [
+            -249.146,
+            20.24
+          ],
+          [
+            -248.555,
+            20.071
+          ],
+          [
+            -248.2,
+            19.975
+          ],
+          [
+            -247.724,
+            19.853
+          ],
+          [
+            -247.247,
+            19.738
+          ],
+          [
+            -246.888,
+            19.656
+          ],
+          [
+            -246.409,
+            19.552
+          ],
+          [
+            -246.048,
+            19.479
+          ],
+          [
+            -245.566,
+            19.387
+          ],
+          [
+            -245.204,
+            19.323
+          ],
+          [
+            -244.841,
+            19.263
+          ],
+          [
+            -244.357,
+            19.189
+          ],
+          [
+            -243.993,
+            19.138
+          ],
+          [
+            -243.508,
+            19.075
+          ],
+          [
+            -243.142,
+            19.033
+          ],
+          [
+            -242.655,
+            18.984
+          ],
+          [
+            -242.29,
+            18.95
+          ],
+          [
+            -241.802,
+            18.913
+          ],
+          [
+            -241.191,
+            18.875
+          ],
+          [
+            -240.581,
+            18.849
+          ],
+          [
+            -239.97,
+            18.833
+          ],
+          [
+            -239.359,
+            18.829
+          ],
+          [
+            -238.87,
+            18.833
+          ],
+          [
+            -238.504,
+            18.841
+          ],
+          [
+            -238.023,
+            18.857
+          ],
+          [
+            -229.055,
+            18.761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4312,
+      "properties": {
+        "OBJECTID": 4312,
+        "GRID_HIGH": 5000,
+        "GRID_LOW": 4700,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 566,
+        "SUBSEG_ID": 0,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642056600,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "4907",
+        "L_ADD_FROM": "4851",
+        "R_ADD_TO": "4918",
+        "R_ADD_FROM": "4802",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AUGUSTA WOODS",
+        "STR_TYPE": "CT",
+        "RD_NUM": 980,
+        "NLFID": "TDELTR00980**C",
+        "PRE_TYPE": " ",
+        "LSN": "AUGUSTA WOODS CT",
+        "PNAME": "AUGUSTA WOODS",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 472.23348638138225
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -229.055,
+            18.761
+          ],
+          [
+            -136.784,
+            22.999
+          ],
+          [
+            -136.474,
+            23.013
+          ],
+          [
+            -136.163,
+            23.025
+          ],
+          [
+            -135.853,
+            23.035
+          ],
+          [
+            -135.542,
+            23.044
+          ],
+          [
+            -135.232,
+            23.051
+          ],
+          [
+            -134.921,
+            23.056
+          ],
+          [
+            -134.61,
+            23.059
+          ],
+          [
+            -134.3,
+            23.06
+          ],
+          [
+            -133.989,
+            23.06
+          ],
+          [
+            -133.678,
+            23.057
+          ],
+          [
+            -133.367,
+            23.053
+          ],
+          [
+            -133.056,
+            23.048
+          ],
+          [
+            -132.745,
+            23.04
+          ],
+          [
+            -132.435,
+            23.031
+          ],
+          [
+            -132.124,
+            23.02
+          ],
+          [
+            -131.813,
+            23.007
+          ],
+          [
+            -131.503,
+            22.992
+          ],
+          [
+            -131.192,
+            22.976
+          ],
+          [
+            -130.882,
+            22.958
+          ],
+          [
+            -130.571,
+            22.938
+          ],
+          [
+            -130.261,
+            22.916
+          ],
+          [
+            -129.95,
+            22.892
+          ],
+          [
+            -129.64,
+            22.867
+          ],
+          [
+            -129.331,
+            22.84
+          ],
+          [
+            -129.021,
+            22.811
+          ],
+          [
+            -128.711,
+            22.78
+          ],
+          [
+            -128.402,
+            22.748
+          ],
+          [
+            -128.092,
+            22.714
+          ],
+          [
+            -127.783,
+            22.678
+          ],
+          [
+            -127.474,
+            22.64
+          ],
+          [
+            -127.165,
+            22.601
+          ],
+          [
+            -126.857,
+            22.559
+          ],
+          [
+            -126.548,
+            22.516
+          ],
+          [
+            -126.24,
+            22.471
+          ],
+          [
+            -125.932,
+            22.425
+          ],
+          [
+            -125.624,
+            22.377
+          ],
+          [
+            -125.317,
+            22.327
+          ],
+          [
+            -125.01,
+            22.275
+          ],
+          [
+            -124.703,
+            22.221
+          ],
+          [
+            -124.396,
+            22.166
+          ],
+          [
+            -124.09,
+            22.109
+          ],
+          [
+            -123.784,
+            22.05
+          ],
+          [
+            -123.478,
+            21.989
+          ],
+          [
+            -123.173,
+            21.927
+          ],
+          [
+            -122.868,
+            21.863
+          ],
+          [
+            -122.563,
+            21.797
+          ],
+          [
+            -122.259,
+            21.73
+          ],
+          [
+            -121.955,
+            21.66
+          ],
+          [
+            -121.651,
+            21.589
+          ],
+          [
+            -121.348,
+            21.517
+          ],
+          [
+            -121.046,
+            21.442
+          ],
+          [
+            -120.743,
+            21.366
+          ],
+          [
+            -120.441,
+            21.288
+          ],
+          [
+            -120.14,
+            21.208
+          ],
+          [
+            -119.839,
+            21.127
+          ],
+          [
+            -119.538,
+            21.044
+          ],
+          [
+            -119.238,
+            20.959
+          ],
+          [
+            -118.938,
+            20.872
+          ],
+          [
+            -118.639,
+            20.784
+          ],
+          [
+            -118.34,
+            20.694
+          ],
+          [
+            -118.042,
+            20.603
+          ],
+          [
+            -117.744,
+            20.509
+          ],
+          [
+            -117.447,
+            20.414
+          ],
+          [
+            -117.15,
+            20.318
+          ],
+          [
+            -87.149,
+            10.291
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5124,
+      "properties": {
+        "OBJECTID": 5124,
+        "GRID_HIGH": 192,
+        "GRID_LOW": 162,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 61,
+        "SEGMENT_ID": 343,
+        "SUBSEG_ID": 18,
+        "R_CITY": "WESTERVILLE",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "83342",
+        "R_FIPS": "83342",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 20,
+        "L_CITY": "WESTERVILLE",
+        "L_TWP": " ",
+        "R_TWP": " ",
+        "JURISDIC": "P",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 661034318,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "192",
+        "L_ADD_FROM": "192",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "CLEAR WATER",
+        "STR_TYPE": "DR",
+        "RD_NUM": 80158,
+        "NLFID": "PDELMR80158**C",
+        "PRE_TYPE": " ",
+        "LSN": "CLEAR WATER DR",
+        "PNAME": "CLEAR WATER",
+        "L_COMM": "WESTERVILLE",
+        "R_COMM": "WESTERVILLE",
+        "SHIELD": " ",
+        "SHAPE_Length": 68.16188348312548
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            527.053,
+            75.72
+          ],
+          [
+            531.555,
+            74.947
+          ],
+          [
+            538.01,
+            76.25
+          ],
+          [
+            547.07,
+            79.487
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5125,
+      "properties": {
+        "OBJECTID": 5125,
+        "GRID_HIGH": 889,
+        "GRID_LOW": 869,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 61,
+        "SEGMENT_ID": 343,
+        "SUBSEG_ID": 20,
+        "R_CITY": "WESTERVILLE",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "83342",
+        "R_FIPS": "83342",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 20,
+        "L_CITY": "WESTERVILLE",
+        "L_TWP": " ",
+        "R_TWP": " ",
+        "JURISDIC": "P",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 661034320,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "889",
+        "L_ADD_FROM": "869",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "LONGBOW",
+        "STR_TYPE": "CT",
+        "RD_NUM": 80165,
+        "NLFID": "PDELMR80165**C",
+        "PRE_TYPE": " ",
+        "LSN": "LONGBOW CT",
+        "PNAME": "LONGBOW",
+        "L_COMM": "WESTERVILLE",
+        "R_COMM": "WESTERVILLE",
+        "SHIELD": " ",
+        "SHAPE_Length": 442.02581178977755
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            511.523,
+            206.847
+          ],
+          [
+            517.028,
+            111.11
+          ],
+          [
+            518.278,
+            88.467
+          ],
+          [
+            520.359,
+            82.008
+          ],
+          [
+            523.12,
+            78.214
+          ],
+          [
+            526.888,
+            75.749
+          ],
+          [
+            527.053,
+            75.72
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6826,
+      "properties": {
+        "OBJECTID": 6826,
+        "GRID_HIGH": 797,
+        "GRID_LOW": 458,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 35,
+        "SEGMENT_ID": 2,
+        "SUBSEG_ID": 9,
+        "R_CITY": "WESTERVILLE",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "83342",
+        "R_FIPS": "83342",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 45,
+        "L_CITY": "WESTERVILLE",
+        "L_TWP": " ",
+        "R_TWP": " ",
+        "JURISDIC": "M",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": "N/NORTH//",
+        "ALT_NAME": "WEST/WEST/NORTHWEST/NORTH WEST",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": "ST/ST/ST/ST",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 635000209,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "0",
+        "L_ADD_FROM": "0",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AFRICA",
+        "STR_TYPE": "RD",
+        "RD_NUM": 21,
+        "NLFID": "CDELCR00021**C",
+        "PRE_TYPE": " ",
+        "LSN": "AFRICA RD",
+        "PNAME": "AFRICA",
+        "L_COMM": "WESTERVILLE",
+        "R_COMM": "WESTERVILLE",
+        "SHIELD": " ",
+        "SHAPE_Length": 133.59777352638181
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -211.474,
+            113.363
+          ],
+          [
+            -221.185,
+            99.557
+          ],
+          [
+            -230.009,
+            87.288
+          ],
+          [
+            -235.211,
+            80.283
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8877,
+      "properties": {
+        "OBJECTID": 8877,
+        "GRID_HIGH": 7700,
+        "GRID_LOW": 7400,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 42,
+        "SEGMENT_ID": 566,
+        "SUBSEG_ID": 2,
+        "R_CITY": " ",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "29694",
+        "R_FIPS": "29694",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 25,
+        "L_CITY": " ",
+        "L_TWP": "GENOA TWP",
+        "R_TWP": "GENOA TWP",
+        "JURISDIC": "T",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": "AUGUSTA WOODS",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": "TERRACE",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 642056602,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "7482",
+        "L_ADD_FROM": "7604",
+        "R_ADD_TO": "7475",
+        "R_ADD_FROM": "7601",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AUGUSTA WOODS",
+        "STR_TYPE": "TER",
+        "RD_NUM": 1275,
+        "NLFID": "TDELTR01275**C",
+        "PRE_TYPE": " ",
+        "LSN": "AUGUSTA WOODS TER",
+        "PNAME": "AUGUSTA WOODS",
+        "L_COMM": "GENOA TWP",
+        "R_COMM": "GENOA TWP",
+        "SHIELD": " ",
+        "SHAPE_Length": 706.1816771751536
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -229.055,
+            18.761
+          ],
+          [
+            -227.363,
+            -28.338
+          ],
+          [
+            -227.305,
+            -29.345
+          ],
+          [
+            -227.233,
+            -30.284
+          ],
+          [
+            -227.146,
+            -31.222
+          ],
+          [
+            -227.042,
+            -32.158
+          ],
+          [
+            -226.922,
+            -33.092
+          ],
+          [
+            -226.785,
+            -34.024
+          ],
+          [
+            -226.632,
+            -34.953
+          ],
+          [
+            -226.463,
+            -35.879
+          ],
+          [
+            -226.277,
+            -36.802
+          ],
+          [
+            -226.076,
+            -37.721
+          ],
+          [
+            -225.858,
+            -38.637
+          ],
+          [
+            -225.624,
+            -39.549
+          ],
+          [
+            -225.375,
+            -40.456
+          ],
+          [
+            -225.109,
+            -41.359
+          ],
+          [
+            -224.828,
+            -42.258
+          ],
+          [
+            -224.531,
+            -43.15
+          ],
+          [
+            -224.219,
+            -44.038
+          ],
+          [
+            -223.891,
+            -44.92
+          ],
+          [
+            -223.547,
+            -45.796
+          ],
+          [
+            -223.189,
+            -46.666
+          ],
+          [
+            -222.815,
+            -47.529
+          ],
+          [
+            -222.426,
+            -48.386
+          ],
+          [
+            -222.022,
+            -49.235
+          ],
+          [
+            -221.603,
+            -50.078
+          ],
+          [
+            -221.17,
+            -50.913
+          ],
+          [
+            -220.722,
+            -51.74
+          ],
+          [
+            -220.26,
+            -52.559
+          ],
+          [
+            -219.783,
+            -53.37
+          ],
+          [
+            -219.292,
+            -54.173
+          ],
+          [
+            -218.788,
+            -54.967
+          ],
+          [
+            -218.269,
+            -55.752
+          ],
+          [
+            -217.737,
+            -56.528
+          ],
+          [
+            -217.191,
+            -57.294
+          ],
+          [
+            -216.632,
+            -58.051
+          ],
+          [
+            -216.06,
+            -58.797
+          ],
+          [
+            -215.475,
+            -59.534
+          ],
+          [
+            -214.876,
+            -60.261
+          ],
+          [
+            -214.266,
+            -60.977
+          ],
+          [
+            -213.643,
+            -61.682
+          ],
+          [
+            -213.007,
+            -62.376
+          ],
+          [
+            -212.359,
+            -63.058
+          ],
+          [
+            -211.7,
+            -63.73
+          ],
+          [
+            -211.029,
+            -64.39
+          ],
+          [
+            -210.347,
+            -65.038
+          ],
+          [
+            -209.893,
+            -65.453
+          ],
+          [
+            -209.592,
+            -65.729
+          ],
+          [
+            -208.948,
+            -66.298
+          ],
+          [
+            -208.232,
+            -66.91
+          ],
+          [
+            -207.506,
+            -67.509
+          ],
+          [
+            -206.769,
+            -68.095
+          ],
+          [
+            -206.023,
+            -68.669
+          ],
+          [
+            -205.265,
+            -69.229
+          ],
+          [
+            -204.499,
+            -69.776
+          ],
+          [
+            -203.723,
+            -70.31
+          ],
+          [
+            -202.937,
+            -70.83
+          ],
+          [
+            -202.143,
+            -71.337
+          ],
+          [
+            -201.34,
+            -71.829
+          ],
+          [
+            -200.529,
+            -72.308
+          ],
+          [
+            -199.709,
+            -72.772
+          ],
+          [
+            -198.881,
+            -73.222
+          ],
+          [
+            -198.045,
+            -73.658
+          ],
+          [
+            -197.201,
+            -74.079
+          ],
+          [
+            -196.351,
+            -74.485
+          ],
+          [
+            -195.493,
+            -74.876
+          ],
+          [
+            -194.629,
+            -75.253
+          ],
+          [
+            -193.758,
+            -75.614
+          ],
+          [
+            -192.88,
+            -75.961
+          ],
+          [
+            -191.997,
+            -76.292
+          ],
+          [
+            -191.108,
+            -76.608
+          ],
+          [
+            -190.214,
+            -76.908
+          ],
+          [
+            -189.314,
+            -77.192
+          ],
+          [
+            -188.41,
+            -77.461
+          ],
+          [
+            -187.501,
+            -77.714
+          ],
+          [
+            -186.588,
+            -77.952
+          ],
+          [
+            -185.67,
+            -78.174
+          ],
+          [
+            -184.749,
+            -78.379
+          ],
+          [
+            -183.824,
+            -78.569
+          ],
+          [
+            -182.896,
+            -78.742
+          ],
+          [
+            -181.965,
+            -78.9
+          ],
+          [
+            -181.032,
+            -79.041
+          ],
+          [
+            -180.096,
+            -79.166
+          ],
+          [
+            -179.157,
+            -79.275
+          ],
+          [
+            -178.217,
+            -79.368
+          ],
+          [
+            -177.276,
+            -79.444
+          ],
+          [
+            -176.333,
+            -79.504
+          ],
+          [
+            -175.389,
+            -79.548
+          ],
+          [
+            -174.445,
+            -79.574
+          ],
+          [
+            -173.499,
+            -79.586
+          ],
+          [
+            -172.554,
+            -79.58
+          ],
+          [
+            -171.609,
+            -79.558
+          ],
+          [
+            -170.665,
+            -79.52
+          ],
+          [
+            -127.474,
+            -77.515
+          ],
+          [
+            -123.666,
+            -77.535
+          ],
+          [
+            -120.571,
+            -77.346
+          ],
+          [
+            -117.549,
+            -77.361
+          ],
+          [
+            -113.768,
+            -77.889
+          ],
+          [
+            -109.812,
+            -78.67
+          ],
+          [
+            -105.704,
+            -79.605
+          ],
+          [
+            -101.143,
+            -81.151
+          ],
+          [
+            -96.428,
+            -82.545
+          ],
+          [
+            -91.721,
+            -85.31
+          ],
+          [
+            -89.533,
+            -87.082
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10244,
+      "properties": {
+        "OBJECTID": 10244,
+        "GRID_HIGH": 498,
+        "GRID_LOW": 361,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 63,
+        "SEGMENT_ID": 2,
+        "SUBSEG_ID": 5,
+        "R_CITY": "WESTERVILLE",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "83342",
+        "R_FIPS": "83342",
+        "CARDINAL": "C",
+        "LANES": 2,
+        "SPEED": 20,
+        "L_CITY": "WESTERVILLE",
+        "L_TWP": " ",
+        "R_TWP": " ",
+        "JURISDIC": "P",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": "True",
+        "DIV": "N",
+        "ALT_PRE": " ",
+        "ALT_NAME": " ",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": " ",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 663000205,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "364",
+        "L_ADD_FROM": "498",
+        "R_ADD_TO": "361",
+        "R_ADD_FROM": "497",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "WESTGREEN",
+        "STR_TYPE": "LN",
+        "RD_NUM": 80180,
+        "NLFID": "PDELMR80180**C",
+        "PRE_TYPE": " ",
+        "LSN": "WESTGREEN LN",
+        "PNAME": "WESTGREEN",
+        "L_COMM": "WESTERVILLE",
+        "R_COMM": "WESTERVILLE",
+        "SHIELD": " ",
+        "SHAPE_Length": 1992.517767221005
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -780.606,
+            107.703
+          ],
+          [
+            -779.085,
+            106.892
+          ],
+          [
+            -776.978,
+            106.111
+          ],
+          [
+            -774.811,
+            105.34
+          ],
+          [
+            -770.901,
+            105.083
+          ],
+          [
+            -766.925,
+            105.041
+          ],
+          [
+            -761.301,
+            106.363
+          ],
+          [
+            -731.205,
+            114.987
+          ],
+          [
+            -724.121,
+            117.224
+          ],
+          [
+            -715.923,
+            119.281
+          ],
+          [
+            -706.26,
+            120.282
+          ],
+          [
+            -695.767,
+            119.598
+          ],
+          [
+            -686.334,
+            116.821
+          ],
+          [
+            -675.442,
+            111.936
+          ],
+          [
+            -664.135,
+            106.21
+          ],
+          [
+            -654.488,
+            104.062
+          ],
+          [
+            -644.411,
+            104.01
+          ],
+          [
+            -636.324,
+            106.256
+          ],
+          [
+            -628.992,
+            110.034
+          ],
+          [
+            -622.283,
+            116.041
+          ],
+          [
+            -614.61,
+            124.27
+          ],
+          [
+            -612.597,
+            126.436
+          ],
+          [
+            -607.857,
+            131.429
+          ],
+          [
+            -602.696,
+            135.987
+          ],
+          [
+            -597.155,
+            140.073
+          ],
+          [
+            -591.275,
+            143.656
+          ],
+          [
+            -586.86,
+            145.93
+          ],
+          [
+            -582.204,
+            147.655
+          ],
+          [
+            -577.373,
+            148.806
+          ],
+          [
+            -572.439,
+            149.368
+          ],
+          [
+            -567.473,
+            149.331
+          ],
+          [
+            -562.548,
+            148.696
+          ],
+          [
+            -557.735,
+            147.473
+          ],
+          [
+            -553.3,
+            146.18
+          ],
+          [
+            -549.042,
+            144.386
+          ],
+          [
+            -545.018,
+            142.116
+          ],
+          [
+            -541.282,
+            139.398
+          ],
+          [
+            -537.883,
+            136.269
+          ],
+          [
+            -531.186,
+            129.975
+          ],
+          [
+            -525.449,
+            125.946
+          ],
+          [
+            -519.384,
+            122.433
+          ],
+          [
+            -513.035,
+            119.461
+          ],
+          [
+            -507.43,
+            117.455
+          ],
+          [
+            -501.63,
+            116.112
+          ],
+          [
+            -495.714,
+            115.448
+          ],
+          [
+            -489.761,
+            115.474
+          ],
+          [
+            -483.851,
+            116.189
+          ],
+          [
+            -477.796,
+            118.006
+          ],
+          [
+            -471.739,
+            119.991
+          ],
+          [
+            -461.592,
+            122.75
+          ],
+          [
+            -436.261,
+            129.071
+          ],
+          [
+            -423.482,
+            130.999
+          ],
+          [
+            -411.219,
+            131.44
+          ],
+          [
+            -394.931,
+            130.854
+          ],
+          [
+            -379.821,
+            129.602
+          ],
+          [
+            -371.594,
+            129.224
+          ],
+          [
+            -361.175,
+            130.347
+          ],
+          [
+            -346.886,
+            132.962
+          ],
+          [
+            -330.408,
+            136.742
+          ],
+          [
+            -319.313,
+            138.701
+          ],
+          [
+            -308.058,
+            139.148
+          ],
+          [
+            -296.391,
+            139.247
+          ],
+          [
+            -285.362,
+            138.997
+          ],
+          [
+            -276.465,
+            138.178
+          ],
+          [
+            -265.831,
+            136.383
+          ],
+          [
+            -259.541,
+            134.611
+          ],
+          [
+            -251.146,
+            132.245
+          ],
+          [
+            -211.474,
+            113.363
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10857,
+      "properties": {
+        "OBJECTID": 10857,
+        "GRID_HIGH": 797,
+        "GRID_LOW": 458,
+        "ENG_UNIQUE": " ",
+        "TWP_ID": null,
+        "ROAD_ID": 35,
+        "SEGMENT_ID": 2,
+        "SUBSEG_ID": 8,
+        "R_CITY": "WESTERVILLE",
+        "L_COUNTY": "DEL",
+        "R_COUNTY": "DEL",
+        "L_STATE": "OH",
+        "R_STATE": "OH",
+        "L_FIPS": "83342",
+        "R_FIPS": "83342",
+        "CARDINAL": "C",
+        "LANES": 3,
+        "SPEED": 45,
+        "L_CITY": "WESTERVILLE",
+        "L_TWP": " ",
+        "R_TWP": " ",
+        "JURISDIC": "M",
+        "BEG_LOG": 0,
+        "LENGTH3D": 0,
+        "STYPE": "P",
+        "DIR_TRAV": "B",
+        "REV_DIR": " ",
+        "DIV": "N",
+        "ALT_PRE": "N/NORTH//",
+        "ALT_NAME": "WEST/WEST/NORTHWEST/NORTH WEST",
+        "ALT_SUFFIX": " ",
+        "ALT_TYPE": "ST/ST/ST/ST",
+        "END_LOG": 0,
+        "BEG_LOG_2": 0,
+        "END_LOG_2": 0,
+        "NLF_ID_2": " ",
+        "OVERLAP": " ",
+        "SEG_ID": 635000208,
+        "STR_PRE": " ",
+        "STR_SUFFIX": " ",
+        "L_ADD_TO": "0",
+        "L_ADD_FROM": "0",
+        "R_ADD_TO": "0",
+        "R_ADD_FROM": "0",
+        "L_ZIP": "43082",
+        "R_ZIP": "43082",
+        "STR_NAME": "AFRICA",
+        "STR_TYPE": "RD",
+        "RD_NUM": 21,
+        "NLFID": "CDELCR00021**C",
+        "PRE_TYPE": " ",
+        "LSN": "AFRICA RD",
+        "PNAME": "AFRICA",
+        "L_COMM": "WESTERVILLE",
+        "R_COMM": "WESTERVILLE",
+        "SHIELD": " ",
+        "SHAPE_Length": 432.5730291998934
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -163.521,
+            234.386
+          ],
+          [
+            -164.268,
+            226.893
+          ],
+          [
+            -166.128,
+            218.418
+          ],
+          [
+            -167.212,
+            213.769
+          ],
+          [
+            -167.846,
+            209.131
+          ],
+          [
+            -168.979,
+            202.297
+          ],
+          [
+            -171.108,
+            192.383
+          ],
+          [
+            -174.697,
+            182.661
+          ],
+          [
+            -176.326,
+            179.076
+          ],
+          [
+            -178.475,
+            173.632
+          ],
+          [
+            -181.24,
+            166.07
+          ],
+          [
+            -185.522,
+            158.213
+          ],
+          [
+            -190.117,
+            148.236
+          ],
+          [
+            -200.215,
+            129.298
+          ],
+          [
+            -211.474,
+            113.363
+          ]
+        ]
+      }
+    }
+  ]
+}
