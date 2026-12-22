@@ -14,6 +14,7 @@ import {
   positionWorld,
   sin,
   smoothstep,
+  step,
   texture,
   uniform,
   uv,
@@ -22,12 +23,126 @@ import {
 import { ELEVATION_EXAGGERATION } from "../data/spatialLoader";
 import type { SpatialDataset } from "../types/spatial";
 
+export interface LotExcavationState {
+  id: number;
+  pitRingWorldXZ: Array<[number, number]>;
+  centerXZ: [number, number];
+  pitOpen01: number;
+  lotDisturbed01: number;
+}
+
 export interface TerrainRig {
   group: THREE.Group;
   updateYear: (year: number) => void;
   setContoursVisible: (visible: boolean) => void;
   setZonesVisible: (visible: boolean) => void;
   setStreetsVisible: (visible: boolean) => void;
+  setLotExcavationStates: (states: LotExcavationState[]) => void;
+}
+
+/**
+ * Dynamic multi-lot excavation cutout & disturbed grading texture spanning all of
+ * Augusta Woods Ct and Augusta Woods Ter (x in [-345, 115], z in [-180, 100]) so
+ * any number of active builds can open clean terrain basement holes simultaneously.
+ */
+interface MultiLotExcavationLayer {
+  minX: number;
+  spanX: number;
+  minZ: number;
+  spanZ: number;
+  texture: THREE.CanvasTexture;
+  updateStates: (states: LotExcavationState[]) => void;
+}
+
+function createMultiLotExcavationLayer(): MultiLotExcavationLayer {
+  const width = 1024;
+  const height = 640;
+  const minX = -345;
+  const spanX = 460; // -345 .. +115
+  const minZ = -180;
+  const spanZ = 280; // -180 .. +100
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, width, height);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.flipY = false;
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.needsUpdate = true;
+
+  const toPxX = (x: number) => ((x - minX) / spanX) * width;
+  const toPxY = (z: number) => ((z - minZ) / spanZ) * height;
+  const pxPerMeter = width / spanX;
+
+  let lastSignature = "";
+
+  const updateStates = (states: LotExcavationState[]): void => {
+    // Build compact quantized state signature so idle frames skip canvas redraw completely
+    let sig = "";
+    for (let i = 0; i < states.length; i++) {
+      const st = states[i];
+      if (st.pitOpen01 < 0.02 && st.lotDisturbed01 < 0.02) continue;
+      sig += `${st.id}:${Math.round(st.pitOpen01 * 20)},${Math.round(st.lotDisturbed01 * 20)};`;
+    }
+    if (sig === lastSignature) return;
+    lastSignature = sig;
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, width, height);
+
+    if (sig.length === 0) {
+      texture.needsUpdate = true;
+      return;
+    }
+
+    ctx.globalCompositeOperation = "lighter";
+
+    const tracePoly = (pts: Array<[number, number]>) => {
+      if (pts.length < 3) return;
+      ctx.beginPath();
+      ctx.moveTo(toPxX(pts[0][0]), toPxY(pts[0][1]));
+      for (let k = 1; k < pts.length; k++) {
+        ctx.lineTo(toPxX(pts[k][0]), toPxY(pts[k][1]));
+      }
+      ctx.closePath();
+    };
+
+    // Pass 1: Green channel = disturbed red-clay lot grading zone around active builds
+    for (let i = 0; i < states.length; i++) {
+      const st = states[i];
+      if (st.lotDisturbed01 < 0.02 || st.pitRingWorldXZ.length < 3) continue;
+      const gByte = Math.min(255, Math.round(st.lotDisturbed01 * 255));
+      ctx.fillStyle = `rgb(0, ${gByte}, 0)`;
+      ctx.strokeStyle = `rgb(0, ${gByte}, 0)`;
+      ctx.lineWidth = 10.5 * pxPerMeter;
+      ctx.lineJoin = "round";
+      tracePoly(st.pitRingWorldXZ);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Pass 2: Red channel = alpha-tested basement pit cutout strictly inside pit walls
+    for (let i = 0; i < states.length; i++) {
+      const st = states[i];
+      if (st.pitOpen01 < 0.02 || st.pitRingWorldXZ.length < 3) continue;
+      const rByte = Math.min(255, Math.round(st.pitOpen01 * 255));
+      ctx.fillStyle = `rgb(${rByte}, 0, 0)`;
+      tracePoly(st.pitRingWorldXZ);
+      ctx.fill();
+    }
+
+    texture.needsUpdate = true;
+  };
+
+  return { minX, spanX, minZ, spanZ, texture, updateStates };
 }
 
 function buildTerrainSkirt(
@@ -147,6 +262,9 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
   const uContoursOpacity = uniform(0.55);
   const uZonesOpacity = uniform(0.54);
   const uStreetsOpacity = uniform(1.0);
+
+  const multiLotExcavation = createMultiLotExcavationLayer();
+
   const maxRelY = Math.max(1, dem.reliefMeters * ELEVATION_EXAGGERATION);
   const twoFootWorldStep = 0.6096012 * ELEVATION_EXAGGERATION;
   const tenFootWorldStep = twoFootWorldStep * 5.0;
@@ -215,7 +333,26 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
 
   // Phase 2 clearing -> clay grading -> established turf
   const p2Surface = mix(gradedClay, lawnGreen, p2Lawn);
-  const withPhase2 = mix(withPhase1, p2Surface, phase2Mask.mul(p2Clear).mul(0.88));
+  const withPhase2Base = mix(withPhase1, p2Surface, phase2Mask.mul(p2Clear).mul(0.88));
+
+  // Dynamic multi-lot construction disturbance & basement cutouts across Augusta Woods Ct & Ter
+  const rawExcU = positionWorld.x
+    .sub(float(multiLotExcavation.minX))
+    .div(float(multiLotExcavation.spanX));
+  const rawExcV = positionWorld.z
+    .sub(float(multiLotExcavation.minZ))
+    .div(float(multiLotExcavation.spanZ));
+  const inExcBox = step(float(0.0), rawExcU)
+    .mul(step(rawExcU, float(1.0)))
+    .mul(step(float(0.0), rawExcV))
+    .mul(step(rawExcV, float(1.0)));
+  const excSample = texture(
+    multiLotExcavation.texture,
+    vec2(clamp(rawExcU, 0.0, 1.0), clamp(rawExcV, 0.0, 1.0))
+  );
+  const disturbedLot = excSample.g.mul(inExcBox);
+  const withPhase2 = mix(withPhase2Base, gradedClay.mul(0.86), disturbedLot.mul(0.92));
+  const pitCutMaskNode = excSample.r.mul(inExcBox);
 
   // Full road ROW & cul-de-sac fill with multi-scale black asphalt aggregate texture
   const asphaltMacroCell = floor(positionWorld.xz.mul(0.45));
@@ -288,6 +425,8 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
     metalness: 0.02,
   });
   material.colorNode = finalColor;
+  material.opacityNode = float(1.0).sub(pitCutMaskNode);
+  material.alphaTest = 0.5;
 
   const terrainMesh = new THREE.Mesh(geometry, material);
   terrainMesh.receiveShadow = true;
@@ -313,6 +452,9 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
     },
     setStreetsVisible: (visible: boolean) => {
       uStreetsOpacity.value = visible ? 1.0 : 0.0;
+    },
+    setLotExcavationStates: (states: LotExcavationState[]) => {
+      multiLotExcavation.updateStates(states);
     },
   };
 }

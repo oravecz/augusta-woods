@@ -1,0 +1,7020 @@
+{
+  "source": "Delaware County, Ohio Auditor (transfer.asp) + Delaware County Recorder (pre-plat deeds)",
+  "generatedAt": "2026-12-22T18:16:26.000Z",
+  "parcelCount": 209,
+  "transferCount": 942,
+  "parcels": {
+    "31732408093000": [
+      {
+        "date": "1998-05-20",
+        "year": 1998.38082,
+        "owner": "HOMEWOOD CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-09-03",
+        "year": 1998.67123,
+        "owner": "FRANKLIN HOME BUILDERS INC",
+        "type": "Change Owner",
+        "amount": 126000
+      },
+      {
+        "date": "1999-01-29",
+        "year": 1999.07671,
+        "owner": "HOMEWOOD CORPORATION",
+        "type": "Change Owner",
+        "amount": 177410
+      },
+      {
+        "date": "1999-07-01",
+        "year": 1999.49589,
+        "owner": "RENDELMAN JOHN BRENDA B",
+        "type": "Change Owner",
+        "amount": 260842
+      },
+      {
+        "date": "2002-07-16",
+        "year": 2002.53699,
+        "owner": "BRITTS TIMOTHY S MAUREEN O",
+        "type": "Change Owner",
+        "amount": 279000
+      },
+      {
+        "date": "2014-09-02",
+        "year": 2014.66849,
+        "owner": "HOUSTON BRAD RODGER & AMY L",
+        "type": "Change Owner",
+        "amount": 305000
+      },
+      {
+        "date": "2024-04-09",
+        "year": 2024.27049,
+        "owner": "MCCONNELL DANIEL & KAYLA",
+        "type": "Change Owner",
+        "amount": 600000
+      }
+    ],
+    "31732408092000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1997-11-05",
+        "year": 1997.84384,
+        "owner": "TRIMMER AARON D PAMELA R",
+        "type": "Change Owner",
+        "amount": 44000
+      },
+      {
+        "date": "2009-03-02",
+        "year": 2009.16438,
+        "owner": "KETTLEWELL SUSAN M",
+        "type": "Change Owner",
+        "amount": 348500
+      }
+    ],
+    "31732408091000": [
+      {
+        "date": "1997-05-06",
+        "year": 1997.34247,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1997-05-06",
+        "year": 1997.34247,
+        "owner": "BROWNING JONATHAN V",
+        "type": "Change Owner",
+        "amount": 236350
+      },
+      {
+        "date": "2006-05-26",
+        "year": 2006.39726,
+        "owner": "HOLMES MURRAY K & ANNE M",
+        "type": "Change Owner",
+        "amount": 350000
+      },
+      {
+        "date": "2017-10-30",
+        "year": 2017.8274,
+        "owner": "BOUSCHER MEGAN R & ERIC J",
+        "type": "Change Owner",
+        "amount": 362000
+      }
+    ],
+    "31732308009000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "M/I SCHOTTENSTEIN",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-10-06",
+        "year": 1998.76164,
+        "owner": "HIGHLAND LAKES SOUTH HOMEOWNERS ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31732408090000": [
+      {
+        "date": "1996-07-22",
+        "year": 1996.55464,
+        "owner": "WISMAN JACK A & GINA M",
+        "type": "Change Owner",
+        "amount": 251547
+      }
+    ],
+    "31732310005000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-10-06",
+        "year": 1998.76164,
+        "owner": "HIGHLAND LAKES SOUTH HOMEOWNERS ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31732408093001": [
+      {
+        "date": "1998-05-20",
+        "year": 1998.38082,
+        "owner": "HOMEWOOD CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-09-03",
+        "year": 1998.67123,
+        "owner": "FRANKLIN HOME BUILDERS INC",
+        "type": "Change Owner",
+        "amount": 126000
+      },
+      {
+        "date": "1999-01-29",
+        "year": 1999.07671,
+        "owner": "HOMEWOOD CORPORATION",
+        "type": "Change Owner",
+        "amount": 177410
+      },
+      {
+        "date": "1999-03-25",
+        "year": 1999.2274,
+        "owner": "PECKICH ANTHONY A JODI S",
+        "type": "Change Owner",
+        "amount": 251934
+      },
+      {
+        "date": "2001-05-16",
+        "year": 2001.36986,
+        "owner": "HINDE SUZANNE M",
+        "type": "Change Owner",
+        "amount": 267000
+      },
+      {
+        "date": "2002-03-05",
+        "year": 2002.1726,
+        "owner": "CLARK WILLIAM S",
+        "type": "Change Owner",
+        "amount": 325000
+      },
+      {
+        "date": "2021-10-01",
+        "year": 2021.74795,
+        "owner": "CONRAD AMY",
+        "type": "Change Owner",
+        "amount": 405000
+      }
+    ],
+    "31733101002000": [
+      {
+        "date": "1996-04-15",
+        "year": 1996.28689,
+        "owner": "SNOKE BRENT D",
+        "type": "Change Owner",
+        "amount": 251080
+      },
+      {
+        "date": "2014-08-06",
+        "year": 2014.59452,
+        "owner": "KING KENT F & DEBORAH L TRUSTEES",
+        "type": "Change Owner",
+        "amount": 339000
+      },
+      {
+        "date": "2019-04-19",
+        "year": 2019.29589,
+        "owner": "DELANE RENE A & ROBERT S",
+        "type": "Change Owner",
+        "amount": 415000
+      }
+    ],
+    "31733101001000": [
+      {
+        "date": "1994-08-11",
+        "year": 1994.60822,
+        "owner": "C V PERRY & CO",
+        "type": "Change Owner",
+        "amount": 330000
+      },
+      {
+        "date": "1998-04-27",
+        "year": 1998.31781,
+        "owner": "BERLIN DREW",
+        "type": "Change Owner",
+        "amount": 55000
+      },
+      {
+        "date": "1998-10-06",
+        "year": 1998.76164,
+        "owner": "GLASSTETTER JEFFREY J EYDIE K",
+        "type": "Change Owner",
+        "amount": 290242
+      },
+      {
+        "date": "2018-12-28",
+        "year": 2018.98904,
+        "owner": "RUE CHARLES F & VICTORIA K",
+        "type": "Change Owner",
+        "amount": 362000
+      },
+      {
+        "date": "2020-07-31",
+        "year": 2020.57923,
+        "owner": "RUE VICTORIA K",
+        "type": "Change Owner",
+        "amount": 20000
+      }
+    ],
+    "31733101005000": [
+      {
+        "date": "1994-12-27",
+        "year": 1994.9863,
+        "owner": "ADLER DAVID J",
+        "type": "Change Owner",
+        "amount": 280092
+      },
+      {
+        "date": "2001-06-28",
+        "year": 2001.48767,
+        "owner": "HUSTON JAMES R BRIDGET A",
+        "type": "Change Owner",
+        "amount": 325000
+      },
+      {
+        "date": "2014-04-24",
+        "year": 2014.30959,
+        "owner": "WOLFF JOHN H & SANDRA",
+        "type": "Change Owner",
+        "amount": 410000
+      },
+      {
+        "date": "2015-04-13",
+        "year": 2015.27945,
+        "owner": "WOLFF JOSH & ANGELA",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-06-27",
+        "year": 2019.48493,
+        "owner": "WALDECK STEVEN E & STEPHANIE ALYSSE",
+        "type": "Change Owner",
+        "amount": 440000
+      }
+    ],
+    "31733101003000": [
+      {
+        "date": "1995-01-04",
+        "year": 1995.00822,
+        "owner": "MANSFIELD DOUGLAS M",
+        "type": "Change Owner",
+        "amount": 253971
+      },
+      {
+        "date": "2005-12-23",
+        "year": 2005.97534,
+        "owner": "SHOULTS JENNIFER J & DANIEL C",
+        "type": "Change Owner",
+        "amount": 386000
+      }
+    ],
+    "31733101006000": [
+      {
+        "date": "1996-08-30",
+        "year": 1996.6612,
+        "owner": "PARSONS EARL W",
+        "type": "Change Owner",
+        "amount": 316500
+      },
+      {
+        "date": "2005-08-23",
+        "year": 2005.6411,
+        "owner": "LAYMAN RICHARD E & RUTH B",
+        "type": "Change Owner",
+        "amount": 365000
+      },
+      {
+        "date": "2012-05-04",
+        "year": 2012.3388,
+        "owner": "LAYMAN RICHARD & RUTH COTRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-01-31",
+        "year": 2017.08219,
+        "owner": "FETZEK CHARLES A JR & CHRISTINA M",
+        "type": "Change Owner",
+        "amount": 369000
+      }
+    ],
+    "31733101004000": [
+      {
+        "date": "1995-10-03",
+        "year": 1995.75342,
+        "owner": "POSADA HERNANCO J",
+        "type": "Change Owner",
+        "amount": 275681
+      },
+      {
+        "date": "2000-01-19",
+        "year": 2000.04918,
+        "owner": "MORRIS DOUGLAS A DENISE",
+        "type": "Change Owner",
+        "amount": 280000
+      },
+      {
+        "date": "2003-01-08",
+        "year": 2003.01918,
+        "owner": "SHEPARDSON KEITH J & DAWN",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-01-08",
+        "year": 2003.01918,
+        "owner": "SHEPARDSON KEITH J DAWN",
+        "type": "Change Owner",
+        "amount": 343000
+      }
+    ],
+    "31733101007000": [
+      {
+        "date": "1995-09-19",
+        "year": 1995.71507,
+        "owner": "DOBBERFUHL PETER",
+        "type": "Change Owner",
+        "amount": 243943
+      },
+      {
+        "date": "1998-08-12",
+        "year": 1998.61096,
+        "owner": "BATES MICHAEL W & SUSAN D",
+        "type": "Change Owner",
+        "amount": 292500
+      },
+      {
+        "date": "2025-08-22",
+        "year": 2025.63836,
+        "owner": "BATES MICHAEL W & SUSAN D TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733101008000": [
+      {
+        "date": "1996-10-09",
+        "year": 1996.77049,
+        "owner": "JIANGELO BUILDERS",
+        "type": "Change Owner",
+        "amount": 47500
+      },
+      {
+        "date": "1997-09-12",
+        "year": 1997.69589,
+        "owner": "JOHNSON ERIC T",
+        "type": "Change Owner",
+        "amount": 330000
+      },
+      {
+        "date": "2002-07-16",
+        "year": 2002.53699,
+        "owner": "FABARA PAUL D ANN M",
+        "type": "Change Owner",
+        "amount": 422000
+      },
+      {
+        "date": "2007-12-31",
+        "year": 2007.99726,
+        "owner": "TESTAGUZZA JOSEPH TRUSTEE",
+        "type": "Change Owner",
+        "amount": 449900
+      },
+      {
+        "date": "2015-10-22",
+        "year": 2015.80548,
+        "owner": "TESTAGUZZA JAMES J & SUSAN M",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-01-29",
+        "year": 2016.0765,
+        "owner": "TESTAGUZZA JAMES JOSEPH TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2021-07-01",
+        "year": 2021.49589,
+        "owner": "KAPLE ALEXIS JO & KEMP RAYMOND JR",
+        "type": "Change Owner",
+        "amount": 590000
+      },
+      {
+        "date": "2022-03-28",
+        "year": 2022.23562,
+        "owner": "KAPLE ALEXIS JO & KEMP ALEXIS",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733101010000": [
+      {
+        "date": "1996-12-02",
+        "year": 1996.91803,
+        "owner": "CLARK NELSON E",
+        "type": "Change Owner",
+        "amount": 252290
+      },
+      {
+        "date": "1999-02-11",
+        "year": 1999.11233,
+        "owner": "PERLOTTO MARK E DAWN",
+        "type": "Change Owner",
+        "amount": 274900
+      },
+      {
+        "date": "1999-09-17",
+        "year": 1999.70959,
+        "owner": "WAGGONER JOHN C JR JANET B",
+        "type": "Change Owner",
+        "amount": 279000
+      },
+      {
+        "date": "2000-06-09",
+        "year": 2000.43716,
+        "owner": "WAGGONER JOHN C JR TRUSTE JANET B TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-04-01",
+        "year": 2003.24658,
+        "owner": "WAGGONER JOHN C JR JANET B",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-04-01",
+        "year": 2003.24658,
+        "owner": "WAGGONER JANET B TRUSTEES JOHN C JR CO-TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2011-09-27",
+        "year": 2011.73699,
+        "owner": "BERBERICH CRAIG L & JANA M",
+        "type": "Change Owner",
+        "amount": 320000
+      },
+      {
+        "date": "2023-07-27",
+        "year": 2023.56712,
+        "owner": "BERBERICH CRAIG L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2025-12-12",
+        "year": 2025.94521,
+        "owner": "CARLSON MICHAEL A & SARAH K",
+        "type": "Change Owner",
+        "amount": 605000
+      }
+    ],
+    "31733101009000": [
+      {
+        "date": "1997-01-07",
+        "year": 1997.01644,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1997-01-07",
+        "year": 1997.01644,
+        "owner": "BURKE JOHN",
+        "type": "Change Owner",
+        "amount": 44000
+      },
+      {
+        "date": "1998-11-19",
+        "year": 1998.88219,
+        "owner": "MANARY JOHN W",
+        "type": "Change Owner",
+        "amount": 300000
+      },
+      {
+        "date": "2000-08-04",
+        "year": 2000.59016,
+        "owner": "MANARY JOHN W WILLIAM H",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2006-10-11",
+        "year": 2006.77534,
+        "owner": "EMC MORTGAGE CORPORATION",
+        "type": "Change Owner",
+        "amount": 296000
+      },
+      {
+        "date": "2007-04-17",
+        "year": 2007.29041,
+        "owner": "RITTMAN JAMES L & ABBIGAIL L",
+        "type": "Change Owner",
+        "amount": 340000
+      },
+      {
+        "date": "2017-09-12",
+        "year": 2017.69589,
+        "owner": "HEICHEL SCOTT A & KYLEE E",
+        "type": "Change Owner",
+        "amount": 435000
+      },
+      {
+        "date": "2020-07-13",
+        "year": 2020.53005,
+        "owner": "HAIG MATTHEW & SARA",
+        "type": "Change Owner",
+        "amount": 500000
+      }
+    ],
+    "31733102002000": [
+      {
+        "date": "1995-10-04",
+        "year": 1995.75616,
+        "owner": "HATCH JOHN L & IRENE",
+        "type": "Change Owner",
+        "amount": 256291
+      },
+      {
+        "date": "2024-08-29",
+        "year": 2024.65847,
+        "owner": "HATCH JOHN L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2025-02-12",
+        "year": 2025.11507,
+        "owner": "A2 HOMES LLC",
+        "type": "Change Owner",
+        "amount": 495000
+      },
+      {
+        "date": "2025-05-07",
+        "year": 2025.34521,
+        "owner": "RAJANNA RAMYASHREE SOLLAPURA & PUVVALA SAI RAJESH KUMAR",
+        "type": "Change Owner",
+        "amount": 600000
+      }
+    ],
+    "31733102001000": [
+      {
+        "date": "1996-06-04",
+        "year": 1996.4235,
+        "owner": "BARNEY JAY B",
+        "type": "Change Owner",
+        "amount": 286101
+      },
+      {
+        "date": "2005-12-07",
+        "year": 2005.93151,
+        "owner": "PRICHARD TIMOTHY D & SHERYL L",
+        "type": "Change Owner",
+        "amount": 410000
+      }
+    ],
+    "31733102004000": [
+      {
+        "date": "1995-11-30",
+        "year": 1995.91233,
+        "owner": "MARBURGER TIMOTHY & LAURIE",
+        "type": "Change Owner",
+        "amount": 277551
+      }
+    ],
+    "31733102003000": [
+      {
+        "date": "1996-12-31",
+        "year": 1996.99727,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1996-12-31",
+        "year": 1996.99727,
+        "owner": "MILLER DUANE E",
+        "type": "Change Owner",
+        "amount": 264025
+      },
+      {
+        "date": "2014-06-03",
+        "year": 2014.41918,
+        "owner": "TESNER PETER G & STEPHANIE L",
+        "type": "Change Owner",
+        "amount": 310000
+      },
+      {
+        "date": "2019-07-25",
+        "year": 2019.56164,
+        "owner": "SITTERLEY CARRIE A & RONALD TODD",
+        "type": "Change Owner",
+        "amount": 400000
+      }
+    ],
+    "31733102005000": [
+      {
+        "date": "1995-12-01",
+        "year": 1995.91507,
+        "owner": "REED GORDON K",
+        "type": "Change Owner",
+        "amount": 246280
+      },
+      {
+        "date": "1999-05-10",
+        "year": 1999.35342,
+        "owner": "CRANE STUART ARNOLD MICHELLE M",
+        "type": "Change Owner",
+        "amount": 276000
+      },
+      {
+        "date": "2001-02-27",
+        "year": 2001.15616,
+        "owner": "BUEYUEKKOEKTEN FERHAT ALEV",
+        "type": "Change Owner",
+        "amount": 283000
+      },
+      {
+        "date": "2009-02-27",
+        "year": 2009.15616,
+        "owner": "MOHAN SADHANA & SANTHOSH",
+        "type": "Change Owner",
+        "amount": 265000
+      }
+    ],
+    "31733102006000": [
+      {
+        "date": "1996-04-02",
+        "year": 1996.25137,
+        "owner": "KAPP JEFFREY L",
+        "type": "Change Owner",
+        "amount": 262195
+      },
+      {
+        "date": "2006-12-29",
+        "year": 2006.99178,
+        "owner": "FU LUYANG & FENG PEIHONG",
+        "type": "Change Owner",
+        "amount": 322500
+      },
+      {
+        "date": "2012-07-10",
+        "year": 2012.52186,
+        "owner": "ROHLER DANIEL K & NICOLE D",
+        "type": "Change Owner",
+        "amount": 278800
+      },
+      {
+        "date": "2019-05-10",
+        "year": 2019.35342,
+        "owner": "KOORN AMY & SCHWARCK CHRISTOPHER",
+        "type": "Change Owner",
+        "amount": 385000
+      }
+    ],
+    "31733102008000": [
+      {
+        "date": "1996-04-01",
+        "year": 1996.24863,
+        "owner": "FUGAZZI ANDREW E",
+        "type": "Change Owner",
+        "amount": 285800
+      },
+      {
+        "date": "2002-01-24",
+        "year": 2002.06301,
+        "owner": "FUGAZZI ANDREW E",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2008-07-28",
+        "year": 2008.57104,
+        "owner": "FUGAZZI ANDREW E TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2011-07-15",
+        "year": 2011.53425,
+        "owner": "BANK OF NEW YORK MELLON AS INDENTURE TRUSTEE THE",
+        "type": "Change Owner",
+        "amount": 225000
+      },
+      {
+        "date": "2011-12-09",
+        "year": 2011.93699,
+        "owner": "LUTSCH ERIC CHRISTOPHER",
+        "type": "Change Owner",
+        "amount": 240199
+      },
+      {
+        "date": "2021-12-15",
+        "year": 2021.95342,
+        "owner": "LUTSCH ERIC C & FARMER KIMBERLY A TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733102007000": [
+      {
+        "date": "1996-10-08",
+        "year": 1996.76776,
+        "owner": "HOY BRENT",
+        "type": "Change Owner",
+        "amount": 332549
+      },
+      {
+        "date": "2006-06-30",
+        "year": 2006.49315,
+        "owner": "HOY BRENT",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2006-06-30",
+        "year": 2006.49315,
+        "owner": "HESS SHELDON G & C EILEEN",
+        "type": "Change Owner",
+        "amount": 410000
+      }
+    ],
+    "31733102010000": [
+      {
+        "date": "1995-10-12",
+        "year": 1995.77808,
+        "owner": "FOLEY KEVIN P & LESLIE P",
+        "type": "Change Owner",
+        "amount": 371299
+      }
+    ],
+    "31733102012000": [
+      {
+        "date": "1996-12-26",
+        "year": 1996.98361,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1996-12-26",
+        "year": 1996.98361,
+        "owner": "MOSSIDES GEORGE C",
+        "type": "Change Owner",
+        "amount": 226255
+      },
+      {
+        "date": "2000-12-15",
+        "year": 2000.95355,
+        "owner": "ISQUIATH JEFFREY A JULIE L",
+        "type": "Change Owner",
+        "amount": 310000
+      },
+      {
+        "date": "2001-02-06",
+        "year": 2001.09863,
+        "owner": "ISQUITH JULIE L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-07-12",
+        "year": 2002.52603,
+        "owner": "ISQUITH JEFFREY A JULIE L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-08-07",
+        "year": 2002.59726,
+        "owner": "ISQUITH JULIE L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2006-08-30",
+        "year": 2006.66027,
+        "owner": "WASHINGTON MUTUAL BANK FA",
+        "type": "Change Owner",
+        "amount": 265000
+      },
+      {
+        "date": "2006-12-13",
+        "year": 2006.94795,
+        "owner": "BISCHOFF THOMAS P & ANN E",
+        "type": "Change Owner",
+        "amount": 250000
+      }
+    ],
+    "31733102009000": [
+      {
+        "date": "1997-03-05",
+        "year": 1997.1726,
+        "owner": "HANINGER PAUL T",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1997-03-05",
+        "year": 1997.1726,
+        "owner": "ROATH THOMAS J",
+        "type": "Change Owner",
+        "amount": 256000
+      },
+      {
+        "date": "2000-04-20",
+        "year": 2000.30055,
+        "owner": "BELLO MARK S SHEILA A",
+        "type": "Change Owner",
+        "amount": 295000
+      },
+      {
+        "date": "2010-01-12",
+        "year": 2010.03014,
+        "owner": "BELLO SHEILA A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2010-01-12",
+        "year": 2010.03014,
+        "owner": "WARES JAMES S & ERICA F",
+        "type": "Change Owner",
+        "amount": 279900
+      }
+    ],
+    "31733102011000": [
+      {
+        "date": "1995-03-03",
+        "year": 1995.16712,
+        "owner": "BELLISH MICHAEL A",
+        "type": "Change Owner",
+        "amount": 290567
+      },
+      {
+        "date": "2000-10-25",
+        "year": 2000.81421,
+        "owner": "ABLE JOHN T ELLEN M",
+        "type": "Change Owner",
+        "amount": 320000
+      },
+      {
+        "date": "2002-03-13",
+        "year": 2002.19452,
+        "owner": "FLASHER VAUGHN R & KIMBERLY M",
+        "type": "Change Owner",
+        "amount": 340000
+      }
+    ],
+    "31733102013000": [
+      {
+        "date": "1995-11-29",
+        "year": 1995.90959,
+        "owner": "GOLDBERG SHERYL J",
+        "type": "Change Owner",
+        "amount": 310814
+      },
+      {
+        "date": "2019-01-17",
+        "year": 2019.04384,
+        "owner": "PROFITT SHERYL J TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733102015000": [
+      {
+        "date": "1997-08-26",
+        "year": 1997.64932,
+        "owner": "HOMEWOOD CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-05-05",
+        "year": 2003.33973,
+        "owner": "DUNMOOR INVESTMENTS LIMITED LIABILITY COMPANY",
+        "type": "Change Owner",
+        "amount": 87090
+      },
+      {
+        "date": "2003-09-15",
+        "year": 2003.70411,
+        "owner": "SMITH DOLPH RENE",
+        "type": "Change Owner",
+        "amount": 248638
+      }
+    ],
+    "31733102014000": [
+      {
+        "date": "1996-11-19",
+        "year": 1996.88251,
+        "owner": "NACKE BRADFORD M",
+        "type": "Change Owner",
+        "amount": 246243
+      },
+      {
+        "date": "2017-07-07",
+        "year": 2017.51233,
+        "owner": "HANINGER PAUL & EMILY",
+        "type": "Change Owner",
+        "amount": 365000
+      }
+    ],
+    "31733102033000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2001-01-04",
+        "year": 2001.00822,
+        "owner": "ROMANELLI AND HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 154750
+      },
+      {
+        "date": "2001-10-04",
+        "year": 2001.75616,
+        "owner": "LINK GARY T TRUSTEE",
+        "type": "Change Owner",
+        "amount": 619962
+      }
+    ],
+    "31733102032000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2000-07-12",
+        "year": 2000.52732,
+        "owner": "TEMPESTA HOMES LLC",
+        "type": "Change Owner",
+        "amount": 81000
+      },
+      {
+        "date": "2001-06-19",
+        "year": 2001.46301,
+        "owner": "THOMPSON JAMES R MARY P",
+        "type": "Change Owner",
+        "amount": 423215
+      },
+      {
+        "date": "2012-05-24",
+        "year": 2012.39344,
+        "owner": "ROBINSON MILTON L & DENISE M",
+        "type": "Change Owner",
+        "amount": 427500
+      }
+    ],
+    "31733102035000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-10-31",
+        "year": 2000.8306,
+        "owner": "ROMANELLI & HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 74100
+      },
+      {
+        "date": "2002-03-27",
+        "year": 2002.23288,
+        "owner": "TUROVER STEVEN B PATRICIA A",
+        "type": "Change Owner",
+        "amount": 417000
+      },
+      {
+        "date": "2006-10-03",
+        "year": 2006.75342,
+        "owner": "HEATH DOUGLAS J",
+        "type": "Change Owner",
+        "amount": 392000
+      },
+      {
+        "date": "2007-03-27",
+        "year": 2007.23288,
+        "owner": "HEATH DOUGLAS J & CLARK DINENE M",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733102034000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-11-28",
+        "year": 2000.9071,
+        "owner": "ROMANELLI & HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 74100
+      },
+      {
+        "date": "2001-09-18",
+        "year": 2001.71233,
+        "owner": "MACKEY GEORGE A & JUDY K",
+        "type": "Change Owner",
+        "amount": 484225
+      },
+      {
+        "date": "2020-06-08",
+        "year": 2020.43443,
+        "owner": "MACKEY GEORGE A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2020-07-13",
+        "year": 2020.53005,
+        "owner": "SCHOTT DAVID & JENNA R",
+        "type": "Change Owner",
+        "amount": 514900
+      },
+      {
+        "date": "2022-05-12",
+        "year": 2022.3589,
+        "owner": "JUSCHKA DIRK",
+        "type": "Change Owner",
+        "amount": 683100
+      }
+    ],
+    "31733102036000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-10-16",
+        "year": 2000.78962,
+        "owner": "ROMANELLI & HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 76000
+      },
+      {
+        "date": "2002-03-08",
+        "year": 2002.18082,
+        "owner": "NICHOLS JASON J KELLY K",
+        "type": "Change Owner",
+        "amount": 405000
+      },
+      {
+        "date": "2011-10-05",
+        "year": 2011.7589,
+        "owner": "WOOLSEY THOMAS K & CHERI L",
+        "type": "Change Owner",
+        "amount": 427000
+      },
+      {
+        "date": "2016-01-20",
+        "year": 2016.05191,
+        "owner": "HERSTOL ARTHUR O & DEBRA A",
+        "type": "Change Owner",
+        "amount": 495000
+      }
+    ],
+    "31733102037000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2000-06-13",
+        "year": 2000.44809,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 75000
+      },
+      {
+        "date": "2001-03-06",
+        "year": 2001.17534,
+        "owner": "OVERLY DANIEL J MARGARET A",
+        "type": "Change Owner",
+        "amount": 460000
+      },
+      {
+        "date": "2017-11-07",
+        "year": 2017.84932,
+        "owner": "HOLMES MURRAY K & ANNE M",
+        "type": "Change Owner",
+        "amount": 547000
+      }
+    ],
+    "31733102038000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2000-07-21",
+        "year": 2000.55191,
+        "owner": "ARMANDO CONCRETE CONSTRUCTION INC",
+        "type": "Change Owner",
+        "amount": 81000
+      },
+      {
+        "date": "2002-01-02",
+        "year": 2002.00274,
+        "owner": "MCMANNESS J DONALD GLENDA D",
+        "type": "Change Owner",
+        "amount": 399790
+      },
+      {
+        "date": "2002-10-17",
+        "year": 2002.79178,
+        "owner": "MCMANNESS GLENDA D",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-01-15",
+        "year": 2003.03836,
+        "owner": "MCMANNESS GLENDA D J DONALD",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-01-16",
+        "year": 2003.0411,
+        "owner": "MCMANNESS GLENDA D",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2008-04-22",
+        "year": 2008.30601,
+        "owner": "MCMANNESS GLENDA D & J DONALD",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2008-11-20",
+        "year": 2008.88525,
+        "owner": "HOSKINS CHARLIE & JULIE",
+        "type": "Change Owner",
+        "amount": 450000
+      },
+      {
+        "date": "2016-03-03",
+        "year": 2016.1694,
+        "owner": "HOSKINS CHARLIE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733102039000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2002-07-30",
+        "year": 2002.57534,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 84000
+      },
+      {
+        "date": "2003-05-23",
+        "year": 2003.38904,
+        "owner": "KIM TAE Y & HAN KUM T",
+        "type": "Change Owner",
+        "amount": 465000
+      }
+    ],
+    "31733102040000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2002-07-30",
+        "year": 2002.57534,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 84000
+      },
+      {
+        "date": "2004-02-23",
+        "year": 2004.14481,
+        "owner": "SIMS DAVID R AMY E",
+        "type": "Change Owner",
+        "amount": 441000
+      },
+      {
+        "date": "2008-08-07",
+        "year": 2008.59836,
+        "owner": "CONWAY ALAN D & MOLLY H TRUSTEES",
+        "type": "Change Owner",
+        "amount": 459900
+      },
+      {
+        "date": "2016-10-21",
+        "year": 2016.80328,
+        "owner": "CONWAY ALAN D & MOLLY H",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-10-21",
+        "year": 2016.80328,
+        "owner": "CONWAY ALAN D & MOLLY H CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-11-20",
+        "year": 2017.88493,
+        "owner": "FREY GREGORY S & WHITACRE LAURIE L",
+        "type": "Change Owner",
+        "amount": 520000
+      },
+      {
+        "date": "2022-05-17",
+        "year": 2022.3726,
+        "owner": "ESSMAN PAUL JOSEPH & KATHRYN S",
+        "type": "Change Owner",
+        "amount": 753000
+      }
+    ],
+    "31733102041000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2000-12-28",
+        "year": 2000.98907,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 82500
+      },
+      {
+        "date": "2001-08-30",
+        "year": 2001.66027,
+        "owner": "GROGG MARK A KELLI S",
+        "type": "Change Owner",
+        "amount": 525000
+      },
+      {
+        "date": "2005-02-15",
+        "year": 2005.12329,
+        "owner": "TUFTO DANIEL A & VANESSA L",
+        "type": "Change Owner",
+        "amount": 594000
+      },
+      {
+        "date": "2012-12-11",
+        "year": 2012.94262,
+        "owner": "HEWITT BRIAN & TANYA L",
+        "type": "Change Owner",
+        "amount": 502000
+      }
+    ],
+    "31733102043000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-07-26",
+        "year": 2000.56557,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 161500
+      },
+      {
+        "date": "2001-03-26",
+        "year": 2001.23014,
+        "owner": "BERGMAN SARAH J",
+        "type": "Change Owner",
+        "amount": 438000
+      },
+      {
+        "date": "2011-12-28",
+        "year": 2011.98904,
+        "owner": "WALSH ANTHONY G & MICHELLE M",
+        "type": "Change Owner",
+        "amount": 427900
+      },
+      {
+        "date": "2019-01-18",
+        "year": 2019.04658,
+        "owner": "LANE GORDON A & CHERYL A",
+        "type": "Change Owner",
+        "amount": 525000
+      }
+    ],
+    "31733102042000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2001-01-04",
+        "year": 2001.00822,
+        "owner": "ROMANELLI AND HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 154750
+      },
+      {
+        "date": "2002-01-07",
+        "year": 2002.01644,
+        "owner": "WHITE MARK A KAREN A",
+        "type": "Change Owner",
+        "amount": 411000
+      },
+      {
+        "date": "2003-01-22",
+        "year": 2003.05753,
+        "owner": "WHITE KAREN A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2015-08-27",
+        "year": 2015.65205,
+        "owner": "SILICH MICHAEL M & KATHY M",
+        "type": "Change Owner",
+        "amount": 475000
+      }
+    ],
+    "31733102044000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-08",
+        "year": 2000.43443,
+        "owner": "WOLLENBERG JOE MELANIE",
+        "type": "Change Owner",
+        "amount": 78000
+      },
+      {
+        "date": "2007-05-25",
+        "year": 2007.39452,
+        "owner": "WOLLENBERG JOE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-07-13",
+        "year": 2016.53005,
+        "owner": "LAYSON CATHERINE L & SCOTT",
+        "type": "Change Owner",
+        "amount": 529900
+      },
+      {
+        "date": "2017-04-25",
+        "year": 2017.31233,
+        "owner": "LAYSON CATHERINE L TRUSTEE & SCOTT",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-12-19",
+        "year": 2019.96438,
+        "owner": "LAYSON CATHERINE L TRUSTEE & EVENSON CATHERINE L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-12-19",
+        "year": 2019.96438,
+        "owner": "EVENSON CATHERINE L TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-12-19",
+        "year": 2019.96438,
+        "owner": "SYLVESTER JEAN H & VINCENT J",
+        "type": "Change Owner",
+        "amount": 556000
+      }
+    ],
+    "31733102045000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-02",
+        "year": 2000.41803,
+        "owner": "ROMANELLI & HUGHES BUILDING CO",
+        "type": "Change Owner",
+        "amount": 161500
+      },
+      {
+        "date": "2001-04-04",
+        "year": 2001.25479,
+        "owner": "HAGAN GAY L DONALD F",
+        "type": "Change Owner",
+        "amount": 507000
+      },
+      {
+        "date": "2005-09-15",
+        "year": 2005.70411,
+        "owner": "ADVENT JOHN R JR & ROSE A",
+        "type": "Change Owner",
+        "amount": 636500
+      },
+      {
+        "date": "2014-09-05",
+        "year": 2014.67671,
+        "owner": "ADVENT JOHN R JR & ROSE A CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733102046000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-07-26",
+        "year": 2000.56557,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 161500
+      },
+      {
+        "date": "2001-05-25",
+        "year": 2001.39452,
+        "owner": "BRUGGEMAN DANIEL L DENISE L",
+        "type": "Change Owner",
+        "amount": 500000
+      },
+      {
+        "date": "2015-03-16",
+        "year": 2015.20274,
+        "owner": "FIELDS LUCAS & BETH TRUSTEES",
+        "type": "Change Owner",
+        "amount": 457500
+      },
+      {
+        "date": "2015-05-11",
+        "year": 2015.35616,
+        "owner": "FIELDS LUCAS A & ELIZABETH A TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2020-12-07",
+        "year": 2020.93169,
+        "owner": "FIELDS LUCAS A & ELIZABETH A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2022-08-05",
+        "year": 2022.59178,
+        "owner": "FIELDS LUCAS A & ELIZABETH A TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733102047000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-02",
+        "year": 2000.41803,
+        "owner": "ROMANELLI & HUGHES BUILDING CO",
+        "type": "Change Owner",
+        "amount": 161500
+      },
+      {
+        "date": "2001-09-25",
+        "year": 2001.73151,
+        "owner": "HUGHES BRAD D ELIA",
+        "type": "Change Owner",
+        "amount": 480726
+      },
+      {
+        "date": "2004-08-03",
+        "year": 2004.58743,
+        "owner": "HUDGINS ROBERT M & HUTTON JUDITH K",
+        "type": "Change Owner",
+        "amount": 625000
+      },
+      {
+        "date": "2018-07-03",
+        "year": 2018.50137,
+        "owner": "HILL KENNETH E & ROBIN K",
+        "type": "Change Owner",
+        "amount": 562000
+      }
+    ],
+    "31733102048000": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-08",
+        "year": 2000.43443,
+        "owner": "SILVESTRI CUSTOM HOMES",
+        "type": "Change Owner",
+        "amount": 146850
+      },
+      {
+        "date": "2000-11-13",
+        "year": 2000.86612,
+        "owner": "CARLO SILVESTRI CUSTOM HOMES INC",
+        "type": "Change Owner",
+        "amount": 78452
+      },
+      {
+        "date": "2001-05-10",
+        "year": 2001.35342,
+        "owner": "KRUPP LORIE ANNE",
+        "type": "Change Owner",
+        "amount": 419198
+      },
+      {
+        "date": "2002-08-08",
+        "year": 2002.6,
+        "owner": "REINHART ANTHONY T MICHELE B",
+        "type": "Change Owner",
+        "amount": 530000
+      },
+      {
+        "date": "2004-11-08",
+        "year": 2004.85246,
+        "owner": "PRUDENTIAL RELOCATION INC",
+        "type": "Change Owner",
+        "amount": 542500
+      },
+      {
+        "date": "2005-03-02",
+        "year": 2005.16438,
+        "owner": "MITCHELL ESSEX JR & OLIVIA",
+        "type": "Change Owner",
+        "amount": 525000
+      },
+      {
+        "date": "2007-04-05",
+        "year": 2007.25753,
+        "owner": "RODRIGUEZ TITO A & RENITA K",
+        "type": "Change Owner",
+        "amount": 489000
+      },
+      {
+        "date": "2009-05-21",
+        "year": 2009.38356,
+        "owner": "DODGE N P JR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 436500
+      },
+      {
+        "date": "2009-08-10",
+        "year": 2009.60548,
+        "owner": "GORDON BARBARA J & WILLIAM T III",
+        "type": "Change Owner",
+        "amount": 375000
+      },
+      {
+        "date": "2015-09-22",
+        "year": 2015.72329,
+        "owner": "ADEYANJU OLUFEMI O & BRYN A",
+        "type": "Change Owner",
+        "amount": 438800
+      }
+    ],
+    "31733103001008": [
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "MAXTOWN COMMUNITIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "MAXTOWN COMMUNITIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "DAVIS THOMAS R TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "DAVIS THOMAS R TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "MAXTOWN COMMUNITIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-11-16",
+        "year": 2000.87432,
+        "owner": "MAXTOWN RETAIL LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2012-04-13",
+        "year": 2012.28142,
+        "owner": "NRI MAXTOWN LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-07-02",
+        "year": 2018.49863,
+        "owner": "OHIOHEALTH CORPORATION",
+        "type": "Change Owner",
+        "amount": 50000
+      }
+    ],
+    "31733103001009": [
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "MAXTOWN COMMUNITIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "DAVIS THOMAS R TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-12-17",
+        "year": 1998.9589,
+        "owner": "MAXTOWN COMMUNITIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201003000": [
+      {
+        "date": "1990-10-29",
+        "year": 1990.82466,
+        "owner": "RANO RICHARD J",
+        "type": "Change Owner",
+        "amount": 217395
+      },
+      {
+        "date": "2010-10-20",
+        "year": 2010.8,
+        "owner": "RANO RICHARD J DONNA L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-08-21",
+        "year": 2017.63562,
+        "owner": "RANO RICHARD J TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2023-12-08",
+        "year": 2023.93425,
+        "owner": "RANO RICHARD J II & CALO MICHELE D SUCCESSOR CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2023-12-08",
+        "year": 2023.93425,
+        "owner": "STROUD CHADWICK & ANNA",
+        "type": "Change Owner",
+        "amount": 580000
+      }
+    ],
+    "31733201002000": [
+      {
+        "date": "1990-11-30",
+        "year": 1990.91233,
+        "owner": "BOOTH JAMES R III",
+        "type": "Change Owner",
+        "amount": 194990
+      },
+      {
+        "date": "1997-12-02",
+        "year": 1997.91781,
+        "owner": "MOGAN TIMOTHY P BARBARA S",
+        "type": "Change Owner",
+        "amount": 229000
+      },
+      {
+        "date": "2005-05-10",
+        "year": 2005.35342,
+        "owner": "MOGAN TIMOTHY P & BARBARA S",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-12-12",
+        "year": 2019.94521,
+        "owner": "MOGAN BARBARA S",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2021-01-11",
+        "year": 2021.0274,
+        "owner": "LANDIS ROBERT G & LINDA A",
+        "type": "Change Owner",
+        "amount": 431350
+      },
+      {
+        "date": "2023-03-27",
+        "year": 2023.23288,
+        "owner": "SMITH MATT",
+        "type": "Change Owner",
+        "amount": 558300
+      }
+    ],
+    "31733201004000": [
+      {
+        "date": "1992-09-23",
+        "year": 1992.72678,
+        "owner": "CUSACK WILLIAM J",
+        "type": "Change Owner",
+        "amount": 280000
+      },
+      {
+        "date": "2011-10-10",
+        "year": 2011.7726,
+        "owner": "EXTRACO BANKS NA",
+        "type": "Change Owner",
+        "amount": 255000
+      },
+      {
+        "date": "2012-01-30",
+        "year": 2012.07923,
+        "owner": "ERICSON MEGAN & NATHAN",
+        "type": "Change Owner",
+        "amount": 235000
+      }
+    ],
+    "31733201005000": [
+      {
+        "date": "1996-07-17",
+        "year": 1996.54098,
+        "owner": "RENFROE TIMOTHY",
+        "type": "Change Owner",
+        "amount": 229900
+      },
+      {
+        "date": "2004-10-04",
+        "year": 2004.75683,
+        "owner": "BANK ONE NATIONAL ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 229500
+      },
+      {
+        "date": "2005-01-07",
+        "year": 2005.01644,
+        "owner": "JENKINS JEFFREY B",
+        "type": "Change Owner",
+        "amount": 225000
+      },
+      {
+        "date": "2005-05-25",
+        "year": 2005.39452,
+        "owner": "BOGAN JENNIFER A & MATTHEW D",
+        "type": "Change Owner",
+        "amount": 309900
+      }
+    ],
+    "31733201007000": [
+      {
+        "date": "1990-08-03",
+        "year": 1990.5863,
+        "owner": "CONNOR RONALD",
+        "type": "Change Owner",
+        "amount": 202135
+      },
+      {
+        "date": "2002-10-17",
+        "year": 2002.79178,
+        "owner": "KENNE PAULA & PATRICK",
+        "type": "Change Owner",
+        "amount": 309000
+      }
+    ],
+    "31733201006000": [
+      {
+        "date": "1990-12-04",
+        "year": 1990.92329,
+        "owner": "GUBBINS PHILIP S",
+        "type": "Change Owner",
+        "amount": 204230
+      },
+      {
+        "date": "2003-10-28",
+        "year": 2003.82192,
+        "owner": "MCINERNEY VIRGINIA M",
+        "type": "Change Owner",
+        "amount": 273000
+      }
+    ],
+    "31733201009000": [
+      {
+        "date": "1997-03-31",
+        "year": 1997.24384,
+        "owner": "WASIELEWSKI JAMES C",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1998-10-01",
+        "year": 1998.74795,
+        "owner": "MCCUNE HARRY D III ELLEN R",
+        "type": "Change Owner",
+        "amount": 285000
+      },
+      {
+        "date": "2001-01-25",
+        "year": 2001.06575,
+        "owner": "MCCUNE HARRY D III",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-11-26",
+        "year": 2002.90137,
+        "owner": "DIDOMENICO KEVIN M & MAUREEN A",
+        "type": "Change Owner",
+        "amount": 347000
+      }
+    ],
+    "31733201008000": [
+      {
+        "date": "1990-07-10",
+        "year": 1990.52055,
+        "owner": "FISHER RICHARD S",
+        "type": "Change Owner",
+        "amount": 182490
+      },
+      {
+        "date": "2000-04-26",
+        "year": 2000.31694,
+        "owner": "HALE TIMOTHY R FRANCES M",
+        "type": "Change Owner",
+        "amount": 266400
+      },
+      {
+        "date": "2006-03-21",
+        "year": 2006.21644,
+        "owner": "HALE FRANCES M",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-01-23",
+        "year": 2014.06027,
+        "owner": "WILLIAMS LISA M & MICHAEL D",
+        "type": "Change Owner",
+        "amount": 305000
+      }
+    ],
+    "31733201014000": [
+      {
+        "date": "1996-05-24",
+        "year": 1996.39344,
+        "owner": "EDGEMONT DEVELOPMENT",
+        "type": "Change Owner",
+        "amount": 650000
+      },
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 1551026
+      }
+    ],
+    "31733201014001": [
+      {
+        "date": "1986-09-05",
+        "year": 1986.67671,
+        "owner": "PINGUE GIUSEPPE A",
+        "type": "Recorder Deed (DB 481/213)",
+        "amount": 0
+      },
+      {
+        "date": "1992-08-07",
+        "year": 1992.59836,
+        "owner": "PINGUE JOANNA L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-15",
+        "year": 2000.45355,
+        "owner": "PINGUE JOANNA L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-15",
+        "year": 2000.45355,
+        "owner": "PINGUE JOANNA L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-11-27",
+        "year": 2000.90437,
+        "owner": "FARRELL TODD E ANGELIKA M",
+        "type": "Change Owner",
+        "amount": 565000
+      },
+      {
+        "date": "2006-04-19",
+        "year": 2006.29589,
+        "owner": "WEICHERT RELOCATION RESOURCES INC",
+        "type": "Change Owner",
+        "amount": 842500
+      },
+      {
+        "date": "2006-04-19",
+        "year": 2006.29589,
+        "owner": "MALLORY PHILLIP & GRETCHEN A",
+        "type": "Change Owner",
+        "amount": 735000
+      },
+      {
+        "date": "2008-12-10",
+        "year": 2008.93989,
+        "owner": "BORTH KATHLEEN A & LOUIS E",
+        "type": "Change Owner",
+        "amount": 675000
+      },
+      {
+        "date": "2014-10-22",
+        "year": 2014.80548,
+        "owner": "BORTH KATHLEEN A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014002": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-31",
+        "year": 2000.41257,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 259000
+      },
+      {
+        "date": "2000-08-29",
+        "year": 2000.65847,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-08",
+        "year": 2004.51639,
+        "owner": "MARK JOSEPH HOMES LLC",
+        "type": "Change Owner",
+        "amount": 38000
+      },
+      {
+        "date": "2006-05-22",
+        "year": 2006.3863,
+        "owner": "GRIFFEY CHARLES E",
+        "type": "Change Owner",
+        "amount": 368000
+      },
+      {
+        "date": "2013-02-25",
+        "year": 2013.15068,
+        "owner": "GRIFFEY CHARLES E & VICTORIA L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-03-14",
+        "year": 2019.19726,
+        "owner": "PACIOREK BRYAN SCOTT & EMI",
+        "type": "Change Owner",
+        "amount": 387950
+      },
+      {
+        "date": "2025-08-05",
+        "year": 2025.59178,
+        "owner": "HAJI DEQA Y",
+        "type": "Change Owner",
+        "amount": 634900
+      }
+    ],
+    "31733201014003": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-31",
+        "year": 2000.41257,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 259000
+      },
+      {
+        "date": "2000-08-29",
+        "year": 2000.65847,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-08",
+        "year": 2004.51639,
+        "owner": "MARK JOSEPH HOMES LLC",
+        "type": "Change Owner",
+        "amount": 38000
+      },
+      {
+        "date": "2006-01-03",
+        "year": 2006.00548,
+        "owner": "EASTON TIMOTHY D & LOHN EDWINA D",
+        "type": "Change Owner",
+        "amount": 330000
+      },
+      {
+        "date": "2013-07-03",
+        "year": 2013.50137,
+        "owner": "CABUNGCAL CHRISTI FARLEY",
+        "type": "Change Owner",
+        "amount": 308500
+      },
+      {
+        "date": "2022-09-13",
+        "year": 2022.69863,
+        "owner": "ENGLAND PHILLIP WESLEY & JOCELYN",
+        "type": "Change Owner",
+        "amount": 555000
+      }
+    ],
+    "31733201014004": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-07-14",
+        "year": 2000.53279,
+        "owner": "GOSSING CONSTRUCTION CO",
+        "type": "Change Owner",
+        "amount": 63000
+      },
+      {
+        "date": "2003-07-08",
+        "year": 2003.51507,
+        "owner": "CAIAZZA DAMON J SARA M",
+        "type": "Change Owner",
+        "amount": 76000
+      },
+      {
+        "date": "2019-06-27",
+        "year": 2019.48493,
+        "owner": "RUBENSTEIN RANDALL M & MICHELE R",
+        "type": "Change Owner",
+        "amount": 505000
+      },
+      {
+        "date": "2022-04-13",
+        "year": 2022.27945,
+        "owner": "RUBENSTEIN RANDALL M TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014005": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-31",
+        "year": 2000.41257,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 259000
+      },
+      {
+        "date": "2000-08-29",
+        "year": 2000.65847,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-12-05",
+        "year": 2000.92623,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 38500
+      },
+      {
+        "date": "2001-08-21",
+        "year": 2001.63562,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 71000
+      },
+      {
+        "date": "2002-07-17",
+        "year": 2002.53973,
+        "owner": "AHN PETER K & LYNA E",
+        "type": "Change Owner",
+        "amount": 415000
+      },
+      {
+        "date": "2020-12-07",
+        "year": 2020.93169,
+        "owner": "HARDIN BARBARA G & HALLER JENNIFER K COTRUSTEE",
+        "type": "Change Owner",
+        "amount": 632000
+      },
+      {
+        "date": "2021-10-28",
+        "year": 2021.82192,
+        "owner": "HARDIN BARBARA G TRUSTEE @3",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014006": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-09-01",
+        "year": 2000.66667,
+        "owner": "ROMANELLI & HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 71250
+      },
+      {
+        "date": "2001-05-25",
+        "year": 2001.39452,
+        "owner": "MCCOLLUM STARLA A",
+        "type": "Change Owner",
+        "amount": 403729
+      },
+      {
+        "date": "2013-04-04",
+        "year": 2013.25479,
+        "owner": "SPENCER JACK & DEBRA COTRUSTEES",
+        "type": "Change Owner",
+        "amount": 455000
+      },
+      {
+        "date": "2014-11-04",
+        "year": 2014.8411,
+        "owner": "SPENCER JACK & DEBRA",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-11-04",
+        "year": 2014.8411,
+        "owner": "SPENCER BRETT A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014007": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2000-12-04",
+        "year": 2000.9235,
+        "owner": "PINGUE JOANNA",
+        "type": "Change Owner",
+        "amount": 49921
+      },
+      {
+        "date": "2001-03-30",
+        "year": 2001.2411,
+        "owner": "ROMANELLI AND HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 80000
+      },
+      {
+        "date": "2002-01-18",
+        "year": 2002.04658,
+        "owner": "TIRADO RUDY MARY",
+        "type": "Change Owner",
+        "amount": 455000
+      },
+      {
+        "date": "2005-05-10",
+        "year": 2005.35342,
+        "owner": "GAIB ERICA S",
+        "type": "Change Owner",
+        "amount": 725000
+      },
+      {
+        "date": "2008-05-20",
+        "year": 2008.38251,
+        "owner": "CISSELL ROBERT B & JEFFREY R",
+        "type": "Change Owner",
+        "amount": 475250
+      },
+      {
+        "date": "2011-09-07",
+        "year": 2011.68219,
+        "owner": "ARNOLD KEVIN D & MELISSA W",
+        "type": "Change Owner",
+        "amount": 457406
+      },
+      {
+        "date": "2020-04-10",
+        "year": 2020.27322,
+        "owner": "SAPP KATHRYN M & RYAN M",
+        "type": "Change Owner",
+        "amount": 585000
+      },
+      {
+        "date": "2025-02-12",
+        "year": 2025.11507,
+        "owner": "SAPP KATHRYN M & RYAN M TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014008": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2004-06-16",
+        "year": 2004.45628,
+        "owner": "MEEKS BUILDERS INC",
+        "type": "Change Owner",
+        "amount": 74200
+      },
+      {
+        "date": "2005-06-23",
+        "year": 2005.47397,
+        "owner": "PIPER DANNY W & CRYSTAL A",
+        "type": "Change Owner",
+        "amount": 554428
+      },
+      {
+        "date": "2020-12-14",
+        "year": 2020.95082,
+        "owner": "SIEKMANN JONATHAN C & MATTEY ALISON L",
+        "type": "Change Owner",
+        "amount": 676900
+      },
+      {
+        "date": "2021-10-27",
+        "year": 2021.81918,
+        "owner": "ZABINSKI PATRICK M & ASHLEY A",
+        "type": "Change Owner",
+        "amount": 685000
+      }
+    ],
+    "31733201014009": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2001-08-21",
+        "year": 2001.63562,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 82500
+      },
+      {
+        "date": "2002-06-20",
+        "year": 2002.46575,
+        "owner": "SPRATT BRIAN J TRACY A HAMILTON",
+        "type": "Change Owner",
+        "amount": 386000
+      },
+      {
+        "date": "2007-01-09",
+        "year": 2007.02192,
+        "owner": "THOMPSON NATHANAEL & JENNIFER",
+        "type": "Change Owner",
+        "amount": 515000
+      },
+      {
+        "date": "2024-08-08",
+        "year": 2024.60109,
+        "owner": "THOMPSON JENNIFER",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014010": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-31",
+        "year": 2000.41257,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Change Owner",
+        "amount": 259000
+      },
+      {
+        "date": "2001-07-24",
+        "year": 2001.5589,
+        "owner": "LOUSHIN ALLAN G & MARY S",
+        "type": "Change Owner",
+        "amount": 392000
+      }
+    ],
+    "31733201014012": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2002-12-12",
+        "year": 2002.94521,
+        "owner": "FORESTWOOD CONSTRUCTION",
+        "type": "Change Owner",
+        "amount": 77000
+      },
+      {
+        "date": "2003-11-13",
+        "year": 2003.86575,
+        "owner": "LAWRENCE KAREN E",
+        "type": "Change Owner",
+        "amount": 574900
+      }
+    ],
+    "31733201014011": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2001-06-04",
+        "year": 2001.42192,
+        "owner": "ROMANELLI & HUGHES BUILDING COMPANY",
+        "type": "Change Owner",
+        "amount": 70000
+      },
+      {
+        "date": "2002-01-25",
+        "year": 2002.06575,
+        "owner": "FOSTER DONALD E KELLI K",
+        "type": "Change Owner",
+        "amount": 494432
+      },
+      {
+        "date": "2017-08-03",
+        "year": 2017.5863,
+        "owner": "VORHERR MARK",
+        "type": "Change Owner",
+        "amount": 545000
+      },
+      {
+        "date": "2021-07-23",
+        "year": 2021.55616,
+        "owner": "DEE DAVID & DANA",
+        "type": "Change Owner",
+        "amount": 635000
+      }
+    ],
+    "31733201014013": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-05-25",
+        "year": 2000.39617,
+        "owner": "MID STATES GRAVER LTD",
+        "type": "Change Owner",
+        "amount": 462000
+      },
+      {
+        "date": "2001-05-29",
+        "year": 2001.40548,
+        "owner": "SILVESTRI CUSTOM HOMES INC",
+        "type": "Change Owner",
+        "amount": 77000
+      },
+      {
+        "date": "2001-12-06",
+        "year": 2001.92877,
+        "owner": "SMITH STEVEN M BERNADETTE R",
+        "type": "Change Owner",
+        "amount": 486401
+      },
+      {
+        "date": "2016-04-27",
+        "year": 2016.31967,
+        "owner": "BELL CHARLES J & ALICIA L",
+        "type": "Change Owner",
+        "amount": 526900
+      },
+      {
+        "date": "2021-09-22",
+        "year": 2021.72329,
+        "owner": "GIBSON MATTHEW W TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201014014": [
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-06-08",
+        "year": 2000.43443,
+        "owner": "SILVESTRI CUSTOM HOMES",
+        "type": "Change Owner",
+        "amount": 146850
+      },
+      {
+        "date": "2001-05-16",
+        "year": 2001.36986,
+        "owner": "MCLOUGHLIN WILLIAM J TRUSTEE",
+        "type": "Change Owner",
+        "amount": 414000
+      },
+      {
+        "date": "2001-05-16",
+        "year": 2001.36986,
+        "owner": "BROOKS WILLIAM P JOAN L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-12-23",
+        "year": 2014.97534,
+        "owner": "BROOKS WILLIAM P & JOAN L",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201015000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "WESTERVELT C E ET AL",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2004-11-24",
+        "year": 2004.89617,
+        "owner": "WESTERVELT KIRK T",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-06-16",
+        "year": 2005.45479,
+        "owner": "NWEP, LTD",
+        "type": "Change Owner",
+        "amount": 4285000
+      },
+      {
+        "date": "2007-04-25",
+        "year": 2007.31233,
+        "owner": "NWEP, LTD",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2007-04-25",
+        "year": 2007.31233,
+        "owner": "OHIO HEALTH CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201015001": [
+      {
+        "date": "2007-04-25",
+        "year": 2007.31233,
+        "owner": "NWEP, LTD",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2007-04-25",
+        "year": 2007.31233,
+        "owner": "OHIO HEALTH CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2009-12-18",
+        "year": 2009.96164,
+        "owner": "OHIO HEALTH CORPORATION",
+        "type": "Split Property",
+        "amount": 0
+      }
+    ],
+    "31733201018000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "C V PERRY & CO",
+        "type": "Change Owner",
+        "amount": 330000
+      },
+      {
+        "date": "1997-11-24",
+        "year": 1997.89589,
+        "owner": "COCHRAN DOUGLAS B FRANCES J",
+        "type": "Change Owner",
+        "amount": 316306
+      },
+      {
+        "date": "2003-04-08",
+        "year": 2003.26575,
+        "owner": "RAI PROPERTIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-03-23",
+        "year": 2005.22192,
+        "owner": "COCHRAN DOUGLAS B & JEANNIE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-05-11",
+        "year": 2005.35616,
+        "owner": "RAI PROPERTIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2008-08-15",
+        "year": 2008.62022,
+        "owner": "COCHRAN DOUGLAS B & FRANCES J",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2008-09-22",
+        "year": 2008.72404,
+        "owner": "BMI FEDERAL CREDIT UNION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2010-02-26",
+        "year": 2010.15342,
+        "owner": "SCHUENEMAN PHILIP M & JENNIFER M TRUSTEES",
+        "type": "Change Owner",
+        "amount": 280000
+      },
+      {
+        "date": "2023-12-22",
+        "year": 2023.9726,
+        "owner": "SCHUENEMAN PHILIP M",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-06-29",
+        "year": 2026.49041,
+        "owner": "ESTRADA EDUARDO RIOS",
+        "type": "Change Owner",
+        "amount": 714900
+      }
+    ],
+    "31733201020000": [
+      {
+        "date": "1994-12-27",
+        "year": 1994.9863,
+        "owner": "STAMM DAVID E",
+        "type": "Change Owner",
+        "amount": 228523
+      },
+      {
+        "date": "2006-09-18",
+        "year": 2006.71233,
+        "owner": "STAMM DAVID E & BEVERLY L TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2021-03-18",
+        "year": 2021.20822,
+        "owner": "MCCANCE KEVIN & ALLISON",
+        "type": "Change Owner",
+        "amount": 400000
+      }
+    ],
+    "31733201019000": [
+      {
+        "date": "1994-12-02",
+        "year": 1994.91781,
+        "owner": "ORTH NANCY A",
+        "type": "Change Owner",
+        "amount": 246118
+      },
+      {
+        "date": "2000-08-09",
+        "year": 2000.60383,
+        "owner": "BELLANCA MICHAEL F CAROLYN B",
+        "type": "Change Owner",
+        "amount": 280000
+      },
+      {
+        "date": "2018-07-27",
+        "year": 2018.56712,
+        "owner": "PREMIUM FINANCIAL CORP",
+        "type": "Change Owner",
+        "amount": 283700
+      },
+      {
+        "date": "2018-10-16",
+        "year": 2018.78904,
+        "owner": "STARFALL LLC",
+        "type": "Change Owner",
+        "amount": 286300
+      },
+      {
+        "date": "2019-02-07",
+        "year": 2019.10137,
+        "owner": "TWD PROPERTIES LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-03-25",
+        "year": 2019.2274,
+        "owner": "BUCHENROTH BRITTA L & WEBB JUSTIN M",
+        "type": "Change Owner",
+        "amount": 350000
+      }
+    ],
+    "31733201022000": [
+      {
+        "date": "1994-08-11",
+        "year": 1994.60822,
+        "owner": "C V PERRY & CO",
+        "type": "Change Owner",
+        "amount": 330000
+      },
+      {
+        "date": "1997-12-01",
+        "year": 1997.91507,
+        "owner": "WHITTAKER AARON S ERIN L",
+        "type": "Change Owner",
+        "amount": 309998
+      },
+      {
+        "date": "2019-08-19",
+        "year": 2019.63014,
+        "owner": "HORNE JOEL T & KRISTEN A",
+        "type": "Change Owner",
+        "amount": 407000
+      }
+    ],
+    "31733202001500": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-02-20",
+        "year": 2004.13661,
+        "owner": "CALDWELL CHARLES C PEGGY D",
+        "type": "Change Owner",
+        "amount": 196900
+      },
+      {
+        "date": "2016-05-10",
+        "year": 2016.35519,
+        "owner": "VAMOS CARRIE L & STRENG CRISTINA D CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201021000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1997-10-06",
+        "year": 1997.76164,
+        "owner": "WHITACRE SHANE M SHERRY G",
+        "type": "Change Owner",
+        "amount": 258270
+      },
+      {
+        "date": "2003-10-07",
+        "year": 2003.76438,
+        "owner": "ZIERENBERG JEFFREY NANCY",
+        "type": "Change Owner",
+        "amount": 404500
+      },
+      {
+        "date": "2008-10-15",
+        "year": 2008.78689,
+        "owner": "SNELZ EDWARD S",
+        "type": "Change Owner",
+        "amount": 370000
+      }
+    ],
+    "31733202001501": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-02-13",
+        "year": 2004.11749,
+        "owner": "TOKASH MARY L",
+        "type": "Change Owner",
+        "amount": 150085
+      },
+      {
+        "date": "2017-02-06",
+        "year": 2017.09863,
+        "owner": "TOKASH JON & TOKASH THAD & TOKASH ADAM",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-04-18",
+        "year": 2017.29315,
+        "owner": "TOKASH JON & TOKASH THAD & TOKASH ADAM",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-04-18",
+        "year": 2017.29315,
+        "owner": "BUNNER CHARLES C & BETSY L TRUSTEES",
+        "type": "Change Owner",
+        "amount": 182000
+      },
+      {
+        "date": "2020-09-08",
+        "year": 2020.68579,
+        "owner": "BUNNER CHARLES C & BETSY L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2020-09-10",
+        "year": 2020.69126,
+        "owner": "BUNNER BETSY L",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733201023000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "M/I SCHOTTENSTEIN HOMES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1997-11-03",
+        "year": 1997.83836,
+        "owner": "CRAIG RANDALL E BARBARA C",
+        "type": "Change Owner",
+        "amount": 44000
+      },
+      {
+        "date": "2001-04-26",
+        "year": 2001.31507,
+        "owner": "CRAIG RANDALL E BARBARA C",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-11-12",
+        "year": 2002.86301,
+        "owner": "CRAIG BARBARA C",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2006-11-22",
+        "year": 2006.89041,
+        "owner": "EDDY PAUL",
+        "type": "Change Owner",
+        "amount": 350000
+      }
+    ],
+    "31733202001503": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-02-13",
+        "year": 2004.11749,
+        "owner": "STUMPH CHARLES W RUTH P",
+        "type": "Change Owner",
+        "amount": 169755
+      },
+      {
+        "date": "2005-06-16",
+        "year": 2005.45479,
+        "owner": "STUMPH CHARLES W & RUTH P TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-07-17",
+        "year": 2026.53973,
+        "owner": "STUMPH GARY W SUCCESSOR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-09-03",
+        "year": 2026.67123,
+        "owner": "KOVACH LISA",
+        "type": "Change Owner",
+        "amount": 310000
+      }
+    ],
+    "31733202001502": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-02-17",
+        "year": 2004.12842,
+        "owner": "STALDER JAMES K WANDA M",
+        "type": "Change Owner",
+        "amount": 177200
+      },
+      {
+        "date": "2006-04-12",
+        "year": 2006.27671,
+        "owner": "BAIMA JOHN A & KATHLEEN M",
+        "type": "Change Owner",
+        "amount": 188000
+      },
+      {
+        "date": "2012-06-29",
+        "year": 2012.4918,
+        "owner": "DEMAREE SUSAN KAY",
+        "type": "Change Owner",
+        "amount": 176900
+      }
+    ],
+    "31733202001505": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-25",
+        "year": 2004.22951,
+        "owner": "SALVADORE CECELIA A",
+        "type": "Change Owner",
+        "amount": 185600
+      },
+      {
+        "date": "2018-04-17",
+        "year": 2018.29041,
+        "owner": "SASSLER ISABEL",
+        "type": "Change Owner",
+        "amount": 250000
+      },
+      {
+        "date": "2022-04-01",
+        "year": 2022.24658,
+        "owner": "EVENSON K ROBERT JR",
+        "type": "Change Owner",
+        "amount": 335000
+      },
+      {
+        "date": "2026-07-01",
+        "year": 2026.49589,
+        "owner": "ENGLAND DONA M",
+        "type": "Change Owner",
+        "amount": 390000
+      }
+    ],
+    "31733202001504": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-25",
+        "year": 2004.22951,
+        "owner": "TOHN CLARENCE G MARYON M",
+        "type": "Change Owner",
+        "amount": 214900
+      },
+      {
+        "date": "2007-03-09",
+        "year": 2007.18356,
+        "owner": "TOHN CLARENCE G",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2013-08-12",
+        "year": 2013.61096,
+        "owner": "TOHN CLARENCE G TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-02-21",
+        "year": 2018.13973,
+        "owner": "HALLETT JOSEPH C & MARIE S",
+        "type": "Change Owner",
+        "amount": 254000
+      }
+    ],
+    "31733202001507": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-30",
+        "year": 2004.24317,
+        "owner": "SPENCER JACKIE A",
+        "type": "Change Owner",
+        "amount": 228695
+      },
+      {
+        "date": "2014-12-08",
+        "year": 2014.93425,
+        "owner": "SPENCER JACKIE A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001506": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-25",
+        "year": 2004.22951,
+        "owner": "DEMPSEY JAMES E JANICE R",
+        "type": "Change Owner",
+        "amount": 190900
+      },
+      {
+        "date": "2014-10-08",
+        "year": 2014.76712,
+        "owner": "DEMPSEY JANICE R",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-06-06",
+        "year": 2016.42896,
+        "owner": "HOCKMAN ROBERT E & SANDRA L",
+        "type": "Change Owner",
+        "amount": 234500
+      },
+      {
+        "date": "2019-04-29",
+        "year": 2019.32329,
+        "owner": "HOCKMAN ROBERT E",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2020-03-05",
+        "year": 2020.17486,
+        "owner": "TIBURZIO RUDOLPH J SR & TRINA ANN",
+        "type": "Change Owner",
+        "amount": 270000
+      },
+      {
+        "date": "2022-09-02",
+        "year": 2022.66849,
+        "owner": "TIBURZIO RUDOLPH J SR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2025-03-05",
+        "year": 2025.1726,
+        "owner": "ELSASSER BRENDA TIBURZIO SUCCESSOR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001509": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-02-25",
+        "year": 2004.15027,
+        "owner": "KALL BILLIE A",
+        "type": "Change Owner",
+        "amount": 176900
+      },
+      {
+        "date": "2004-02-25",
+        "year": 2004.15027,
+        "owner": "KALL MARY A",
+        "type": "Change Owner",
+        "amount": 176900
+      },
+      {
+        "date": "2004-02-25",
+        "year": 2004.15027,
+        "owner": "KALL JAMES E @(3)",
+        "type": "Change Owner",
+        "amount": 176900
+      },
+      {
+        "date": "2005-07-28",
+        "year": 2005.56986,
+        "owner": "KALL JAMES & MARY A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-07-27",
+        "year": 2017.56712,
+        "owner": "JOHNSON THOMAS A",
+        "type": "Change Owner",
+        "amount": 244000
+      }
+    ],
+    "31733202001508": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-05",
+        "year": 2004.17486,
+        "owner": "MICHALEK JUDITH A",
+        "type": "Change Owner",
+        "amount": 176745
+      },
+      {
+        "date": "2017-05-03",
+        "year": 2017.33425,
+        "owner": "PAWLAK PETER P & EVELYN K",
+        "type": "Change Owner",
+        "amount": 242000
+      },
+      {
+        "date": "2021-07-06",
+        "year": 2021.50959,
+        "owner": "RAYBURN CHARLES & ANITA",
+        "type": "Change Owner",
+        "amount": 310000
+      }
+    ],
+    "31733202001510": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-02-24",
+        "year": 2004.14754,
+        "owner": "PARRY CAROLYN A",
+        "type": "Change Owner",
+        "amount": 153360
+      },
+      {
+        "date": "2007-03-29",
+        "year": 2007.23836,
+        "owner": "SIRVA RELOCATION LLC",
+        "type": "Change Owner",
+        "amount": 160500
+      },
+      {
+        "date": "2007-03-29",
+        "year": 2007.23836,
+        "owner": "ALBAN WILLIAM R & JANET N TRUSTEES",
+        "type": "Change Owner",
+        "amount": 157000
+      },
+      {
+        "date": "2012-08-20",
+        "year": 2012.63388,
+        "owner": "MCMANNESS J DONALD",
+        "type": "Change Owner",
+        "amount": 120000
+      },
+      {
+        "date": "2012-08-20",
+        "year": 2012.63388,
+        "owner": "MCMANNESS J DONALD TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-03-11",
+        "year": 2014.18904,
+        "owner": "ABELE ANNE",
+        "type": "Change Owner",
+        "amount": 154000
+      },
+      {
+        "date": "2015-11-18",
+        "year": 2015.87945,
+        "owner": "CAIN GARY B & PAMELA K",
+        "type": "Change Owner",
+        "amount": 176500
+      }
+    ],
+    "31733202001511": [
+      {
+        "date": "2003-12-05",
+        "year": 2003.92603,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-03",
+        "year": 2004.1694,
+        "owner": "BENTSEN BIRGER A ELLEN R",
+        "type": "Change Owner",
+        "amount": 179900
+      },
+      {
+        "date": "2013-09-05",
+        "year": 2013.67671,
+        "owner": "BENNICK MARY E",
+        "type": "Change Owner",
+        "amount": 190000
+      }
+    ],
+    "31733202001512": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-03-30",
+        "year": 2004.24317,
+        "owner": "BOND MARY MARGARET",
+        "type": "Change Owner",
+        "amount": 209900
+      },
+      {
+        "date": "2006-09-13",
+        "year": 2006.69863,
+        "owner": "BOND MARY M TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001513": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-23",
+        "year": 2004.55738,
+        "owner": "HERNKE RONALD W & DIANE L",
+        "type": "Change Owner",
+        "amount": 201145
+      },
+      {
+        "date": "2022-10-12",
+        "year": 2022.77808,
+        "owner": "HERNKE RONALD W",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2022-10-31",
+        "year": 2022.83014,
+        "owner": "BRADLEY BRUCE J & SUSAN B",
+        "type": "Change Owner",
+        "amount": 341200
+      }
+    ],
+    "31733202001518": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-27",
+        "year": 2004.31967,
+        "owner": "RANDALL DONALD G TRUSTEE VIVIAN A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 189900
+      },
+      {
+        "date": "2014-10-08",
+        "year": 2014.76712,
+        "owner": "RANDALL VIVIAN A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-11-15",
+        "year": 2017.87123,
+        "owner": "SCHMITZ ELIZABETH S TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-11-15",
+        "year": 2017.87123,
+        "owner": "ALDERMAN LARRY & JANET",
+        "type": "Change Owner",
+        "amount": 232500
+      },
+      {
+        "date": "2023-10-24",
+        "year": 2023.81096,
+        "owner": "ALDERMAN LARRY",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001514": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-06",
+        "year": 2004.2623,
+        "owner": "ABOLINS GAIL G",
+        "type": "Change Owner",
+        "amount": 189900
+      },
+      {
+        "date": "2005-11-09",
+        "year": 2005.85479,
+        "owner": "ABOLINS GAIL G TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001516": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-27",
+        "year": 2004.31967,
+        "owner": "HOULE GINA M",
+        "type": "Change Owner",
+        "amount": 218600
+      }
+    ],
+    "31733202001517": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-05-24",
+        "year": 2004.39344,
+        "owner": "SELF PHYLLIS L",
+        "type": "Change Owner",
+        "amount": 186600
+      },
+      {
+        "date": "2017-06-29",
+        "year": 2017.49041,
+        "owner": "HERWIG VINNY S",
+        "type": "Change Owner",
+        "amount": 235900
+      }
+    ],
+    "31733202001515": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-05-27",
+        "year": 2004.40164,
+        "owner": "HALL STEVEN W",
+        "type": "Change Owner",
+        "amount": 219600
+      },
+      {
+        "date": "2006-11-14",
+        "year": 2006.86849,
+        "owner": "HALL STEVEN W",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2012-04-19",
+        "year": 2012.29781,
+        "owner": "HALL LISA M",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2024-06-28",
+        "year": 2024.48907,
+        "owner": "STROHM WILLIAM M & ROSE ANN",
+        "type": "Change Owner",
+        "amount": 419900
+      }
+    ],
+    "31733202001519": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-05-12",
+        "year": 2004.36066,
+        "owner": "ZURLAGE GREGORY",
+        "type": "Change Owner",
+        "amount": 217110
+      },
+      {
+        "date": "2012-08-22",
+        "year": 2012.63934,
+        "owner": "BOWLING RHEA M TRUSTEE",
+        "type": "Change Owner",
+        "amount": 130000
+      }
+    ],
+    "31733202001520": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-05-25",
+        "year": 2004.39617,
+        "owner": "MAKI BONNIE G",
+        "type": "Change Owner",
+        "amount": 214900
+      },
+      {
+        "date": "2020-12-10",
+        "year": 2020.93989,
+        "owner": "NEWKIRK PEGGY R TRUSTEE",
+        "type": "Change Owner",
+        "amount": 300000
+      }
+    ],
+    "31733202001521": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-05-25",
+        "year": 2004.39617,
+        "owner": "SMITH LILLIAN D",
+        "type": "Change Owner",
+        "amount": 200900
+      }
+    ],
+    "31733202001522": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-06-03",
+        "year": 2004.42077,
+        "owner": "MIDDENDORF DONALD G CAROL CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 191900
+      },
+      {
+        "date": "2009-03-19",
+        "year": 2009.21096,
+        "owner": "HOPPENSTAND DAVID C & SARA V",
+        "type": "Change Owner",
+        "amount": 193000
+      },
+      {
+        "date": "2015-12-23",
+        "year": 2015.97534,
+        "owner": "HOPPENSTAND SARA V",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001524": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-01",
+        "year": 2004.49727,
+        "owner": "BERRY RAY DIANA",
+        "type": "Change Owner",
+        "amount": 201875
+      },
+      {
+        "date": "2011-03-17",
+        "year": 2011.20548,
+        "owner": "BERRY RAY M & DIANA S",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001523": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-05-25",
+        "year": 2004.39617,
+        "owner": "KENDER LOUISE C",
+        "type": "Change Owner",
+        "amount": 196600
+      },
+      {
+        "date": "2015-08-25",
+        "year": 2015.64658,
+        "owner": "FINN MARILYN",
+        "type": "Change Owner",
+        "amount": 209825
+      },
+      {
+        "date": "2020-06-12",
+        "year": 2020.44536,
+        "owner": "BEST ERIN K TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001525": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-06-18",
+        "year": 2004.46175,
+        "owner": "SERBACK VALERIE P",
+        "type": "Change Owner",
+        "amount": 179900
+      },
+      {
+        "date": "2013-05-21",
+        "year": 2013.38356,
+        "owner": "SCHUMICK VICKI L",
+        "type": "Change Owner",
+        "amount": 172000
+      },
+      {
+        "date": "2026-05-20",
+        "year": 2026.38082,
+        "owner": "SCHUMICK DAVID R & SUZANNE M & JOHN P",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-09-04",
+        "year": 2026.67397,
+        "owner": "MCDONALD CAROLYN",
+        "type": "Change Owner",
+        "amount": 399200
+      }
+    ],
+    "31733202001526": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-01",
+        "year": 2004.49727,
+        "owner": "GALLAHER JAMES D ROSANNE H TRUSTEES",
+        "type": "Change Owner",
+        "amount": 204600
+      },
+      {
+        "date": "2014-07-18",
+        "year": 2014.54247,
+        "owner": "MCCOY ERIC J & DEBORAH A",
+        "type": "Change Owner",
+        "amount": 219000
+      }
+    ],
+    "31733202001527": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-06-17",
+        "year": 2004.45902,
+        "owner": "CALIHAN PALMER B ROBERTA E",
+        "type": "Change Owner",
+        "amount": 193175
+      },
+      {
+        "date": "2008-02-20",
+        "year": 2008.13661,
+        "owner": "MERRILL MARILYN S TRUSTEE",
+        "type": "Change Owner",
+        "amount": 222000
+      },
+      {
+        "date": "2013-12-11",
+        "year": 2013.94247,
+        "owner": "MERRILL JOHN W JR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-12-07",
+        "year": 2026.93151,
+        "owner": "BONITATIBUS JOHN A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 410000
+      }
+    ],
+    "31733202001529": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-12",
+        "year": 2004.52732,
+        "owner": "JONES BURLEIGH G",
+        "type": "Change Owner",
+        "amount": 178900
+      },
+      {
+        "date": "2005-11-17",
+        "year": 2005.87671,
+        "owner": "MOORE JOSEPH TRUSTEE",
+        "type": "Change Owner",
+        "amount": 195000
+      },
+      {
+        "date": "2012-09-11",
+        "year": 2012.69399,
+        "owner": "SAMUEL NEVA L",
+        "type": "Change Owner",
+        "amount": 186000
+      },
+      {
+        "date": "2021-11-03",
+        "year": 2021.83836,
+        "owner": "WEAVER MARILYNNE L TRUSTEE",
+        "type": "Change Owner",
+        "amount": 300500
+      }
+    ],
+    "31733202001528": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-06",
+        "year": 2004.51093,
+        "owner": "MASON CHARLOTTE L",
+        "type": "Change Owner",
+        "amount": 153050
+      }
+    ],
+    "31733202001531": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-06",
+        "year": 2004.51093,
+        "owner": "DENMAN ANDREW N & MARILYN L TRUSTEES",
+        "type": "Change Owner",
+        "amount": 182175
+      },
+      {
+        "date": "2008-07-31",
+        "year": 2008.57923,
+        "owner": "DENMAN ANDREW N & MARILYN L TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2010-01-06",
+        "year": 2010.0137,
+        "owner": "MCDONALD MEGAN E",
+        "type": "Change Owner",
+        "amount": 189000
+      }
+    ],
+    "31733202001530": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-15",
+        "year": 2004.53552,
+        "owner": "FOLEY DENNIS M LISA M",
+        "type": "Change Owner",
+        "amount": 150900
+      },
+      {
+        "date": "2004-11-08",
+        "year": 2004.85246,
+        "owner": "SCHILLING DOROTHY TRUSTEE",
+        "type": "Change Owner",
+        "amount": 183900
+      },
+      {
+        "date": "2005-10-13",
+        "year": 2005.78082,
+        "owner": "BEEBE ELLY TRUSTEE",
+        "type": "Change Owner",
+        "amount": 180900
+      },
+      {
+        "date": "2015-11-03",
+        "year": 2015.83836,
+        "owner": "BROWN ELIZABETH",
+        "type": "Change Owner",
+        "amount": 178000
+      },
+      {
+        "date": "2016-08-26",
+        "year": 2016.65027,
+        "owner": "BROWN ELIZABETH JANE TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-11-28",
+        "year": 2018.90685,
+        "owner": "BROWN HELEN",
+        "type": "Change Owner",
+        "amount": 215000
+      }
+    ],
+    "31733202001533": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-28",
+        "year": 2004.57104,
+        "owner": "BOSEN MARILYN J",
+        "type": "Change Owner",
+        "amount": 151900
+      },
+      {
+        "date": "2005-01-20",
+        "year": 2005.05205,
+        "owner": "BOSEN MARILYN J",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2010-08-13",
+        "year": 2010.6137,
+        "owner": "BOSEN JUDY L",
+        "type": "Change Owner",
+        "amount": 160000
+      }
+    ],
+    "31733202001532": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-21",
+        "year": 2004.55191,
+        "owner": "SHERIDAN ALBERT E JR KAREN L",
+        "type": "Change Owner",
+        "amount": 190200
+      },
+      {
+        "date": "2010-01-21",
+        "year": 2010.05479,
+        "owner": "WATKINS HELEN S & KENNETH E",
+        "type": "Change Owner",
+        "amount": 200000
+      },
+      {
+        "date": "2026-03-26",
+        "year": 2026.23014,
+        "owner": "WATKINS HELEN S TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001534": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-15",
+        "year": 2004.53552,
+        "owner": "GUCKIEN RUTH L",
+        "type": "Change Owner",
+        "amount": 181200
+      },
+      {
+        "date": "2010-08-26",
+        "year": 2010.64932,
+        "owner": "HEALEY LEE R & CAROL A",
+        "type": "Change Owner",
+        "amount": 136100
+      },
+      {
+        "date": "2013-10-23",
+        "year": 2013.80822,
+        "owner": "HEALEY LEE R & CAROL A TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-08-02",
+        "year": 2016.5847,
+        "owner": "HEALEY LEE R & CAROL A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-08-02",
+        "year": 2016.5847,
+        "owner": "STEARNS LEANNE & IRELAND JULIE CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001535": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-21",
+        "year": 2004.55191,
+        "owner": "LOVE KENNETH L PHYLLIS D",
+        "type": "Change Owner",
+        "amount": 161900
+      },
+      {
+        "date": "2006-03-20",
+        "year": 2006.2137,
+        "owner": "ELLIOTT JERRY E & JANE B",
+        "type": "Change Owner",
+        "amount": 167000
+      },
+      {
+        "date": "2008-12-02",
+        "year": 2008.91803,
+        "owner": "BIRES JEFFREY A",
+        "type": "Change Owner",
+        "amount": 155000
+      }
+    ],
+    "31733202001536": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-08-10",
+        "year": 2004.60656,
+        "owner": "WOOD PATRICIA E",
+        "type": "Change Owner",
+        "amount": 197600
+      },
+      {
+        "date": "2008-04-01",
+        "year": 2008.24863,
+        "owner": "BROWN STEPHEN N & MELISSA A",
+        "type": "Change Owner",
+        "amount": 208900
+      }
+    ],
+    "31733202001537": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-28",
+        "year": 2004.57104,
+        "owner": "RYAN NANCY J & SIEMER MICHAEL W",
+        "type": "Change Owner",
+        "amount": 194900
+      },
+      {
+        "date": "2008-01-30",
+        "year": 2008.07923,
+        "owner": "SIEMER MICHAEL WILLIAM & RYAN NANCY JANE CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001538": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-08-09",
+        "year": 2004.60383,
+        "owner": "CADY RICHARD R TRUSTEE & ROSEANNA TRUSTEE",
+        "type": "Change Owner",
+        "amount": 192455
+      },
+      {
+        "date": "2006-04-20",
+        "year": 2006.29863,
+        "owner": "ELLIOTT ROBERT W & JEAN E",
+        "type": "Change Owner",
+        "amount": 209000
+      },
+      {
+        "date": "2013-01-29",
+        "year": 2013.07671,
+        "owner": "ELLIOTT EVELYN JEAN TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-08-28",
+        "year": 2014.65479,
+        "owner": "ELLIOTT JERRY E SUCCESSOR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-08-28",
+        "year": 2014.65479,
+        "owner": "OLIVER MARY BETH A",
+        "type": "Change Owner",
+        "amount": 189900
+      }
+    ],
+    "31733202001539": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-28",
+        "year": 2004.57104,
+        "owner": "JANTZ JANICE C & ARVIN E",
+        "type": "Change Owner",
+        "amount": 219520
+      },
+      {
+        "date": "2005-11-08",
+        "year": 2005.85205,
+        "owner": "JANTZ JANICE C",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-11-20",
+        "year": 2018.88493,
+        "owner": "ROSENBERGER JOHN W & CHERI",
+        "type": "Change Owner",
+        "amount": 239900
+      },
+      {
+        "date": "2021-08-19",
+        "year": 2021.63014,
+        "owner": "ROSENBERGER JOHN W & CHERI",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001540": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-15",
+        "year": 2004.28689,
+        "owner": "SMITH PAUL C ANITA L",
+        "type": "Change Owner",
+        "amount": 206035
+      },
+      {
+        "date": "2007-06-26",
+        "year": 2007.48219,
+        "owner": "CHANDLER STEVEN J",
+        "type": "Change Owner",
+        "amount": 220000
+      },
+      {
+        "date": "2010-08-10",
+        "year": 2010.60548,
+        "owner": "GRAVES BEVERLY J",
+        "type": "Change Owner",
+        "amount": 195900
+      },
+      {
+        "date": "2018-11-29",
+        "year": 2018.90959,
+        "owner": "GRAVES BEVERLY J TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202001542": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-20",
+        "year": 2004.30055,
+        "owner": "HRABCAK JOHN E AUDREY E CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 178900
+      },
+      {
+        "date": "2017-06-15",
+        "year": 2017.45205,
+        "owner": "HRABCAK MICHAEL SUCCESSOR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-06-15",
+        "year": 2017.45205,
+        "owner": "HRABCAK MICHAEL SUCCESSOR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-08-04",
+        "year": 2026.58904,
+        "owner": "DICKSON ELIZABETH",
+        "type": "Change Owner",
+        "amount": 422000
+      }
+    ],
+    "31733202001541": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-19",
+        "year": 2004.29781,
+        "owner": "KINNELL WILLIAM J JR & ARLENE L",
+        "type": "Change Owner",
+        "amount": 191900
+      },
+      {
+        "date": "2018-06-28",
+        "year": 2018.48767,
+        "owner": "KINNELL ARLENE L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2022-04-01",
+        "year": 2022.24658,
+        "owner": "KINNELL JEFFREY SUCCESSOR TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2022-06-23",
+        "year": 2022.47397,
+        "owner": "AREND THOMAS WEIR TRUSTEE & AREND CATHARINE LEE TRUSTEE",
+        "type": "Change Owner",
+        "amount": 341000
+      }
+    ],
+    "31733202003000": [
+      {
+        "date": "1995-12-28",
+        "year": 1995.98904,
+        "owner": "HOUCK KENNETH P",
+        "type": "Change Owner",
+        "amount": 160000
+      },
+      {
+        "date": "1997-11-25",
+        "year": 1997.89863,
+        "owner": "ANDRUS PHILIP C JANET E",
+        "type": "Change Owner",
+        "amount": 155000
+      },
+      {
+        "date": "2000-05-09",
+        "year": 2000.35246,
+        "owner": "DUFFY JOHN S PAULA J",
+        "type": "Change Owner",
+        "amount": 200000
+      },
+      {
+        "date": "2012-08-29",
+        "year": 2012.65847,
+        "owner": "UNION SAVINGS BANK",
+        "type": "Change Owner",
+        "amount": 120000
+      },
+      {
+        "date": "2013-02-22",
+        "year": 2013.14247,
+        "owner": "METRO PROPERTIES INC",
+        "type": "Change Owner",
+        "amount": 94000
+      },
+      {
+        "date": "2016-01-13",
+        "year": 2016.03279,
+        "owner": "HANICQ TRACY",
+        "type": "Change Owner",
+        "amount": 281000
+      },
+      {
+        "date": "2016-08-31",
+        "year": 2016.66393,
+        "owner": "LINN JONATHAN",
+        "type": "Change Owner",
+        "amount": 300000
+      },
+      {
+        "date": "2021-11-18",
+        "year": 2021.87945,
+        "owner": "SCHAEFER OWEN ANTHONY III",
+        "type": "Change Owner",
+        "amount": 455000
+      }
+    ],
+    "31733202001543": [
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-04-15",
+        "year": 2004.28689,
+        "owner": "MELCHIORRE EDITH G",
+        "type": "Change Owner",
+        "amount": 206390
+      }
+    ],
+    "31733202006000": [
+      {
+        "date": "1995-04-24",
+        "year": 1995.30959,
+        "owner": "DELAWARE CORPORATION THE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-12-18",
+        "year": 2000.96175,
+        "owner": "WORLD REALTY INC",
+        "type": "Change Owner",
+        "amount": 559200
+      },
+      {
+        "date": "2000-12-18",
+        "year": 2000.96175,
+        "owner": "LIFESTYLE REAL ESTATE HOLDINGS LTD",
+        "type": "Change Owner",
+        "amount": 699225
+      },
+      {
+        "date": "2001-12-28",
+        "year": 2001.98904,
+        "owner": "ACORN VILLAGE LTD",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-02-21",
+        "year": 2003.13973,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Change Owner",
+        "amount": 1125000
+      },
+      {
+        "date": "2004-01-26",
+        "year": 2004.06831,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2004-07-14",
+        "year": 2004.53279,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2004-08-25",
+        "year": 2004.64754,
+        "owner": "EPCON MAPLE CREEK LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2004-08-25",
+        "year": 2004.64754,
+        "owner": "EPCON REALTY INC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2004-10-01",
+        "year": 2004.74863,
+        "owner": "ANDRE GREGORY M & DEBORAH",
+        "type": "Change Owner",
+        "amount": 220000
+      }
+    ],
+    "31733202008000": [
+      {
+        "date": "1993-10-20",
+        "year": 1993.8,
+        "owner": "FERRIS CARMELLA",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1999-03-10",
+        "year": 1999.1863,
+        "owner": "HALL BRIAN SIBLEY MELISSA C",
+        "type": "Change Owner",
+        "amount": 134500
+      },
+      {
+        "date": "2003-05-07",
+        "year": 2003.34521,
+        "owner": "BAUCUM AMY",
+        "type": "Change Owner",
+        "amount": 207900
+      }
+    ],
+    "31733202004000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "DELABAR DAVID W C M",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202007000": [
+      {
+        "date": "1987-07-09",
+        "year": 1987.51781,
+        "owner": "STOYCHEFF HELEN JUNE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2009-08-27",
+        "year": 2009.65205,
+        "owner": "STOYCHEFF HELEN JUNE @ 3",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2010-01-22",
+        "year": 2010.05753,
+        "owner": "STOYCHEFF HELEN JUNE @ 3",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2011-05-04",
+        "year": 2011.33699,
+        "owner": "STOYCHEFF ALEXANDER JAMES & JENNIFER",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202010000": [
+      {
+        "date": "1995-05-16",
+        "year": 1995.36986,
+        "owner": "DELANEY THOMAS F & REBECCA S",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202009000": [
+      {
+        "date": "1996-11-21",
+        "year": 1996.88798,
+        "owner": "DELANEY PATRICK A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-09-28",
+        "year": 2005.73973,
+        "owner": "NEVIL DAVID R",
+        "type": "Change Owner",
+        "amount": 190000
+      },
+      {
+        "date": "2012-07-23",
+        "year": 2012.55738,
+        "owner": "FEDERAL NATIONAL MORTGAGE ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2013-06-03",
+        "year": 2013.41918,
+        "owner": "STILES WILLIAM J III",
+        "type": "Change Owner",
+        "amount": 166000
+      }
+    ],
+    "31733202011000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "BARNHART PHILLIP E",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-04-01",
+        "year": 2003.24658,
+        "owner": "BARNHART PHILIP E TRUSTEE ESTHER M CO-TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2011-03-28",
+        "year": 2011.23562,
+        "owner": "BLACK ELIZABETH F & MARK W",
+        "type": "Change Owner",
+        "amount": 158000
+      }
+    ],
+    "31733202012000": [
+      {
+        "date": "1992-07-28",
+        "year": 1992.57104,
+        "owner": "FRANCY THOMAS C & DONNA S",
+        "type": "Change Owner",
+        "amount": 155000
+      },
+      {
+        "date": "2024-03-14",
+        "year": 2024.19945,
+        "owner": "KOCEL ELIZABETH A & CHARLES L",
+        "type": "Change Owner",
+        "amount": 466500
+      }
+    ],
+    "31733202013000": [
+      {
+        "date": "1989-03-16",
+        "year": 1989.20274,
+        "owner": "KILLINGER DAVID P",
+        "type": "Change Owner",
+        "amount": 162500
+      },
+      {
+        "date": "2000-05-23",
+        "year": 2000.39071,
+        "owner": "SAUER LARRY S & JANET M",
+        "type": "Change Owner",
+        "amount": 201500
+      }
+    ],
+    "31733202014000": [
+      {
+        "date": "1991-07-02",
+        "year": 1991.49863,
+        "owner": "METTLE KENNETH E",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2009-01-08",
+        "year": 2009.01918,
+        "owner": "METTLE JOSEPH H",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2009-01-08",
+        "year": 2009.01918,
+        "owner": "METTLE JOSEPH H & SHERRI",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202015000": [
+      {
+        "date": "1990-01-01",
+        "year": 1990,
+        "owner": "GERWIG ROSEMARIE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-12-22",
+        "year": 2005.9726,
+        "owner": "BISCHOFF SHARON K & BRUCE A",
+        "type": "Change Owner",
+        "amount": 150000
+      },
+      {
+        "date": "2006-01-26",
+        "year": 2006.06849,
+        "owner": "BISCHOFF SHARON K & BRUCE A & ELAM STEPHAN CORY",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2008-09-24",
+        "year": 2008.72951,
+        "owner": "BISCHOFF SHARON K & ELAM STEPHAN CORY",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2012-09-05",
+        "year": 2012.6776,
+        "owner": "CAMERON PETER W & ABRAM SCOTT J",
+        "type": "Change Owner",
+        "amount": 207000
+      },
+      {
+        "date": "2016-07-14",
+        "year": 2016.53279,
+        "owner": "RAMSEY TYLER MARTIN & DANIELLE N",
+        "type": "Change Owner",
+        "amount": 278000
+      }
+    ],
+    "31733202017500": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE CONDO ASSOC COMMON ELEMENT",
+        "type": "Plat",
+        "amount": 0
+      }
+    ],
+    "31733202016000": [
+      {
+        "date": "1993-06-16",
+        "year": 1993.45479,
+        "owner": "ANKROM DOUGLAS K",
+        "type": "Change Owner",
+        "amount": 110000
+      },
+      {
+        "date": "2005-10-07",
+        "year": 2005.76438,
+        "owner": "ANKROM DOUGLAS K",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-12-18",
+        "year": 2018.96164,
+        "owner": "PAULUS JEFFREY L & TIFFANY C",
+        "type": "Change Owner",
+        "amount": 250000
+      },
+      {
+        "date": "2021-07-08",
+        "year": 2021.51507,
+        "owner": "PAULUS JEFFREY L",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017501": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-05-09",
+        "year": 2011.35068,
+        "owner": "HANDLEY MICHAEL J",
+        "type": "Change Owner",
+        "amount": 200900
+      },
+      {
+        "date": "2017-06-14",
+        "year": 2017.44932,
+        "owner": "DUNBAR CHARLENE L & DAVID L",
+        "type": "Change Owner",
+        "amount": 256900
+      },
+      {
+        "date": "2020-12-22",
+        "year": 2020.97268,
+        "owner": "WINTERSTELLER EDWARD",
+        "type": "Change Owner",
+        "amount": 285000
+      }
+    ],
+    "31733202017502": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-09-07",
+        "year": 2010.68219,
+        "owner": "TYBOR BRIAN",
+        "type": "Change Owner",
+        "amount": 187500
+      },
+      {
+        "date": "2016-02-29",
+        "year": 2016.1612,
+        "owner": "HOLLINS ARDIS M & HUNTER D",
+        "type": "Change Owner",
+        "amount": 181000
+      },
+      {
+        "date": "2017-01-05",
+        "year": 2017.01096,
+        "owner": "HOLLINS ARDIS M",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2023-11-08",
+        "year": 2023.85205,
+        "owner": "HOLLINS EUGENE L & LEIGH A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2024-01-31",
+        "year": 2024.08197,
+        "owner": "HOLLINS LEIGH A",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017503": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-02-07",
+        "year": 2007.10137,
+        "owner": "REED KATHLEEN L",
+        "type": "Change Owner",
+        "amount": 188840
+      },
+      {
+        "date": "2013-11-05",
+        "year": 2013.84384,
+        "owner": "BONETZKY PAULA",
+        "type": "Change Owner",
+        "amount": 169900
+      },
+      {
+        "date": "2019-07-19",
+        "year": 2019.54521,
+        "owner": "BLAUSEY KRISTI R",
+        "type": "Change Owner",
+        "amount": 259900
+      }
+    ],
+    "31733202017504": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-07-18",
+        "year": 2007.54247,
+        "owner": "DINSMORE PATRICIA M",
+        "type": "Change Owner",
+        "amount": 214810
+      },
+      {
+        "date": "2012-10-04",
+        "year": 2012.75683,
+        "owner": "FEDERAL NATIONAL MORTGAGE ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 192200
+      },
+      {
+        "date": "2013-02-21",
+        "year": 2013.13973,
+        "owner": "GREEN JAMES T",
+        "type": "Change Owner",
+        "amount": 150000
+      }
+    ],
+    "31733202017506": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-06-25",
+        "year": 2008.48087,
+        "owner": "STRIPE DENA M",
+        "type": "Change Owner",
+        "amount": 217595
+      },
+      {
+        "date": "2014-07-09",
+        "year": 2014.51781,
+        "owner": "SUMMIT BUSINESS AND PROPERTIES LLC",
+        "type": "Change Owner",
+        "amount": 169000
+      }
+    ],
+    "31733202017505": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-03-16",
+        "year": 2007.20274,
+        "owner": "DISTEFANO GINA R",
+        "type": "Change Owner",
+        "amount": 231950
+      },
+      {
+        "date": "2012-12-12",
+        "year": 2012.94536,
+        "owner": "FEDERAL HOME LOAN MORTGAGE CORPORATION",
+        "type": "Change Owner",
+        "amount": 114000
+      },
+      {
+        "date": "2013-06-03",
+        "year": 2013.41918,
+        "owner": "MASTROIANNI MICHAEL J & REBECCA K",
+        "type": "Change Owner",
+        "amount": 154000
+      },
+      {
+        "date": "2016-01-29",
+        "year": 2016.0765,
+        "owner": "LEO DENISE H",
+        "type": "Change Owner",
+        "amount": 241500
+      },
+      {
+        "date": "2017-01-12",
+        "year": 2017.03014,
+        "owner": "PARKER JENNIFER D & JASON D",
+        "type": "Change Owner",
+        "amount": 249900
+      },
+      {
+        "date": "2025-12-04",
+        "year": 2025.92329,
+        "owner": "MORGAN KENNETH A",
+        "type": "Change Owner",
+        "amount": 377777
+      }
+    ],
+    "31733202017508": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-07-05",
+        "year": 2007.50685,
+        "owner": "REESE BRIAN A & MANDI M",
+        "type": "Change Owner",
+        "amount": 233556
+      },
+      {
+        "date": "2009-08-26",
+        "year": 2009.64932,
+        "owner": "AFFOLTER ANDREW P & HOU DANNI",
+        "type": "Change Owner",
+        "amount": 196000
+      },
+      {
+        "date": "2013-12-04",
+        "year": 2013.92329,
+        "owner": "POLISENO GLORIA",
+        "type": "Change Owner",
+        "amount": 200000
+      },
+      {
+        "date": "2022-02-08",
+        "year": 2022.10411,
+        "owner": "VAN GUILDER TRICIA MARIE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2022-02-08",
+        "year": 2022.10411,
+        "owner": "VAN GUILDER JARED J & POLISENO TRICIA MARIE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2022-06-21",
+        "year": 2022.46849,
+        "owner": "WETZEL THERESA M",
+        "type": "Change Owner",
+        "amount": 341000
+      },
+      {
+        "date": "2023-11-16",
+        "year": 2023.87397,
+        "owner": "CARONIS CHRISTI LYNN",
+        "type": "Change Owner",
+        "amount": 340000
+      }
+    ],
+    "31733202017507": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-08-28",
+        "year": 2009.65479,
+        "owner": "HEIL JANET L",
+        "type": "Change Owner",
+        "amount": 203837
+      }
+    ],
+    "31733202017510": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-01-26",
+        "year": 2011.06849,
+        "owner": "SCHULTZ MAUREEN E",
+        "type": "Change Owner",
+        "amount": 179900
+      },
+      {
+        "date": "2026-06-29",
+        "year": 2026.49041,
+        "owner": "KP HOMES LLC",
+        "type": "Change Owner",
+        "amount": 310000
+      },
+      {
+        "date": "2026-09-01",
+        "year": 2026.66575,
+        "owner": "BANKS ENTERPRISES LLC",
+        "type": "Change Owner",
+        "amount": 351500
+      }
+    ],
+    "31733202017509": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-05-21",
+        "year": 2009.38356,
+        "owner": "CORBI CHRISTINE M",
+        "type": "Change Owner",
+        "amount": 236000
+      },
+      {
+        "date": "2012-05-31",
+        "year": 2012.41257,
+        "owner": "URBANSKI BRIAN K TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-09-12",
+        "year": 2014.69589,
+        "owner": "CHAPMAN MYUNG SUN",
+        "type": "Change Owner",
+        "amount": 133100
+      },
+      {
+        "date": "2019-05-15",
+        "year": 2019.36712,
+        "owner": "LU YINGJING",
+        "type": "Change Owner",
+        "amount": 259000
+      },
+      {
+        "date": "2021-07-15",
+        "year": 2021.53425,
+        "owner": "SALEHI SUSAN",
+        "type": "Change Owner",
+        "amount": 301000
+      }
+    ],
+    "31733202017511": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-03-26",
+        "year": 2007.23014,
+        "owner": "KNEBEL DEANI L DESKINS & LOUIS D",
+        "type": "Change Owner",
+        "amount": 231270
+      },
+      {
+        "date": "2017-04-25",
+        "year": 2017.31233,
+        "owner": "KETZLER MARK E & BRENDA J",
+        "type": "Change Owner",
+        "amount": 235000
+      }
+    ],
+    "31733202017512": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2006-12-19",
+        "year": 2006.96438,
+        "owner": "BOYD DAVID C & MARILYN A",
+        "type": "Change Owner",
+        "amount": 262460
+      },
+      {
+        "date": "2009-11-25",
+        "year": 2009.89863,
+        "owner": "BOYD DAVID C & MARILYN A TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2021-05-20",
+        "year": 2021.38082,
+        "owner": "BOYD MARILYN A TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2021-05-20",
+        "year": 2021.38082,
+        "owner": "BOYD MARILYN A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2026-05-06",
+        "year": 2026.34247,
+        "owner": "RAUCK ANNE Z",
+        "type": "Change Owner",
+        "amount": 400000
+      }
+    ],
+    "31733202017514": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2012-03-28",
+        "year": 2012.2377,
+        "owner": "AUGUSTINE DANIELLE",
+        "type": "Change Owner",
+        "amount": 168000
+      }
+    ],
+    "31733202017513": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-10-14",
+        "year": 2008.78415,
+        "owner": "KULIK PAUL E & CATHERINE D",
+        "type": "Change Owner",
+        "amount": 254000
+      },
+      {
+        "date": "2010-08-20",
+        "year": 2010.63288,
+        "owner": "KULIK CATHERINE D TRUST",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017516": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-05-31",
+        "year": 2007.41096,
+        "owner": "BRENNAN JOHN M",
+        "type": "Change Owner",
+        "amount": 311500
+      },
+      {
+        "date": "2008-11-26",
+        "year": 2008.90164,
+        "owner": "BRENNAN AND COMPANY REAL ESTATE INC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2011-03-25",
+        "year": 2011.2274,
+        "owner": "ROACH CHRISTOPHER D TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2012-11-28",
+        "year": 2012.9071,
+        "owner": "NATIONSTAR MORTGAGE LLC",
+        "type": "Change Owner",
+        "amount": 128000
+      },
+      {
+        "date": "2013-04-02",
+        "year": 2013.24932,
+        "owner": "HIGH UP HEAD SHOP LLC",
+        "type": "Change Owner",
+        "amount": 131250
+      },
+      {
+        "date": "2022-12-07",
+        "year": 2022.93151,
+        "owner": "BAGBY KIMBERLY K TRUSTEE",
+        "type": "Change Owner",
+        "amount": 360000
+      }
+    ],
+    "31733202017530": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-07-18",
+        "year": 2007.54247,
+        "owner": "CABUNGCAL CHRISTI L",
+        "type": "Change Owner",
+        "amount": 191880
+      },
+      {
+        "date": "2013-08-16",
+        "year": 2013.62192,
+        "owner": "CHEW JENNIFER A",
+        "type": "Change Owner",
+        "amount": 152000
+      }
+    ],
+    "31733202017515": [
+      {
+        "date": "2006-11-08",
+        "year": 2006.85205,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-09-05",
+        "year": 2007.67671,
+        "owner": "PARNELL DOUGLAS R",
+        "type": "Change Owner",
+        "amount": 236215
+      },
+      {
+        "date": "2014-06-19",
+        "year": 2014.46301,
+        "owner": "FEDERAL NATIONAL MORTGAGE ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2015-01-13",
+        "year": 2015.03288,
+        "owner": "TAVELLA PAOLO A",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2023-09-06",
+        "year": 2023.67945,
+        "owner": "GRATHWOHL BRUCE R & MARGARET G TRUSTEES",
+        "type": "Change Owner",
+        "amount": 363000
+      }
+    ],
+    "31733202017531": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-06-18",
+        "year": 2008.46175,
+        "owner": "SCHAMMA PATRICIA J",
+        "type": "Change Owner",
+        "amount": 197978
+      },
+      {
+        "date": "2015-06-11",
+        "year": 2015.4411,
+        "owner": "IANNARINO TARA M",
+        "type": "Change Owner",
+        "amount": 202000
+      }
+    ],
+    "31733202017533": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-06-04",
+        "year": 2008.4235,
+        "owner": "JOHNSON ROBIN D WILKERSON & ROGER L",
+        "type": "Change Owner",
+        "amount": 283460
+      },
+      {
+        "date": "2010-08-23",
+        "year": 2010.6411,
+        "owner": "JOHNSON ROBIN D WILKERSON & ROGER L",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017529": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-07-18",
+        "year": 2007.54247,
+        "owner": "JOE YOLANDA M",
+        "type": "Change Owner",
+        "amount": 213100
+      },
+      {
+        "date": "2018-05-30",
+        "year": 2018.40822,
+        "owner": "STEWART CARLISA & SALTSMAN ROBERT",
+        "type": "Change Owner",
+        "amount": 225900
+      },
+      {
+        "date": "2023-09-12",
+        "year": 2023.69589,
+        "owner": "GREGG MARLA L",
+        "type": "Change Owner",
+        "amount": 340000
+      },
+      {
+        "date": "2024-08-13",
+        "year": 2024.61475,
+        "owner": "SAMUELS MICHAEL",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017532": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2007-07-26",
+        "year": 2007.56438,
+        "owner": "BABUSKA RONALD J & PAMELA A",
+        "type": "Change Owner",
+        "amount": 254126
+      },
+      {
+        "date": "2013-08-27",
+        "year": 2013.65205,
+        "owner": "FEDERAL NATIONAL MORTGAGE ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 140000
+      },
+      {
+        "date": "2014-03-14",
+        "year": 2014.19726,
+        "owner": "JOKERST STEVEN",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2014-12-15",
+        "year": 2014.95342,
+        "owner": "DOWNING MATTHIAS STEPHAN",
+        "type": "Change Owner",
+        "amount": 188900
+      }
+    ],
+    "31733202017534": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-11-30",
+        "year": 2009.91233,
+        "owner": "JONES ROGER P & BARBARA J",
+        "type": "Change Owner",
+        "amount": 219000
+      }
+    ],
+    "31733202017536": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-08-06",
+        "year": 2008.59563,
+        "owner": "DUNCAN MICHAEL ALLEN",
+        "type": "Change Owner",
+        "amount": 247080
+      },
+      {
+        "date": "2008-08-06",
+        "year": 2008.59563,
+        "owner": "DUNCAN MICHAEL ALLEN",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-09-26",
+        "year": 2016.73497,
+        "owner": "BOYER CHARLOTTE",
+        "type": "Change Owner",
+        "amount": 258000
+      }
+    ],
+    "31733202017535": [
+      {
+        "date": "2007-06-19",
+        "year": 2007.46301,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-03-02",
+        "year": 2010.16438,
+        "owner": "JONES BRITTANY M & JONES TIMOTHY A",
+        "type": "Change Owner",
+        "amount": 195700
+      },
+      {
+        "date": "2014-12-08",
+        "year": 2014.93425,
+        "owner": "MORRISON LAWRENCE A & LINDA M",
+        "type": "Change Owner",
+        "amount": 227000
+      }
+    ],
+    "31733202017537": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-09-17",
+        "year": 2009.70959,
+        "owner": "THOMPSON JANICE C",
+        "type": "Change Owner",
+        "amount": 279900
+      }
+    ],
+    "31733202017538": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-11-04",
+        "year": 2008.84153,
+        "owner": "ELLIOTT SARAH A",
+        "type": "Change Owner",
+        "amount": 277500
+      },
+      {
+        "date": "2010-11-09",
+        "year": 2010.85479,
+        "owner": "CARPENTER SARAH A",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017540": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-11-30",
+        "year": 2009.91233,
+        "owner": "ODONNELL SCOTT P",
+        "type": "Change Owner",
+        "amount": 189900
+      },
+      {
+        "date": "2021-02-17",
+        "year": 2021.12877,
+        "owner": "TANKOVICH AMY LYNNE",
+        "type": "Change Owner",
+        "amount": 264000
+      },
+      {
+        "date": "2026-06-02",
+        "year": 2026.41644,
+        "owner": "PARKER TEENA & DECEGLIO MICHELLE",
+        "type": "Change Owner",
+        "amount": 385000
+      }
+    ],
+    "31733202017542": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-08-26",
+        "year": 2008.65027,
+        "owner": "MEAD CAROL J",
+        "type": "Change Owner",
+        "amount": 222052
+      },
+      {
+        "date": "2016-06-29",
+        "year": 2016.4918,
+        "owner": "WEBER JEFFREY S & ERIN A",
+        "type": "Change Owner",
+        "amount": 187000
+      },
+      {
+        "date": "2017-10-12",
+        "year": 2017.77808,
+        "owner": "HATCHER JACK E & JANE E",
+        "type": "Change Owner",
+        "amount": 225000
+      },
+      {
+        "date": "2021-02-04",
+        "year": 2021.09315,
+        "owner": "HATCHER JACK E & JANE E CO TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017539": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-03-26",
+        "year": 2008.23224,
+        "owner": "JORDAN RICHARD W TRUSTEE & SANDRA L TRUSTEE",
+        "type": "Change Owner",
+        "amount": 316890
+      }
+    ],
+    "31733202017543": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-05-01",
+        "year": 2009.32877,
+        "owner": "PRADHAN ASHISH & VINEETA A",
+        "type": "Change Owner",
+        "amount": 209000
+      },
+      {
+        "date": "2013-09-23",
+        "year": 2013.72603,
+        "owner": "MARONI FRANK & LINDA",
+        "type": "Change Owner",
+        "amount": 195500
+      },
+      {
+        "date": "2020-07-31",
+        "year": 2020.57923,
+        "owner": "MCINTURF MARC ALAN & REBECCA ELLEN",
+        "type": "Change Owner",
+        "amount": 276000
+      }
+    ],
+    "31733202017541": [
+      {
+        "date": "2008-03-03",
+        "year": 2008.1694,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-05-09",
+        "year": 2011.35068,
+        "owner": "MCFARLAND TODD B & NANCY L",
+        "type": "Change Owner",
+        "amount": 170000
+      },
+      {
+        "date": "2021-11-03",
+        "year": 2021.83836,
+        "owner": "LEVEL MARSHA H",
+        "type": "Change Owner",
+        "amount": 280000
+      }
+    ],
+    "31733202017545": [
+      {
+        "date": "2008-05-15",
+        "year": 2008.36885,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2008-10-02",
+        "year": 2008.75137,
+        "owner": "TARANTINO AGOSTINO",
+        "type": "Change Owner",
+        "amount": 234895
+      },
+      {
+        "date": "2014-01-29",
+        "year": 2014.07671,
+        "owner": "HULING JAMES A",
+        "type": "Change Owner",
+        "amount": 185000
+      },
+      {
+        "date": "2021-06-08",
+        "year": 2021.43288,
+        "owner": "HULING JAMES A & RAHR-HULING GLENNA A",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017547": [
+      {
+        "date": "2008-05-15",
+        "year": 2008.36885,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-02-02",
+        "year": 2010.08767,
+        "owner": "FORWARD JAY D & PATRICIA A",
+        "type": "Change Owner",
+        "amount": 243400
+      },
+      {
+        "date": "2017-07-21",
+        "year": 2017.55068,
+        "owner": "HOLDEN JAMES E & NANCY L",
+        "type": "Change Owner",
+        "amount": 275000
+      }
+    ],
+    "31733202017544": [
+      {
+        "date": "2008-05-15",
+        "year": 2008.36885,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-05-18",
+        "year": 2010.37534,
+        "owner": "COUCH ELISE E",
+        "type": "Change Owner",
+        "amount": 220000
+      },
+      {
+        "date": "2015-07-01",
+        "year": 2015.49589,
+        "owner": "GUNTHER WALTER & DOROTHY",
+        "type": "Change Owner",
+        "amount": 250000
+      },
+      {
+        "date": "2024-10-25",
+        "year": 2024.81421,
+        "owner": "GUNTHER DOROTHY",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2025-02-11",
+        "year": 2025.11233,
+        "owner": "PALMIERI JOSEPH & ARTI",
+        "type": "Change Owner",
+        "amount": 425333
+      }
+    ],
+    "31733202017548": [
+      {
+        "date": "2008-12-10",
+        "year": 2008.93989,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-03-02",
+        "year": 2009.16438,
+        "owner": "GIOVANNUCCI ROCCO Q",
+        "type": "Change Owner",
+        "amount": 246600
+      },
+      {
+        "date": "2015-07-22",
+        "year": 2015.55342,
+        "owner": "FRANTZ WILKINSON LISA J",
+        "type": "Change Owner",
+        "amount": 259000
+      },
+      {
+        "date": "2016-12-28",
+        "year": 2016.98907,
+        "owner": "THERRIEN JOSEPH C & SHERI L",
+        "type": "Change Owner",
+        "amount": 278000
+      }
+    ],
+    "31733202017546": [
+      {
+        "date": "2008-05-15",
+        "year": 2008.36885,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-06-22",
+        "year": 2010.47123,
+        "owner": "YEE PIT HOONG & YEE JIUN YUEN",
+        "type": "Change Owner",
+        "amount": 188900
+      },
+      {
+        "date": "2016-11-21",
+        "year": 2016.88798,
+        "owner": "YEE PIT HOONG",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2017-02-16",
+        "year": 2017.12603,
+        "owner": "PURVIS TRISHA E",
+        "type": "Change Owner",
+        "amount": 225000
+      },
+      {
+        "date": "2020-09-04",
+        "year": 2020.67486,
+        "owner": "CANDELLA CAMERON",
+        "type": "Change Owner",
+        "amount": 283000
+      },
+      {
+        "date": "2022-08-25",
+        "year": 2022.64658,
+        "owner": "MURPHY PAMELA & WILLIAM",
+        "type": "Change Owner",
+        "amount": 365000
+      },
+      {
+        "date": "2023-08-30",
+        "year": 2023.66027,
+        "owner": "MURPHY WILLIAM",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2024-04-18",
+        "year": 2024.29508,
+        "owner": "DEWITT JON & THERESA",
+        "type": "Change Owner",
+        "amount": 395000
+      },
+      {
+        "date": "2024-11-07",
+        "year": 2024.84973,
+        "owner": "TAYLOR HEIDI M",
+        "type": "Change Owner",
+        "amount": 399900
+      }
+    ],
+    "31733202017549": [
+      {
+        "date": "2008-12-10",
+        "year": 2008.93989,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-02-09",
+        "year": 2009.10685,
+        "owner": "TURNER MARY D TRUSTEE",
+        "type": "Change Owner",
+        "amount": 223835
+      }
+    ],
+    "31733202017550": [
+      {
+        "date": "2008-12-10",
+        "year": 2008.93989,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-02-09",
+        "year": 2009.10685,
+        "owner": "BURNS WALTER J & KATHLEEN F",
+        "type": "Change Owner",
+        "amount": 245000
+      },
+      {
+        "date": "2011-09-29",
+        "year": 2011.74247,
+        "owner": "BURNS WALTER J & KATHLEEN F TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017555": [
+      {
+        "date": "2009-04-16",
+        "year": 2009.28767,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-05-14",
+        "year": 2009.36438,
+        "owner": "ROBINSON RUBY S & SAMUEL S JR",
+        "type": "Change Owner",
+        "amount": 239900
+      },
+      {
+        "date": "2014-08-27",
+        "year": 2014.65205,
+        "owner": "CONLEY JOHN E III & DIANA J",
+        "type": "Change Owner",
+        "amount": 245000
+      },
+      {
+        "date": "2025-09-08",
+        "year": 2025.68493,
+        "owner": "DEIBEL CAROL",
+        "type": "Change Owner",
+        "amount": 410000
+      }
+    ],
+    "31733202017554": [
+      {
+        "date": "2009-04-16",
+        "year": 2009.28767,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-05-04",
+        "year": 2009.33699,
+        "owner": "DIAMOND JEAN W TRUSTEE",
+        "type": "Change Owner",
+        "amount": 260255
+      }
+    ],
+    "31733202017557": [
+      {
+        "date": "2009-08-03",
+        "year": 2009.5863,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-10-09",
+        "year": 2009.76986,
+        "owner": "GOTCH ROBERT S",
+        "type": "Change Owner",
+        "amount": 209300
+      },
+      {
+        "date": "2013-07-01",
+        "year": 2013.49589,
+        "owner": "STINEHART PAMELA R",
+        "type": "Change Owner",
+        "amount": 199900
+      },
+      {
+        "date": "2018-07-31",
+        "year": 2018.57808,
+        "owner": "BETZ LAWRENCE W JR",
+        "type": "Change Owner",
+        "amount": 255501
+      }
+    ],
+    "31733202017556": [
+      {
+        "date": "2009-04-16",
+        "year": 2009.28767,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-01-25",
+        "year": 2010.06575,
+        "owner": "RADVANYI TAMMY J",
+        "type": "Change Owner",
+        "amount": 243900
+      },
+      {
+        "date": "2018-08-01",
+        "year": 2018.58082,
+        "owner": "DISTEFANO GINA R",
+        "type": "Change Owner",
+        "amount": 270000
+      }
+    ],
+    "31733202017558": [
+      {
+        "date": "2009-08-03",
+        "year": 2009.5863,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-08-06",
+        "year": 2010.59452,
+        "owner": "BARTRAM STEPHEN C",
+        "type": "Change Owner",
+        "amount": 191000
+      }
+    ],
+    "31733202017560": [
+      {
+        "date": "2009-08-03",
+        "year": 2009.5863,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2009-11-17",
+        "year": 2009.87671,
+        "owner": "MACEY ROBERT M",
+        "type": "Change Owner",
+        "amount": 209860
+      }
+    ],
+    "31733202017559": [
+      {
+        "date": "2009-08-03",
+        "year": 2009.5863,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-08-06",
+        "year": 2010.59452,
+        "owner": "WILSON THOMAS G & BARBARA J",
+        "type": "Change Owner",
+        "amount": 196130
+      },
+      {
+        "date": "2018-06-27",
+        "year": 2018.48493,
+        "owner": "WILSON THOMAS G",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-06-27",
+        "year": 2018.48493,
+        "owner": "MCGREW KELLY S",
+        "type": "Change Owner",
+        "amount": 225000
+      }
+    ],
+    "31733202017565": [
+      {
+        "date": "2009-10-01",
+        "year": 2009.74795,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-05-26",
+        "year": 2010.39726,
+        "owner": "PERRY LISA L",
+        "type": "Change Owner",
+        "amount": 245000
+      }
+    ],
+    "31733202017566": [
+      {
+        "date": "2009-10-01",
+        "year": 2009.74795,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-05-26",
+        "year": 2010.39726,
+        "owner": "MANLEY DERRICK M",
+        "type": "Change Owner",
+        "amount": 235800
+      },
+      {
+        "date": "2025-07-18",
+        "year": 2025.54247,
+        "owner": "HANSON STEPHEN & SUSAN",
+        "type": "Change Owner",
+        "amount": 425000
+      },
+      {
+        "date": "2026-09-03",
+        "year": 2026.67123,
+        "owner": "KNEPP LEE F TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202017567": [
+      {
+        "date": "2009-10-01",
+        "year": 2009.74795,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-02-09",
+        "year": 2010.10685,
+        "owner": "WARD ANDREW S",
+        "type": "Change Owner",
+        "amount": 242750
+      },
+      {
+        "date": "2015-04-10",
+        "year": 2015.27123,
+        "owner": "TILLMAN HOWARD",
+        "type": "Change Owner",
+        "amount": 230000
+      }
+    ],
+    "31733202017583": [
+      {
+        "date": "2011-01-07",
+        "year": 2011.01644,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-08-18",
+        "year": 2011.6274,
+        "owner": "HARBORT WILLIAM F JR & CARMOS KATINA",
+        "type": "Change Owner",
+        "amount": 197000
+      }
+    ],
+    "31733202017584": [
+      {
+        "date": "2011-01-07",
+        "year": 2011.01644,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-08-03",
+        "year": 2011.5863,
+        "owner": "BRACALE CHRISTOPHER J",
+        "type": "Change Owner",
+        "amount": 169000
+      },
+      {
+        "date": "2011-11-28",
+        "year": 2011.90685,
+        "owner": "BRACALE CHRISTOPHER J",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2016-07-20",
+        "year": 2016.54918,
+        "owner": "MCCORKLE NANCI L",
+        "type": "Change Owner",
+        "amount": 190000
+      },
+      {
+        "date": "2018-03-28",
+        "year": 2018.23562,
+        "owner": "YUAN XIN",
+        "type": "Change Owner",
+        "amount": 205000
+      },
+      {
+        "date": "2025-05-13",
+        "year": 2025.36164,
+        "owner": "CHAMPOUX NICHOLAS JAMES",
+        "type": "Change Owner",
+        "amount": 379000
+      }
+    ],
+    "31733202017568": [
+      {
+        "date": "2009-10-01",
+        "year": 2009.74795,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2010-02-02",
+        "year": 2010.08767,
+        "owner": "HOEL EDWIN G & SHERRIL A",
+        "type": "Change Owner",
+        "amount": 269940
+      },
+      {
+        "date": "2018-06-12",
+        "year": 2018.44384,
+        "owner": "DEAGLE DAVID A & KATHERINE M",
+        "type": "Change Owner",
+        "amount": 282000
+      }
+    ],
+    "31733202017585": [
+      {
+        "date": "2011-01-07",
+        "year": 2011.01644,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-05-24",
+        "year": 2011.39178,
+        "owner": "BALLINGER AMBER L",
+        "type": "Change Owner",
+        "amount": 186820
+      },
+      {
+        "date": "2013-02-22",
+        "year": 2013.14247,
+        "owner": "US BANK NATIONAL ASSOCIATION",
+        "type": "Change Owner",
+        "amount": 125000
+      },
+      {
+        "date": "2014-10-28",
+        "year": 2014.82192,
+        "owner": "SECRETARY OF HOUSING AND URBAN DEVELOPMENT",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2015-01-21",
+        "year": 2015.05479,
+        "owner": "SMITH STEPHANIE L",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2018-09-05",
+        "year": 2018.67671,
+        "owner": "MA NANCY",
+        "type": "Change Owner",
+        "amount": 233800
+      }
+    ],
+    "31733202017586": [
+      {
+        "date": "2011-01-07",
+        "year": 2011.01644,
+        "owner": "ESTATES AT POLARIS VILLAGE LLC THE",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2011-03-03",
+        "year": 2011.16712,
+        "owner": "MARSHALL KAREN S",
+        "type": "Change Owner",
+        "amount": 204900
+      }
+    ],
+    "31733202018000": [
+      {
+        "date": "1987-02-10",
+        "year": 1987.10959,
+        "owner": "HENDERSON GEORGE W III",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1999-07-12",
+        "year": 1999.52603,
+        "owner": "CITY OF WESTERVILLE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1999-12-07",
+        "year": 1999.93151,
+        "owner": "HENDERSON GEORGE III ET AL",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "1999-12-08",
+        "year": 1999.93425,
+        "owner": "HENDERSON GEORGE III",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2000-08-07",
+        "year": 2000.59836,
+        "owner": "HENDERSON GEORGE W III ET AL",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-01-02",
+        "year": 2002.00274,
+        "owner": "HGK LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-01-03",
+        "year": 2005.00548,
+        "owner": "HGK LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2005-01-04",
+        "year": 2005.00822,
+        "owner": "HGK LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2005-01-04",
+        "year": 2005.00822,
+        "owner": "WESTAR/POLARIS III LLC",
+        "type": "Change Owner",
+        "amount": 2297750
+      },
+      {
+        "date": "2005-01-04",
+        "year": 2005.00822,
+        "owner": "LASH KAREN L TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2005-01-04",
+        "year": 2005.00822,
+        "owner": "LASH KAREN L TRUSTEE",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2005-01-04",
+        "year": 2005.00822,
+        "owner": "WESTAR/POLARIS IV LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2007-08-02",
+        "year": 2007.58356,
+        "owner": "WESTAR/POLARIS IV LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2010-01-06",
+        "year": 2010.0137,
+        "owner": "WESTAR/POLARIS IV LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2012-08-29",
+        "year": 2012.65847,
+        "owner": "GHIDOTTI PAUL G TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2012-08-29",
+        "year": 2012.65847,
+        "owner": "WESTAR/POLARIS IV LLC",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733202018008": [
+      {
+        "date": "2011-12-29",
+        "year": 2011.99178,
+        "owner": "CRI POLARIS VILLAGE LP",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2011-12-29",
+        "year": 2011.99178,
+        "owner": "WESTAR LAND LLC",
+        "type": "Change Owner",
+        "amount": 2726500
+      },
+      {
+        "date": "2012-08-29",
+        "year": 2012.65847,
+        "owner": "WESTAR LAND LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2013-12-20",
+        "year": 2013.96712,
+        "owner": "WESTAR LAND LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2017-01-03",
+        "year": 2017.00548,
+        "owner": "WESTAR LAND LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2019-12-06",
+        "year": 2019.92877,
+        "owner": "ORTHO ONE PROPERTY LLC",
+        "type": "Change Owner",
+        "amount": 1771644
+      }
+    ],
+    "31733202018010": [
+      {
+        "date": "2013-12-20",
+        "year": 2013.96712,
+        "owner": "WESTAR LAND LLC",
+        "type": "Split Property",
+        "amount": 0
+      },
+      {
+        "date": "2013-12-20",
+        "year": 2013.96712,
+        "owner": "WESTAR V LLC",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2020-12-11",
+        "year": 2020.94262,
+        "owner": "WESTAR ENDEAVORS LLC",
+        "type": "Change Owner",
+        "amount": 15721650
+      }
+    ],
+    "31733203001000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-05-23",
+        "year": 2003.38904,
+        "owner": "DAVIS BRIAN M",
+        "type": "Change Owner",
+        "amount": 59000
+      },
+      {
+        "date": "2018-08-14",
+        "year": 2018.61644,
+        "owner": "CLEMENTS STEVEN L & KEAUNA S",
+        "type": "Change Owner",
+        "amount": 445000
+      }
+    ],
+    "31733203002000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-04-15",
+        "year": 2003.28493,
+        "owner": "BAKER SUSAN K",
+        "type": "Change Owner",
+        "amount": 74000
+      },
+      {
+        "date": "2004-07-27",
+        "year": 2004.56831,
+        "owner": "MCCONAHA MATTHEW GRIMES & JENNIFER LYNN",
+        "type": "Change Owner",
+        "amount": 459000
+      }
+    ],
+    "31733203003000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-09-27",
+        "year": 2002.73699,
+        "owner": "SHAVER DAVID W MARY M",
+        "type": "Change Owner",
+        "amount": 56000
+      },
+      {
+        "date": "2015-07-30",
+        "year": 2015.57534,
+        "owner": "DELUCA JARROD J & AMY M",
+        "type": "Change Owner",
+        "amount": 110000
+      },
+      {
+        "date": "2023-01-10",
+        "year": 2023.02466,
+        "owner": "FIELDS DARIN & MICHELLE",
+        "type": "Change Owner",
+        "amount": 1200000
+      },
+      {
+        "date": "2023-06-27",
+        "year": 2023.48493,
+        "owner": "SNOWDEN GARY K & SHERRY L",
+        "type": "Change Owner",
+        "amount": 1212750
+      },
+      {
+        "date": "2024-05-31",
+        "year": 2024.41257,
+        "owner": "MCKNIGHT TODD & MEGAN",
+        "type": "Change Owner",
+        "amount": 1425000
+      }
+    ],
+    "31733203004000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-09-16",
+        "year": 2002.70685,
+        "owner": "SHAVER DAVID W MARY M",
+        "type": "Change Owner",
+        "amount": 112500
+      },
+      {
+        "date": "2012-06-12",
+        "year": 2012.44536,
+        "owner": "SHAVER DAVID W & MARY M",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733203006000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-04-03",
+        "year": 2003.25205,
+        "owner": "JAWAHAR SAM SAM MANGALAM",
+        "type": "Change Owner",
+        "amount": 84000
+      },
+      {
+        "date": "2009-12-16",
+        "year": 2009.95616,
+        "owner": "NIXON RAMONA M & SARSAMA",
+        "type": "Change Owner",
+        "amount": 373000
+      },
+      {
+        "date": "2021-07-06",
+        "year": 2021.50959,
+        "owner": "BELL SUZANNE JACQUELINE & TIMOTHY ALLEN",
+        "type": "Change Owner",
+        "amount": 574900
+      }
+    ],
+    "31733203009000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-05-01",
+        "year": 2003.32877,
+        "owner": "COOK DONALD JAMES & KATHLEEN A",
+        "type": "Change Owner",
+        "amount": 85000
+      },
+      {
+        "date": "2020-10-21",
+        "year": 2020.80328,
+        "owner": "COOK DONALD J & KATHLEEN A COTRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733203008000": [
+      {
+        "date": "1984-04-16",
+        "year": 1984.28962,
+        "owner": "BLOCK FRANCIS E & SUZANNE W",
+        "type": "Recorder Deed (DB 460/527)",
+        "amount": 0
+      },
+      {
+        "date": "1997-05-28",
+        "year": 1997.40274,
+        "owner": "BLOCK SUZANNE W",
+        "type": "Recorder Quit-Claim (DB 623/705)",
+        "amount": 0
+      },
+      {
+        "date": "1999-09-14",
+        "year": 1999.70137,
+        "owner": "EDGEMONT DEVELOPMENT COMPANY LTD",
+        "type": "Recorder Deed (OR 1/345)",
+        "amount": 625000
+      },
+      {
+        "date": "2000-04-12",
+        "year": 2000.27869,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Recorder Deed (OR 28/1929)",
+        "amount": 639600
+      },
+      {
+        "date": "2000-05-31",
+        "year": 2000.41257,
+        "owner": "DIAMONDBACK HOMES INC",
+        "type": "Recorder Deed (OR 35/19)",
+        "amount": 0
+      },
+      {
+        "date": "2000-08-29",
+        "year": 2000.65847,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Recorder Deed (OR 47/1187)",
+        "amount": 0
+      },
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-04-16",
+        "year": 2002.28767,
+        "owner": "ARMSTRONG SCOTT W",
+        "type": "Change Owner",
+        "amount": 295000
+      },
+      {
+        "date": "2016-08-29",
+        "year": 2016.65847,
+        "owner": "ARMSTRONG SCOTT W TRUSTEE",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733203010000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2001-10-03",
+        "year": 2001.75342,
+        "owner": "DYAS GROUP LTD",
+        "type": "Change Owner",
+        "amount": 84000
+      },
+      {
+        "date": "2002-08-15",
+        "year": 2002.61918,
+        "owner": "KWASNIK JOHN M JOYCE",
+        "type": "Change Owner",
+        "amount": 493000
+      },
+      {
+        "date": "2005-02-23",
+        "year": 2005.14521,
+        "owner": "KWASNIK JOHN M & JOYCE TRUSTEES",
+        "type": "Change Owner",
+        "amount": 0
+      }
+    ],
+    "31733203011000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-01-31",
+        "year": 2002.08219,
+        "owner": "DYAS GROUP LTD",
+        "type": "Change Owner",
+        "amount": 89000
+      },
+      {
+        "date": "2004-05-20",
+        "year": 2004.38251,
+        "owner": "FOJAS FERDINAND S & ASHLEY CHUNHWA",
+        "type": "Change Owner",
+        "amount": 574300
+      }
+    ],
+    "31733203013000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-04-08",
+        "year": 2002.26575,
+        "owner": "SHOAF RICHARD L & LISA CONTOS",
+        "type": "Change Owner",
+        "amount": 94500
+      }
+    ],
+    "31733203012000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2002-06-10",
+        "year": 2002.43836,
+        "owner": "DIAMONDBACK HONES INC AN OHIO CORPORATION",
+        "type": "Change Owner",
+        "amount": 89800
+      },
+      {
+        "date": "2003-02-04",
+        "year": 2003.09315,
+        "owner": "WHALEY RUSSELL A MARY W",
+        "type": "Change Owner",
+        "amount": 530114
+      },
+      {
+        "date": "2017-10-24",
+        "year": 2017.81096,
+        "owner": "URBANIC SEAN L & JENNIFER L",
+        "type": "Change Owner",
+        "amount": 560000
+      },
+      {
+        "date": "2021-08-12",
+        "year": 2021.61096,
+        "owner": "STEVE APRIL JOY & MICHAEL TODD",
+        "type": "Change Owner",
+        "amount": 675000
+      }
+    ],
+    "31733203015000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-04-23",
+        "year": 2003.30685,
+        "owner": "DYAS GROUP LTD",
+        "type": "Change Owner",
+        "amount": 79700
+      },
+      {
+        "date": "2003-10-30",
+        "year": 2003.8274,
+        "owner": "JEUNELOT CHRISTOPHER M & MICHELE L",
+        "type": "Change Owner",
+        "amount": 373445
+      }
+    ],
+    "31733203014000": [
+      {
+        "date": "2001-08-28",
+        "year": 2001.65479,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Plat",
+        "amount": 0
+      },
+      {
+        "date": "2001-09-10",
+        "year": 2001.69041,
+        "owner": "AUGUSTA LAND CORPORATION",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2003-07-07",
+        "year": 2003.51233,
+        "owner": "DYAS GROUP LTD",
+        "type": "Change Owner",
+        "amount": 78505
+      },
+      {
+        "date": "2005-10-07",
+        "year": 2005.76438,
+        "owner": "DESHPANDE KEDAR K & ANJELA K",
+        "type": "Change Owner",
+        "amount": 892591
+      },
+      {
+        "date": "2016-12-05",
+        "year": 2016.92623,
+        "owner": "DESHPANDE KEDAR K",
+        "type": "Change Owner",
+        "amount": 0
+      },
+      {
+        "date": "2019-08-23",
+        "year": 2019.6411,
+        "owner": "HENNESSY BLASE & DIANA",
+        "type": "Change Owner",
+        "amount": 610000
+      }
+    ]
+  }
+}

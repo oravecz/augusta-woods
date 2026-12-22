@@ -31,8 +31,8 @@
 
       <div class="hud-stats">
         <div class="stat">
-          <span class="stat-label">Timeline Year</span>
-          <span id="hud-year" class="stat-value">1990</span>
+          <span id="hud-cadence" class="stat-label">~6 mos/step · Quiet Era</span>
+          <span id="hud-year" class="stat-value">Jan 1990</span>
         </div>
         <div class="stat">
           <span class="stat-label">Augusta Woods Homes</span>
@@ -53,6 +53,7 @@
         <button class="chip is-active" data-layer="contours">2ft Contours</button>
         <button class="chip is-active" data-layer="trees">Canopy</button>
         <button class="chip is-active" data-layer="context">Context</button>
+        <button id="focus-7504-toggle" class="chip chip-pilot" title="Focus close-up on 7504 Augusta Woods Ter 9-month build">7504 Build</button>
         <button id="orbit-toggle" class="chip chip-accent">Free Orbit</button>
       </div>
     </header>
@@ -101,132 +102,85 @@
         <span id="insp-year" class="inspector-year">2001</span>
       </div>
       <div id="insp-addr" class="inspector-addr">7550 FRASIER RD</div>
+      <div class="inspector-owner">
+        <div class="inspector-owner-head">
+          <span id="insp-owner-label" class="inspector-owner-label">Homeowner</span>
+          <span id="insp-owner-since" class="inspector-owner-since"></span>
+        </div>
+        <div id="insp-owner-name" class="inspector-owner-name">—</div>
+      </div>
       <dl class="inspector-grid">
-        <div><dt>Parcel</dt><dd id="insp-parcel">—</dd></div>
-        <div><dt>Area</dt><dd id="insp-sqft">—</dd></div>
+        <div><dt>Lot Acreage</dt><dd id="insp-acres">—</dd></div>
+        <div><dt>Home Area</dt><dd id="insp-sqft">—</dd></div>
         <div><dt>Stories</dt><dd id="insp-stories">—</dd></div>
         <div><dt>Basement</dt><dd id="insp-basement">—</dd></div>
+        <div class="inspector-span-2"><dt>Parcel</dt><dd id="insp-parcel">—</dd></div>
       </dl>
     </aside>
 
-    <!-- Scrollytelling Narrative Chapters -->
-    <main id="scrolly-track" class="scrolly-track">
-      <section class="chapter" data-chapter="0" data-year="1990">
-        <article class="chapter-card">
-          <span class="chapter-era">1990 · Pre-Development</span>
-          <h2>Hardwood Woods &amp; Ravine</h2>
-          <p>
-            Before subdivision plats were recorded, this 1,057m × 419m tract spanning Africa Road
-            eastward to Frasier Road was dominated by central Ohio hardwood canopy and clearings
-            stepping 24.5 meters down toward the northern drainage ravine.
-          </p>
-          <p class="chapter-meta">
-            Only two legacy homesteads stand within the future boundary:
-            <strong>7528 Augusta Woods Ter (1985)</strong> and
-            <strong>4914 Augusta Woods Ct (1988)</strong>.
-          </p>
-        </article>
-      </section>
+    <!-- Active Era Narrative Overlay (fixed left while scrolling 2-week track) -->
+    <aside id="narrative-dock" class="narrative-dock" aria-live="polite">
+      <article class="chapter-card is-active">
+        <div class="era-jumps" role="group" aria-label="Jump to era">
+          <button class="era-jump" type="button" data-jump-year="1990">1990</button>
+          <button class="era-jump" type="button" data-jump-year="2000">2000</button>
+          <button class="era-jump" type="button" data-jump-year="2001.2">2001</button>
+          <button class="era-jump is-pilot" type="button" data-jump-year="2005.25" data-jump-focus="7504">7504 Build</button>
+          <button class="era-jump" type="button" data-jump-year="2015">2015</button>
+          <button class="era-jump" type="button" data-jump-year="2026">2026</button>
+        </div>
+        <span id="chapter-era" class="chapter-era">1990 · Pre-Development</span>
+        <h2 id="chapter-title">Hardwood Woods &amp; Ravine</h2>
+        <p id="chapter-body">
+          Before subdivision plats were recorded, this 1,057m × 419m tract spanning Africa Road
+          eastward to Frasier Road was dominated by central Ohio hardwood canopy and clearings
+          stepping 24.5 meters down toward the northern drainage ravine.
+        </p>
+        <p id="chapter-meta" class="chapter-meta">
+          Scroll down to advance 2 weeks per step, or click <strong>7504 Build</strong> to test the
+          9-month multi-step construction routine.
+        </p>
 
-      <section class="chapter" data-chapter="1" data-year="2000">
-        <article class="chapter-card">
-          <span class="chapter-era">2000 · Phase 1 Plat (C2-351)</span>
-          <h2>Land Clearing &amp; Frasier Rd Grading</h2>
-          <p>
-            On <strong>April 12, 2000</strong>, Delaware County recorded the 32-lot
-            <em>Augusta Woods</em> plat. Earthmoving crews cleared the eastern upland ridge,
-            cut Frasier Rd and Augusta Woods Ct, and broke ground on the first 10 residences.
-          </p>
-          <p class="chapter-meta">
-            Real Delaware County Auditor timestamps drive each foundation excavation, timber
-            framing rise, and roofline completion.
-          </p>
-        </article>
-      </section>
+        <!-- Live Active Construction Site Status (Augusta Woods Ct & Ter) -->
+        <div id="pilot-build-panel" class="pilot-build-panel is-hidden">
+          <div class="pilot-build-header">
+            <span id="pilot-build-tag" class="pilot-build-tag">ACTIVE BUILD · 9-MO SCHEDULE</span>
+            <span id="pilot-build-pct" class="pilot-build-pct">0%</span>
+          </div>
+          <div id="pilot-build-stage" class="pilot-build-stage">Stage 1 · Backhoe Excavation &amp; Dirt Haul</div>
+          <div class="pilot-build-bar">
+            <div id="pilot-build-fill" class="pilot-build-fill"></div>
+          </div>
+        </div>
+      </article>
+    </aside>
 
-      <section class="chapter" data-chapter="2" data-year="2001">
-        <article class="chapter-card">
-          <span class="chapter-era">2001 · Phase 2 Plat (C2-586)</span>
-          <h2>Peak Construction Boom</h2>
-          <p>
-            Fourteen homes rose in 2001 alone as <strong>Augusta Woods 2</strong> (15 lots,
-            recorded <strong>August 28, 2001</strong>) extended the subdivision westward along
-            Augusta Woods Terrace overlooking the wooded slope.
-          </p>
-          <p class="chapter-meta">
-            USGS 3DEP bare-earth elevation (250.6m–275.1m NAVD88) anchors every lot pad,
-            basement cut, and street crown.
-          </p>
-        </article>
-      </section>
-
-      <section class="chapter" data-chapter="3" data-year="2004">
-        <article class="chapter-card">
-          <span class="chapter-era">2002–2006 · Full Buildout</span>
-          <h2>Cul-de-Sacs &amp; Canopy Edge</h2>
-          <p>
-            Seventeen additional residences filled in Augusta Woods Terrace and the western
-            cul-de-sac loops between 2002 and 2006 while red-clay grading transitioned into
-            established turf and perimeter woodland buffers.
-          </p>
-          <p class="chapter-meta">
-            Toggle <strong>2ft Contours</strong> or <strong>Dev Zones</strong> in the toolbar to
-            inspect topographic relief and neighboring subdivisions.
-          </p>
-        </article>
-      </section>
-
-      <section class="chapter" data-chapter="4" data-year="2015">
-        <article class="chapter-card">
-          <span class="chapter-era">2015 · Final Infill</span>
-          <h2>Completing the Western Terrace</h2>
-          <p>
-            Nearly a decade after the main buildout, the final residential lot at
-            <strong>7572 Augusta Woods Ter</strong> was completed in 2015—a 2,966 sq ft
-            single-story Grade-A estate tucked into the northwestern woodline.
-          </p>
-          <p class="chapter-meta">
-            44 of 45 subdivision parcels are now developed; the Africa Rd entry parcel remains
-            preserved common space.
-          </p>
-        </article>
-      </section>
-
-      <section class="chapter" data-chapter="5" data-year="2026">
-        <article class="chapter-card">
-          <span class="chapter-era">2026 · Present Day</span>
-          <h2>Explore Augusta Woods</h2>
-          <p>
-            Hover any residence to inspect its Delaware County Auditor metadata, scrub the
-            1990–2026 timeline below, or click <strong>Free Orbit</strong> to fly freely across
-            the 3D terrain.
-          </p>
-          <p class="chapter-meta">
-            Coordinate grid: right-handed meters centered at <code>-82.9370000, 40.1503740</code>
-            (<code>+X</code> East · <code>+Y</code> Elevation · <code>-Z</code> North).
-          </p>
-        </article>
-      </section>
-    </main>
+    <!-- Staggered Scroll Track (~6 mos/step in quiet eras, 2 wks/step during home build periods) -->
+    <main id="scrolly-track" class="scrolly-track" aria-hidden="true"></main>
 
     <!-- Bottom Interactive Timeline Scrubber -->
     <footer class="hud-bottom">
       <div class="scrubber-wrap">
+        <div class="step-controls" role="group" aria-label="Timeline step controls">
+          <button id="step-prev" class="step-btn" type="button" title="Step back (Left Arrow)">◀ -6m</button>
+          <button id="step-play" class="step-btn step-btn-play" type="button" title="Play / Pause (Space)">Play</button>
+          <button id="step-next" class="step-btn" type="button" title="Step forward (Right Arrow)">+6m ▶</button>
+        </div>
         <span class="scrubber-tick">1990</span>
         <input
           id="year-slider"
           type="range"
-          min="1990"
-          max="2026"
-          step="0.05"
-          value="1990"
-          aria-label="Timeline year scrubber"
+          min="0"
+          max="262"
+          step="1"
+          value="0"
+          aria-label="Staggered timeline scrubber"
         />
         <span class="scrubber-tick">2026</span>
       </div>
       <div class="scrubber-legend">
         <span><i class="dot dot-aw"></i>Augusta Woods</span>
-        <span><i class="dot dot-framing"></i>Framing / Clearing</span>
+        <span><i class="dot dot-framing"></i>Stick Framing / Excavation</span>
         <span><i class="dot dot-hl"></i>Highland Lakes</span>
         <span><i class="dot dot-pv"></i>Polaris Village</span>
         <span><i class="dot dot-oh"></i>OhioHealth</span>

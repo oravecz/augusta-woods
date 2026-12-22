@@ -5,6 +5,8 @@ import type {
   DevelopmentZone,
   GeoJsonFeatureCollection,
   JoinedBuilding,
+  OwnershipHistoryFile,
+  OwnershipTransfer,
   ParcelProperties,
   SpatialDataset,
   SpatialMask,
@@ -12,6 +14,7 @@ import type {
   StreetProperties,
   SubdivisionManifest,
 } from "../types/spatial";
+import { loadElevationsManifest } from "./elevationsLoader";
 
 export const ELEVATION_EXAGGERATION = 1.35;
 
@@ -643,11 +646,27 @@ function buildStreetLabelAnchors(
   return anchors;
 }
 
+function computeRingsAreaMetersSq(
+  rings: Array<Array<[number, number]>>
+): number {
+  let total = 0;
+  for (const ring of rings) {
+    if (ring.length < 3) continue;
+    let area2 = 0;
+    for (let i = 0; i < ring.length - 1; i++) {
+      area2 += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+    }
+    total += Math.abs(area2) * 0.5;
+  }
+  return total;
+}
+
 function joinBuildingsWithParcelsAndAddresses(
   buildingsFc: GeoJsonFeatureCollection<BuildingProperties>,
   parcelsFc: GeoJsonFeatureCollection<ParcelProperties>,
   addressesFc: GeoJsonFeatureCollection<AddressProperties>,
-  dem: DemSampler
+  dem: DemSampler,
+  ownershipByParcel: Record<string, OwnershipTransfer[]>
 ): JoinedBuilding[] {
   const parcelIndex = parcelsFc.features
     .map((feat) => {
@@ -668,6 +687,7 @@ function joinBuildingsWithParcelsAndAddresses(
       return {
         props: feat.properties,
         rings,
+        areaSqMeters: computeRingsAreaMetersSq(rings),
         minX,
         maxX,
         minZ,
@@ -700,14 +720,15 @@ function joinBuildingsWithParcelsAndAddresses(
     const [cx, cz] = ringCentroid(ring);
     if (Math.abs(cx) > halfW || Math.abs(cz) > halfD) continue;
 
-    let matchedProps: ParcelProperties | null = null;
+    let matchedParcel: (typeof parcelIndex)[number] | null = null;
     for (const p of parcelIndex) {
       if (cx < p.minX || cx > p.maxX || cz < p.minZ || cz > p.maxZ) continue;
       if (p.rings.some((r) => pointInRing(cx, cz, r))) {
-        matchedProps = p.props;
+        matchedParcel = p;
         break;
       }
     }
+    const matchedProps = matchedParcel?.props ?? null;
 
     // Match nearest geocoded address point within 20m for exact house number
     let bestAddr: { num: string; lsn: string } | null = null;
@@ -741,6 +762,32 @@ function joinBuildingsWithParcelsAndAddresses(
     const storyHeight = Number(matchedProps?.STORYHGT ?? 0) || 2;
     const sqft = Number(matchedProps?.SQFT ?? 0) || null;
 
+    // Lot acreage: prefer official Auditor deeded ACRES when > 0; otherwise compute from
+    // parcel GIS SHAPE_Area (US survey sq ft / 43560) or projected meter polygon area.
+    const rawDeededAcres = Number(matchedProps?.ACRES ?? 0);
+    let lotAcres: number | null = null;
+    let lotAcresSource: "deeded" | "gis" | null = null;
+    if (Number.isFinite(rawDeededAcres) && rawDeededAcres > 0.001) {
+      lotAcres = rawDeededAcres;
+      lotAcresSource = "deeded";
+    } else if (
+      matchedProps?.SHAPE_Area &&
+      Number.isFinite(matchedProps.SHAPE_Area) &&
+      matchedProps.SHAPE_Area > 10
+    ) {
+      lotAcres = matchedProps.SHAPE_Area / 43560;
+      lotAcresSource = "gis";
+    } else if (matchedParcel && matchedParcel.areaSqMeters > 1) {
+      lotAcres = matchedParcel.areaSqMeters / 4046.8564224;
+      lotAcresSource = "gis";
+    }
+
+    const parcelNo = String(matchedProps?.PARCEL_NO ?? "—").trim();
+    const currentOwner = String(matchedProps?.OWNER1 ?? "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const ownershipHistory = ownershipByParcel[parcelNo] ?? [];
+
     const parcelAddress = String(matchedProps?.ADDR1 ?? "").trim();
     const fullAddress =
       bestAddr?.lsn || parcelAddress || "Unaddressed Structure";
@@ -756,10 +803,14 @@ function joinBuildingsWithParcelsAndAddresses(
       yearBuilt,
       storyHeight,
       sqft,
+      lotAcres,
+      lotAcresSource,
+      currentOwner,
+      ownershipHistory,
       basement: String(matchedProps?.BASEMENT ?? "FULL").trim() || "NONE",
       address: fullAddress,
       streetNumber,
-      parcelNo: String(matchedProps?.PARCEL_NO ?? "—").trim(),
+      parcelNo,
       subName: subName || "GENOA TWP",
       isAugustaWoods,
       phase,
@@ -782,6 +833,8 @@ export async function loadSpatialDataset(
     addresses,
     streets,
     buildingsFc,
+    elevations,
+    ownershipFile,
   ] = await Promise.all([
     fetch("/data/subdivision-manifest.json").then(
       (r) => r.json() as Promise<SubdivisionManifest>
@@ -803,6 +856,10 @@ export async function loadSpatialDataset(
     fetch("/data/buildings_meters.geojson").then(
       (r) => r.json() as Promise<GeoJsonFeatureCollection<BuildingProperties>>
     ),
+    loadElevationsManifest(),
+    fetch("/data/ownership_history.json")
+      .then((r) => (r.ok ? (r.json() as Promise<OwnershipHistoryFile>) : null))
+      .catch(() => null),
   ]);
 
   onProgress?.(55, "Building USGS 3DEP terrain sampler & development zones…");
@@ -825,7 +882,8 @@ export async function loadSpatialDataset(
     buildingsFc,
     parcels,
     addresses,
-    dem
+    dem,
+    ownershipFile?.parcels ?? {}
   );
   const augustaWoodsBuiltTotal = buildings.filter(
     (b) => b.isAugustaWoods
@@ -844,5 +902,6 @@ export async function loadSpatialDataset(
     developmentZones,
     streetLabels,
     augustaWoodsBuiltTotal,
+    elevations,
   };
 }
