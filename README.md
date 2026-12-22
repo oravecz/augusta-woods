@@ -2,7 +2,7 @@
 
 ## Spatial Data Artifacts & Pipeline Role
 
-To reconstruct the 1990–2026 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project ingests raw GIS vector layers, elevation datasets, and historical imagery into `/data/raw/`.
+To reconstruct the 1984–2026 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project ingests raw GIS vector layers, elevation datasets, and historical imagery into `/data/raw/`.
 
 ### 1. Vector & Parcel Artifacts (`/data/raw/*.geojson`)
 Fetched automatically from the [Delaware County GIS REST MapServer](https://delco-gis.org) via `fetch-augusta-woods.ts` (reprojected from native `EPSG:3734` to `WGS84` / `EPSG:4326` before local meter conversion):

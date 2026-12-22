@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Augusta Woods (1990–2026) — WebGPU 3D Scrollytelling</title>
+    <title>Augusta Woods (1984–2026) — WebGPU 3D Scrollytelling</title>
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
@@ -32,7 +32,7 @@
       <div class="hud-stats">
         <div class="stat">
           <span id="hud-cadence" class="stat-label">~6 mos/step · Quiet Era</span>
-          <span id="hud-year" class="stat-value">Jan 1990</span>
+          <span id="hud-year" class="stat-value">Jan 1984</span>
         </div>
         <div class="stat">
           <span class="stat-label">Augusta Woods Homes</span>
@@ -122,24 +122,16 @@
     <aside id="narrative-dock" class="narrative-dock" aria-live="polite">
       <article class="chapter-card is-active">
         <div class="era-jumps" role="group" aria-label="Jump to era">
-          <button class="era-jump" type="button" data-jump-year="1990">1990</button>
+          <button class="era-jump" type="button" data-jump-year="1984">1984</button>
           <button class="era-jump" type="button" data-jump-year="2000">2000</button>
           <button class="era-jump" type="button" data-jump-year="2001.2">2001</button>
           <button class="era-jump is-pilot" type="button" data-jump-year="2005.25" data-jump-focus="7504">7504 Build</button>
           <button class="era-jump" type="button" data-jump-year="2015">2015</button>
           <button class="era-jump" type="button" data-jump-year="2026">2026</button>
         </div>
-        <span id="chapter-era" class="chapter-era">1990 · Pre-Development</span>
-        <h2 id="chapter-title">Hardwood Woods &amp; Ravine</h2>
-        <p id="chapter-body">
-          Before subdivision plats were recorded, this 1,057m × 419m tract spanning Africa Road
-          eastward to Frasier Road was dominated by central Ohio hardwood canopy and clearings
-          stepping 24.5 meters down toward the northern drainage ravine.
-        </p>
-        <p id="chapter-meta" class="chapter-meta">
-          Scroll down to advance 2 weeks per step, or click <strong>7504 Build</strong> to test the
-          9-month multi-step construction routine.
-        </p>
+        <span id="chapter-era" class="chapter-era"></span>
+        <h2 id="chapter-title"></h2>
+        <p id="chapter-body"></p>
 
         <!-- Live Active Construction Site Status (Augusta Woods Ct & Ter) -->
         <div id="pilot-build-panel" class="pilot-build-panel is-hidden">
@@ -166,12 +158,12 @@
           <button id="step-play" class="step-btn step-btn-play" type="button" title="Play / Pause (Space)">Play</button>
           <button id="step-next" class="step-btn" type="button" title="Step forward (Right Arrow)">+6m ▶</button>
         </div>
-        <span class="scrubber-tick">1990</span>
+        <span class="scrubber-tick">1984</span>
         <input
           id="year-slider"
           type="range"
           min="0"
-          max="262"
+          max="274"
           step="1"
           value="0"
           aria-label="Staggered timeline scrubber"
@@ -179,11 +171,11 @@
         <span class="scrubber-tick">2026</span>
       </div>
       <div class="scrubber-legend">
-        <span><i class="dot dot-aw"></i>Augusta Woods</span>
+        <span><i class="dot dot-aw"></i><i class="dot dot-aw2"></i>Augusta Woods I &amp; II</span>
         <span><i class="dot dot-framing"></i>Stick Framing / Excavation</span>
-        <span><i class="dot dot-hl"></i>Highland Lakes</span>
-        <span><i class="dot dot-pv"></i>Polaris Village</span>
-        <span><i class="dot dot-oh"></i>OhioHealth</span>
+        <span data-zone="highland_lakes_s1"><i class="dot dot-hl"></i>Highland Lakes</span>
+        <span data-zone="polaris_village"><i class="dot dot-pv"></i>Polaris Village</span>
+        <span data-zone="ohiohealth_polaris"><i class="dot dot-oh"></i>OhioHealth</span>
         <span><i class="dot dot-af"></i>Africa Rd</span>
       </div>
     </footer>

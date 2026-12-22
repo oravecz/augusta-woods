@@ -59,6 +59,10 @@ export interface SubdivisionManifest {
     widthX: number;
     depthZ: number;
   };
+  coordinateConvention: {
+    metersPerDegLon: number;
+    metersPerDegLat: number;
+  };
   dem: DemMetadata;
   summary: {
     counts: Record<string, number>;
@@ -165,6 +169,8 @@ export interface DevelopmentZone {
   elevationY: number;
   isAugustaWoods: boolean;
   isCorridor?: boolean;
+  startYear: number;
+  endYear: number;
 }
 
 export interface StreetLabelAnchor {
@@ -194,7 +200,9 @@ export interface SpatialMask {
   width: number;
   height: number;
   data: Uint8Array; // RGBA: R=Phase1, G=Phase2, B=RoadCorridor, A=ContextDeveloped
-  zoneColorData: Uint8Array; // RGBA: RGB=Surrounding Development / Africa Rd topo color, A=coverage
+  zoneColorData: Uint8Array; // RGBA: RGB=landowner or development color, A=coverage (0 on open roads)
+  /** Recolor zoneColorData for the owners at `year`; true if anything changed. */
+  paintOwners: (year: number) => boolean;
   sample: (x: number, z: number) => {
     phase1: number;
     phase2: number;

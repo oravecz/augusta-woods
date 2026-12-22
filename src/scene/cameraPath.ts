@@ -1,6 +1,6 @@
 import * as THREE from "three/webgpu";
 import type { DemSampler } from "../types/spatial";
-import { yearToProgress } from "./timeline";
+import { TIMELINE_START_YEAR, yearToProgress } from "./timeline";
 
 export interface CameraWaypoint {
   year: number;
@@ -10,15 +10,15 @@ export interface CameraWaypoint {
 }
 
 /**
- * Continuous chronological drone-flight choreography across Augusta Woods (1990–2026).
+ * Continuous chronological drone-flight choreography across Augusta Woods (1984–2026).
  * Every waypoint is anchored to where real GIS construction activity occurs in that year,
  * connected via a C1-continuous non-uniform cubic Hermite spline parameterized over
  * staggered scroll progress so the camera glides smoothly without pausing or snapping.
  */
 export const TIMELINE_CAMERA_WAYPOINTS: readonly CameraWaypoint[] = [
-  // 1990–1999: Wide sweeping approach over the wooded tract toward the Phase 1 eastern ridge
+  // 1984–1999: Wide sweeping approach over the wooded tract toward the Phase 1 eastern ridge
   {
-    year: 1990.0,
+    year: TIMELINE_START_YEAR,
     label: "Pre-Development Woods Overview",
     position: [85, 330, 515],
     target: [-25, 14, -10],

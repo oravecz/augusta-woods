@@ -14,6 +14,8 @@ import type {
   StreetProperties,
   SubdivisionManifest,
 } from "../types/spatial";
+import { HOLDINGS, ZONE_SINCE, developedYear } from "../scene/landOwners";
+import { TIMELINE_START_YEAR } from "../scene/timeline";
 import { loadElevationsManifest } from "./elevationsLoader";
 
 export const ELEVATION_EXAGGERATION = 1.35;
@@ -115,7 +117,7 @@ const DEVELOPMENT_ZONE_DEFS: Record<string, ZoneDef> = {
   },
 };
 
-function classifyParcelZone(props: ParcelProperties): string | null {
+export function classifyParcelZone(props: ParcelProperties): string | null {
   const sub = String(props.SUB_NAME ?? "").trim().toUpperCase();
   const owner = String(props.OWNER1 ?? "").trim().toUpperCase();
   const addr = String(props.ADDR1 ?? "").trim().toUpperCase();
@@ -221,7 +223,7 @@ function distSqToSegment(
   return dx * dx + dz * dz;
 }
 
-function createDemSampler(
+export function createDemSampler(
   manifest: SubdivisionManifest,
   data: Float32Array
 ): DemSampler {
@@ -229,10 +231,14 @@ function createDemSampler(
     manifest.dem;
   const widthMeters = manifest.extentMeters.widthX;
   const depthMeters = manifest.extentMeters.depthZ;
+  // USGS returns pixels that are square in degrees, so the raster runs ~63m past the scene to the north and south
+  const { metersPerDegLon, metersPerDegLat } = manifest.coordinateConvention;
+  const rasterDepthMeters =
+    widthMeters * (height / width) * (metersPerDegLat / metersPerDegLon);
 
   const sampleAbsoluteElevation = (x: number, z: number): number => {
     const u = Math.max(0, Math.min(1, x / widthMeters + 0.5));
-    const v = Math.max(0, Math.min(1, z / depthMeters + 0.5));
+    const v = Math.max(0, Math.min(1, z / rasterDepthMeters + 0.5));
 
     const fx = u * (width - 1);
     const fy = v * (height - 1);
@@ -268,6 +274,25 @@ function createDemSampler(
     sampleRelativeY,
     sampleAbsoluteElevation,
   };
+}
+
+/** The Augusta Woods plat runs to the middle of Africa Rd. End it at the roadside, in line with its neighbors. */
+export function trimToRoadside(
+  subdivisions: GeoJsonFeatureCollection<Record<string, unknown>>,
+  streets: GeoJsonFeatureCollection<StreetProperties>
+): void {
+  const africaRd = streets.features
+    .filter((f) => String(f.properties.LSN ?? "").includes("AFRICA"))
+    .map((f) => f.geometry!.coordinates as Array<[number, number]>);
+  const inRoad = ([x, z]: [number, number]) =>
+    africaRd.some((line) =>
+      line.slice(1).some(([bx, bz], i) => distSqToSegment(x, z, line[i][0], line[i][1], bx, bz) < 5 * 5)
+    );
+  for (const feat of subdivisions.features) {
+    for (const ring of extractOuterRings(feat.geometry)) {
+      ring.splice(0, ring.length, ...ring.filter((p) => !inRoad(p)));
+    }
+  }
 }
 
 function buildSpatialMaskAndZones(
@@ -465,8 +490,17 @@ function buildSpatialMaskAndZones(
       data[idx + 2] = road;
       data[idx + 3] = ctx;
 
+      // The two tracts, in the colors of the phases they became; future streets were still open land
+      const farm =
+        p1 > 128
+          ? DEVELOPMENT_ZONE_DEFS.augusta_woods_1
+          : p2 > 128
+            ? DEVELOPMENT_ZONE_DEFS.augusta_woods_2
+            : null;
       // Clear zone color inside road ROW so asphalt stays crisp and untinted
-      if (road > 128) {
+      if (farm) {
+        zoneColorData.set([...farm.rgb, 255], idx);
+      } else if (road > 128) {
         zoneColorData[idx] = 0;
         zoneColorData[idx + 1] = 0;
         zoneColorData[idx + 2] = 0;
@@ -504,20 +538,86 @@ function buildSpatialMaskAndZones(
     }
   }
 
+  // Earlier owners, painted over today's zones and future streets but never over Africa Rd or Augusta Woods
+  const holdingLayer = createCanvas();
+  const holdings = HOLDINGS.map((h) => {
+    const { ctx } = holdingLayer;
+    ctx.clearRect(0, 0, width, height);
+    for (const ring of h.land) {
+      ctx.beginPath();
+      traceRing(ctx, ring);
+      ctx.fill();
+    }
+    const alpha = ctx.getImageData(0, 0, width, height).data;
+    const pixels: number[] = [];
+    let sumX = 0;
+    let sumZ = 0;
+    for (let idx = 0; idx < alpha.length; idx += 4) {
+      if (alpha[idx + 3] < 128 || data[idx] > 128 || data[idx + 1] > 128) continue;
+      const px = idx / 4;
+      const x = (((px % width) + 0.5) / width - 0.5) * manifest.extentMeters.widthX;
+      const z = ((Math.floor(px / width) + 0.5) / height - 0.5) * manifest.extentMeters.depthZ;
+      const onAfricaRd =
+        data[idx + 2] > 128 &&
+        africaSegments.some(([ax, az, bx, bz]) => distSqToSegment(x, z, ax, az, bx, bz) < 16 * 16);
+      if (onAfricaRd) continue;
+      pixels.push(idx);
+      sumX += x;
+      sumZ += z;
+    }
+    return { ...h, pixels, centroid: [sumX / pixels.length, sumZ / pixels.length] };
+  });
+
+  const todayColors = zoneColorData.slice();
+  let painted = "";
+  const paintOwners = (year: number): boolean => {
+    const active = holdings.filter((h) => year >= h.from && year < h.to);
+    const key = active.map((h) => holdings.indexOf(h)).join();
+    if (key === painted) return false;
+    painted = key;
+    zoneColorData.set(todayColors);
+    for (const { rgb, pixels } of active) {
+      for (const idx of pixels) {
+        zoneColorData[idx] = rgb[0];
+        zoneColorData[idx + 1] = rgb[1];
+        zoneColorData[idx + 2] = rgb[2];
+        zoneColorData[idx + 3] = 255;
+      }
+    }
+    return true;
+  };
+
+  const clampToMap = (x: number, z: number): [number, number] => [
+    Number(Math.max(-halfW + 32, Math.min(halfW - 32, x)).toFixed(1)),
+    Number(Math.max(-halfD + 18, Math.min(halfD - 18, z)).toFixed(1)),
+  ];
+
   const developmentZones: DevelopmentZone[] = [];
+  for (const [i, h] of holdings.entries()) {
+    if (!h.label) continue;
+    const centroidXZ = clampToMap(h.centroid[0], h.centroid[1]);
+    developmentZones.push({
+      id: `holding-${i}`,
+      label: h.label,
+      colorHex: `#${h.rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`,
+      rgb: h.rgb,
+      isAugustaWoods: false,
+      centroidXZ,
+      elevationY: dem.sampleRelativeY(...centroidXZ),
+      startYear: h.from,
+      endYear: h.to,
+    });
+  }
   for (const [zoneId, def] of Object.entries(DEVELOPMENT_ZONE_DEFS)) {
     const acc = zoneAccum.get(zoneId);
     if (!acc || acc.count < 6) continue;
-    let cx = acc.sumX / acc.count;
-    let cz = acc.sumZ / acc.count;
-
-    cx = Math.max(-halfW + 32, Math.min(halfW - 32, cx));
-    cz = Math.max(-halfD + 18, Math.min(halfD - 18, cz));
-
+    const centroidXZ = clampToMap(acc.sumX / acc.count, acc.sumZ / acc.count);
     developmentZones.push({
       ...def,
-      centroidXZ: [Number(cx.toFixed(1)), Number(cz.toFixed(1))],
-      elevationY: dem.sampleRelativeY(cx, cz),
+      centroidXZ,
+      elevationY: dem.sampleRelativeY(...centroidXZ),
+      startYear: ZONE_SINCE[zoneId] ?? TIMELINE_START_YEAR,
+      endYear: Infinity,
     });
   }
 
@@ -543,7 +643,7 @@ function buildSpatialMaskAndZones(
   };
 
   return {
-    mask: { width, height, data, zoneColorData, sample },
+    mask: { width, height, data, zoneColorData, paintOwners, sample },
     developmentZones,
   };
 }
@@ -639,7 +739,13 @@ function buildStreetLabelAnchors(
       elevationY: dem.sampleRelativeY(midPt[0], midPt[1]),
       isAugustaWoods: isAwTerrace || isAwCourtOrFrasier,
       isAfricaRd,
-      startYear: isAwTerrace ? 2001.1 : isAwCourtOrFrasier ? 1999.6 : 1985,
+      startYear: isAwTerrace
+        ? 2001.1
+        : isAwCourtOrFrasier
+          ? 1999.6
+          : isAfricaRd
+            ? TIMELINE_START_YEAR
+            : developedYear(midPt[0], midPt[1]),
     });
   }
 
@@ -865,6 +971,7 @@ export async function loadSpatialDataset(
   onProgress?.(55, "Building USGS 3DEP terrain sampler & development zones…");
   const demFloat32 = new Float32Array(demBuffer);
   const dem = createDemSampler(manifest, demFloat32);
+  trimToRoadside(subdivisions, streets);
   const { mask, developmentZones } = buildSpatialMaskAndZones(
     manifest,
     dem,

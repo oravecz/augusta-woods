@@ -4,6 +4,7 @@ import type {
   SpatialDataset,
   StreetLabelAnchor,
 } from "../types/spatial";
+import { FARM_LABELS } from "./preDevelopment";
 
 interface ProjectedItem {
   el: HTMLDivElement;
@@ -12,6 +13,7 @@ interface ProjectedItem {
   isAugustaWoods: boolean;
   isAfricaRd?: boolean;
   startYear: number;
+  endYear: number;
 }
 
 export interface LabelsOverlayRig {
@@ -66,7 +68,7 @@ export function createLabelsOverlayRig(
     return el;
   };
 
-  for (const zone of dataset.developmentZones) {
+  const addZone = (zone: DevelopmentZone, startYear: number, endYear: number): void => {
     const el = createZoneEl(zone);
     container.appendChild(el);
     items.push({
@@ -79,13 +81,21 @@ export function createLabelsOverlayRig(
       kind: "zone",
       isAugustaWoods: zone.isAugustaWoods,
       isAfricaRd: Boolean(zone.isCorridor),
-      startYear:
-        zone.id === "augusta_woods_1"
-          ? 1999.5
-          : zone.id === "augusta_woods_2"
-            ? 2001.0
-            : 1985,
+      startYear,
+      endYear,
     });
+  };
+
+  for (const zone of dataset.developmentZones) {
+    if (zone.id === "augusta_woods_1" || zone.id === "augusta_woods_2") {
+      const phaseStart = zone.id === "augusta_woods_1" ? 1999.5 : 2001.0;
+      FARM_LABELS[zone.id].forEach(({ from, label }, i, farm) =>
+        addZone({ ...zone, label }, from, farm[i + 1]?.from ?? phaseStart)
+      );
+      addZone(zone, phaseStart, Infinity);
+    } else {
+      addZone(zone, zone.startYear, zone.endYear);
+    }
   }
 
   for (const street of dataset.streetLabels) {
@@ -102,6 +112,7 @@ export function createLabelsOverlayRig(
       isAugustaWoods: street.isAugustaWoods,
       isAfricaRd: street.isAfricaRd,
       startYear: street.startYear,
+      endYear: Infinity,
     });
   }
 
@@ -121,7 +132,7 @@ export function createLabelsOverlayRig(
           : showStreetLabels &&
             (item.isAugustaWoods || item.isAfricaRd || showContext);
 
-      if (!enabledByLayer || year < item.startYear) {
+      if (!enabledByLayer || year < item.startYear || year >= item.endYear) {
         item.el.style.display = "none";
         continue;
       }

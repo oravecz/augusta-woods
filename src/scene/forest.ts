@@ -1,5 +1,9 @@
 import * as THREE from "three/webgpu";
 import type { SpatialDataset } from "../types/spatial";
+import { OPEN_FIELDS, developedYear, isInside } from "./landOwners";
+import { isPondOrBank } from "./pond";
+import { isOnOldDriveOrBarn } from "./preDevelopment";
+import { TIMELINE_START_YEAR } from "./timeline";
 
 interface TreeSlot {
   x: number;
@@ -115,7 +119,7 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
     const z = (rng() * 2 - 1) * halfD;
     const m = mask.sample(x, z);
 
-    // Avoid spawning directly inside existing 1990 road corridors
+    // Avoid spawning directly inside existing road corridors
     if (m.road > 0.32 && m.phase1 < 0.2 && m.phase2 < 0.2) continue;
 
     // Higher canopy density in lower ravine slopes & unplatted woodlots
@@ -138,9 +142,11 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
         clearYear = 2001.0 + rng() * 0.95;
       }
     } else if (m.context > 0.5) {
-      // Surrounding subdivisions developed gradually in the 1990s
+      // Neighbors' land is cleared as it is developed; Indian Run's was, long before the timeline starts
       if (rng() < 0.65) {
-        clearYear = 1993.0 + rng() * 6.5;
+        const developed = developedYear(x, z);
+        const spread = rng();
+        clearYear = developed > TIMELINE_START_YEAR ? developed - 0.3 + spread * 1.5 : developed - 0.5;
       }
     }
 
@@ -179,11 +185,11 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
       }
     }
 
-    // Don't spawn trees already cleared prior to 1990
-    if (clearYear !== null && clearYear < 1989.5) continue;
+    // Don't spawn trees already cleared before the timeline starts
+    if (clearYear !== null && clearYear < TIMELINE_START_YEAR - 0.5) continue;
 
     const y = dem.sampleRelativeY(x, z);
-    slots.push({
+    const slot: TreeSlot = {
       x,
       y,
       z,
@@ -191,7 +197,10 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
       yaw: rng() * Math.PI * 2,
       clearYear,
       crownTint: palette[Math.floor(rng() * palette.length)].clone(),
-    });
+    };
+    // Tested after the rng draws, so skipping one tree leaves every other tree where it was
+    const isOpen = OPEN_FIELDS.some((field) => isInside(x, z, field));
+    if (!isOpen && !isOnOldDriveOrBarn(x, z) && !isPondOrBank(dem, x, z)) slots.push(slot);
   }
 
   const count = slots.length;
@@ -261,7 +270,7 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
     crownMesh.instanceMatrix.needsUpdate = true;
   };
 
-  updateYear(1990);
+  updateYear(TIMELINE_START_YEAR);
 
   return {
     group,

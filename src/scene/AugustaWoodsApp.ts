@@ -27,6 +27,7 @@ import {
   snapYearToTimelineStep,
   stepIndexToYear,
   PLAYBACK_SECONDS_PER_STEP,
+  TIMELINE_START_YEAR,
   yearToStepIndex,
   yearToStepIndexFloat,
   type ConstructionStageSummary,
@@ -73,8 +74,8 @@ export class AugustaWoodsApp {
   private labelsRig: LabelsOverlayRig | null = null;
   private cameraSpline!: TimelineCameraSpline;
 
-  private targetYear = 1990;
-  private displayYear = 1990;
+  private targetYear = TIMELINE_START_YEAR;
+  private displayYear = TIMELINE_START_YEAR;
   private isPlaying = false;
   private lastAppliedYear = -1;
   private isOrbitMode = false;
@@ -192,7 +193,7 @@ export class AugustaWoodsApp {
     this.controls.enabled = false;
 
     this.bindEvents();
-    this.applyYear(1990);
+    this.applyYear(TIMELINE_START_YEAR);
     this.callbacks.onBackendReady?.(backendName, dataset);
 
     this.lastFrameTime = performance.now();
