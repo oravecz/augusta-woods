@@ -26,7 +26,9 @@ import {
   progressToStaggeredYear,
   snapYearToTimelineStep,
   stepIndexToYear,
+  PLAYBACK_SECONDS_PER_STEP,
   yearToStepIndex,
+  yearToStepIndexFloat,
   type ConstructionStageSummary,
   type TimelineSegment,
 } from "./timeline";
@@ -73,6 +75,7 @@ export class AugustaWoodsApp {
 
   private targetYear = 1990;
   private displayYear = 1990;
+  private isPlaying = false;
   private lastAppliedYear = -1;
   private isOrbitMode = false;
   private isFocus7504Mode = false;
@@ -252,12 +255,11 @@ export class AugustaWoodsApp {
    * ~6 months/step in quiet eras and exact 2 weeks/step during home build periods.
    */
   setTimelineProgress(progress01: number): void {
-    const snappedYear = progressToStaggeredYear(progress01);
-    this.setYear(snappedYear);
+    this.setYear(progressToStaggeredYear(progress01));
   }
 
   setTimelineStep(stepIndex: number, immediate = false): number {
-    const year = stepIndexToYear(clampStepIndex(stepIndex));
+    const year = stepIndexToYear(stepIndex);
     this.setYear(year, immediate);
     return year;
   }
@@ -277,6 +279,10 @@ export class AugustaWoodsApp {
     const nextYear = stepIndexToYear(nextStep);
     this.setYear(nextYear, false);
     return { stepIndex: nextStep, year: nextYear };
+  }
+
+  setPlaying(playing: boolean): void {
+    this.isPlaying = playing;
   }
 
   getTargetYear(): number {
@@ -404,15 +410,22 @@ export class AugustaWoodsApp {
     this.lastFrameTime = now;
     this.elapsedSec += dt;
 
-    // Smoothly animate across each staggered step (2 weeks in build periods, ~6 mos in quiet eras)
-    const diff = this.targetYear - this.displayYear;
-    if (Math.abs(diff) > 0.0004) {
-      const rate = Math.abs(diff) <= 0.15 ? 7.0 : 9.5;
-      const stepFactor = 1 - Math.exp(-rate * dt);
-      this.displayYear += diff * stepFactor;
-      if (Math.abs(this.targetYear - this.displayYear) < 0.0005) {
-        this.displayYear = this.targetYear;
-      }
+    // Playback moves the target at a constant pace; displayYear trails it without ever settling
+    if (this.isPlaying) {
+      this.targetYear = stepIndexToYear(
+        yearToStepIndexFloat(this.targetYear) + dt / PLAYBACK_SECONDS_PER_STEP
+      );
+    }
+
+    // Ease in steps rather than years, which change pace ~13x where quiet and build eras meet
+    if (this.displayYear !== this.targetYear) {
+      const step = yearToStepIndexFloat(this.displayYear);
+      const diff = yearToStepIndexFloat(this.targetYear) - step;
+      const rate = Math.abs(diff) <= 4 ? 7.0 : 9.5;
+      this.displayYear =
+        Math.abs(diff) < 0.01
+          ? this.targetYear
+          : stepIndexToYear(step + diff * (1 - Math.exp(-rate * dt)));
     }
 
     if (Math.abs(this.displayYear - this.lastAppliedYear) > 0.0005) {

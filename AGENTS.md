@@ -77,7 +77,7 @@ Every home enrolled in the detailed construction routine must follow this **9-mo
   - `2014.15 → 2015.15` (Final lot infill build — 7572 Augusta Woods Ter): **exact 2 weeks / step** (`1 / 26` year, `26` steps)
   - `2015.15 → 2026.00` (Canopy maturation to present day): **~6 months / step** (`22` steps)
 - **Scroll Track & Slider Parity:** `#scrolly-track` (`TOTAL_TIMELINE_STEPS * 100px + 100vh`) and `#year-slider` (`0..TOTAL_TIMELINE_STEPS`) both map 1-to-1 onto the staggered step index so active construction eras receive high-resolution scrubbing precision while quiet stretches remain quick to traverse.
-- **Smooth Step Playback:** `AugustaWoodsApp` smoothly animates `displayYear` toward each step's `targetYear` so stepping 1 scroll detent visibly animates trucks, excavation, concrete pours, stick framing, and finish progress.
+- **Continuous Playback:** `Play` advances `targetYear` every frame at a constant one step per `PLAYBACK_SECONDS_PER_STEP`, never in discrete jumps, so the playhead, scrollbar, trucks and camera do not pause between steps. Scrolling and slider dragging also land between steps; only the step buttons, arrow keys and era jumps snap to whole steps. `displayYear` eases toward `targetYear` in every case except slider dragging, which is immediate.
 - **UI Controls:** Timeline slider (`#year-slider`), dynamic step buttons (`◀ -6m` / `+6m ▶` in quiet eras, `◀ -2w` / `+2w ▶` during build periods), `Play/Pause` (`Space`), and `ArrowLeft`/`ArrowRight` keys stay synchronized with the scroll track and display the active cadence (`2 wks/step · Home Build` vs `~6 mos/step · Quiet Era`) alongside month/week (`Apr 2005 · Wk 14`).
 
 ### Continuous Drone Camera Choreography (`src/scene/cameraPath.ts`)
