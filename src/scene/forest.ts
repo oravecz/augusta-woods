@@ -38,13 +38,67 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
   const halfW = dem.widthMeters / 2 - 6;
   const halfD = dem.depthMeters / 2 - 6;
 
-  // Quick building exclusion circles
+  // Quick building exclusion circles + driveway approach corridors on Augusta Woods Ct & Ter
   const buildingPads = buildings.map((b) => ({
     x: b.centroidXZ[0],
     z: b.centroidXZ[1],
-    rSq: b.isAugustaWoods ? 17 * 17 : 15 * 15,
+    rSq: b.isAugustaWoods ? 18.5 * 18.5 : 15 * 15,
     yearBuilt: b.yearBuilt,
+    isCtTer:
+      b.isAugustaWoods &&
+      (b.address.toUpperCase().includes("AUGUSTA WOODS CT") ||
+        b.address.toUpperCase().includes("AUGUSTA WOODS TER")),
   }));
+
+  // Collect AW Ct & Ter street points so we can clear driveway corridors from house pad to road
+  const awRoadPts: Array<[number, number]> = [];
+  for (const feat of dataset.streets.features) {
+    if (!feat.geometry) continue;
+    const name = String(
+      feat.properties.LSN ?? feat.properties.STR_NAME ?? ""
+    ).toUpperCase();
+    if (!name.includes("AUGUSTA WOODS")) continue;
+    const lines =
+      feat.geometry.type === "LineString"
+        ? [feat.geometry.coordinates as Array<[number, number]>]
+        : feat.geometry.type === "MultiLineString"
+          ? (feat.geometry.coordinates as Array<Array<[number, number]>>)
+          : [];
+    for (const line of lines) {
+      for (const pt of line) awRoadPts.push(pt);
+    }
+  }
+
+  const drivewayCorridors: Array<{
+    ax: number;
+    az: number;
+    bx: number;
+    bz: number;
+    clearYear: number;
+  }> = [];
+  for (const bp of buildingPads) {
+    if (!bp.isCtTer || awRoadPts.length === 0) continue;
+    let bestPt = awRoadPts[0];
+    let bestD2 = Infinity;
+    for (let k = 0; k < awRoadPts.length; k++) {
+      const dx = awRoadPts[k][0] - bp.x;
+      const dz = awRoadPts[k][1] - bp.z;
+      const d2 = dx * dx + dz * dz;
+      if (d2 < bestD2) {
+        bestD2 = d2;
+        bestPt = awRoadPts[k];
+      }
+    }
+    if (bestD2 < 140 * 140) {
+      drivewayCorridors.push({
+        ax: bp.x,
+        az: bp.z,
+        bx: bestPt[0],
+        bz: bestPt[1],
+        clearYear: bp.yearBuilt - 1.15,
+      });
+    }
+  }
 
   const palette = [
     new THREE.Color(0x2d4e2a),
@@ -98,6 +152,29 @@ export function createForestRig(dataset: SpatialDataset): ForestRig {
       if (dx * dx + dz * dz < bp.rSq) {
         const padClear = bp.yearBuilt - 1.1;
         clearYear = clearYear === null ? padClear : Math.min(clearYear, padClear);
+        break;
+      }
+    }
+
+    // Keep 7504 Augusta Woods Ter's East driveway & construction staging corridor clear
+    if (x >= -108 && x <= -95 && z >= -134 && z <= -82) {
+      const driveClear = 2005.0;
+      clearYear = clearYear === null ? driveClear : Math.min(clearYear, driveClear);
+    }
+
+    // Clear trees along any Augusta Woods Ct / Ter lot driveway corridor before build starts
+    for (let c = 0; c < drivewayCorridors.length; c++) {
+      const seg = drivewayCorridors[c];
+      const vx = seg.bx - seg.ax;
+      const vz = seg.bz - seg.az;
+      const l2 = vx * vx + vz * vz;
+      if (l2 < 1) continue;
+      const t = Math.max(0, Math.min(1, ((x - seg.ax) * vx + (z - seg.az) * vz) / l2));
+      const dx = x - (seg.ax + t * vx);
+      const dz = z - (seg.az + t * vz);
+      if (dx * dx + dz * dz < 6.2 * 6.2) {
+        clearYear =
+          clearYear === null ? seg.clearYear : Math.min(clearYear, seg.clearYear);
         break;
       }
     }

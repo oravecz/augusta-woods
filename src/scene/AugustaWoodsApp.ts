@@ -2,52 +2,34 @@ import * as THREE from "three/webgpu";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { loadSpatialDataset } from "../data/spatialLoader";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
+import {
+  createTimelineCameraSpline,
+  TIMELINE_CAMERA_WAYPOINTS,
+  type TimelineCameraSpline,
+} from "./cameraPath";
 import { createForestRig, type ForestRig } from "./forest";
-import { createGisLayersRig, type GisLayersRig } from "./gisLayers";
+import {
+  createGisLayersRig,
+  type ActiveBuildSummary,
+  type GisLayersRig,
+} from "./gisLayers";
 import {
   createLabelsOverlayRig,
   type LabelsOverlayRig,
 } from "./labelsOverlay";
 import { createTerrainRig, type TerrainRig } from "./terrain";
-
-export interface CameraKeyframe {
-  year: number;
-  position: [number, number, number];
-  target: [number, number, number];
-}
-
-export const CHAPTER_KEYFRAMES: CameraKeyframe[] = [
-  {
-    year: 1990,
-    position: [40, 345, 520],
-    target: [-35, 16, -10],
-  },
-  {
-    year: 2000.4,
-    position: [440, 185, 275],
-    target: [220, 18, 25],
-  },
-  {
-    year: 2001.7,
-    position: [35, 185, 285],
-    target: [-110, 14, -45],
-  },
-  {
-    year: 2004.5,
-    position: [-435, 165, 225],
-    target: [-175, 12, -35],
-  },
-  {
-    year: 2015.3,
-    position: [-490, 140, -235],
-    target: [-265, 10, -75],
-  },
-  {
-    year: 2026,
-    position: [-10, 315, 495],
-    target: [-35, 16, -15],
-  },
-];
+import {
+  clampStepIndex,
+  clampYear,
+  DEFAULT_BUILD_DURATION_YEARS,
+  getSegmentForYear,
+  progressToStaggeredYear,
+  snapYearToTimelineStep,
+  stepIndexToYear,
+  yearToStepIndex,
+  type ConstructionStageSummary,
+  type TimelineSegment,
+} from "./timeline";
 
 export type LayerToggleKey =
   | "parcels"
@@ -62,7 +44,13 @@ export type LayerToggleKey =
 export interface AppCallbacks {
   onLoadProgress?: (pct: number, message: string) => void;
   onBackendReady?: (backendName: string, dataset: SpatialDataset) => void;
-  onYearUpdated?: (year: number, augustaWoodsBuiltCount: number) => void;
+  onYearUpdated?: (
+    year: number,
+    augustaWoodsBuiltCount: number,
+    pilotStage: ConstructionStageSummary | null,
+    segment: TimelineSegment,
+    activeBuilds: ActiveBuildSummary[]
+  ) => void;
   onFpsUpdated?: (fps: number) => void;
   onBuildingHovered?: (building: JoinedBuilding | null) => void;
   onCompassUpdated?: (bearingRad: number) => void;
@@ -81,14 +69,23 @@ export class AugustaWoodsApp {
   private gisRig!: GisLayersRig;
   private forestRig!: ForestRig;
   private labelsRig: LabelsOverlayRig | null = null;
+  private cameraSpline!: TimelineCameraSpline;
 
-  private currentYear = 1990;
+  private targetYear = 1990;
+  private displayYear = 1990;
   private lastAppliedYear = -1;
   private isOrbitMode = false;
+  private isFocus7504Mode = false;
 
-  private desiredCamPos = new THREE.Vector3(...CHAPTER_KEYFRAMES[0].position);
-  private desiredCamTarget = new THREE.Vector3(...CHAPTER_KEYFRAMES[0].target);
-  private activeCamTarget = new THREE.Vector3(...CHAPTER_KEYFRAMES[0].target);
+  private desiredCamPos = new THREE.Vector3(
+    ...TIMELINE_CAMERA_WAYPOINTS[0].position
+  );
+  private desiredCamTarget = new THREE.Vector3(
+    ...TIMELINE_CAMERA_WAYPOINTS[0].target
+  );
+  private activeCamTarget = new THREE.Vector3(
+    ...TIMELINE_CAMERA_WAYPOINTS[0].target
+  );
   private camForward = new THREE.Vector3();
   private lastReportedBearing = Number.NaN;
 
@@ -99,6 +96,8 @@ export class AugustaWoodsApp {
 
   private rafFrames = 0;
   private fpsClock = performance.now();
+  private lastFrameTime = performance.now();
+  private elapsedSec = 0;
   private destroyed = false;
 
   constructor(
@@ -168,6 +167,7 @@ export class AugustaWoodsApp {
     this.terrainRig = createTerrainRig(dataset);
     this.gisRig = createGisLayersRig(dataset);
     this.forestRig = createForestRig(dataset);
+    this.cameraSpline = createTimelineCameraSpline(dataset.dem);
 
     this.scene.add(this.terrainRig.group);
     this.scene.add(this.gisRig.group);
@@ -181,7 +181,7 @@ export class AugustaWoodsApp {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.06;
     this.controls.maxPolarAngle = Math.PI * 0.47;
-    this.controls.minDistance = 45;
+    this.controls.minDistance = 16;
     this.controls.maxDistance = 1150;
     this.controls.target.copy(this.activeCamTarget);
     this.controls.enabled = false;
@@ -190,6 +190,7 @@ export class AugustaWoodsApp {
     this.applyYear(1990);
     this.callbacks.onBackendReady?.(backendName, dataset);
 
+    this.lastFrameTime = performance.now();
     this.renderer.setAnimationLoop(() => this.renderFrame());
   }
 
@@ -214,43 +215,99 @@ export class AugustaWoodsApp {
     this.pointerDirty = true;
   };
 
+  private updateCameraGoalForFrame(): void {
+    if (this.isOrbitMode || !this.cameraSpline) return;
+    if (this.isFocus7504Mode) {
+      const pilotYr = this.gisRig?.pilotBuilding?.yearBuilt ?? 2006;
+      const p = Math.max(
+        0,
+        Math.min(
+          1,
+          (this.displayYear - (pilotYr - DEFAULT_BUILD_DURATION_YEARS)) /
+            DEFAULT_BUILD_DURATION_YEARS
+        )
+      );
+      this.cameraSpline.evaluate7504Orbit(
+        this.elapsedSec,
+        p,
+        this.desiredCamPos,
+        this.desiredCamTarget
+      );
+      return;
+    }
+
+    // Continuous C1 drone flight driven frame-by-frame by smooth displayYear
+    this.cameraSpline.evaluate(
+      this.displayYear,
+      this.elapsedSec,
+      this.desiredCamPos,
+      this.desiredCamTarget
+    );
+  }
+
+  /**
+   * Map scroll progress [0..1] onto the staggered timeline schedule:
+   * ~6 months/step in quiet eras and exact 2 weeks/step during home build periods.
+   */
   setTimelineProgress(progress01: number): void {
-    const clamped = Math.max(0, Math.min(1, progress01));
-    const maxIndex = CHAPTER_KEYFRAMES.length - 1;
-    const scaled = clamped * maxIndex;
-    const idx = Math.min(maxIndex - 1, Math.floor(scaled));
-    const localT = scaled - idx;
-    const easeT = localT * localT * (3 - 2 * localT);
+    const snappedYear = progressToStaggeredYear(progress01);
+    this.setYear(snappedYear);
+  }
 
-    const a = CHAPTER_KEYFRAMES[idx];
-    const b = CHAPTER_KEYFRAMES[idx + 1];
+  setTimelineStep(stepIndex: number, immediate = false): number {
+    const year = stepIndexToYear(clampStepIndex(stepIndex));
+    this.setYear(year, immediate);
+    return year;
+  }
 
-    const year = a.year + (b.year - a.year) * localT;
-    this.setYear(year);
-
-    if (!this.isOrbitMode) {
-      this.desiredCamPos.set(
-        a.position[0] + (b.position[0] - a.position[0]) * easeT,
-        a.position[1] + (b.position[1] - a.position[1]) * easeT,
-        a.position[2] + (b.position[2] - a.position[2]) * easeT
-      );
-      this.desiredCamTarget.set(
-        a.target[0] + (b.target[0] - a.target[0]) * easeT,
-        a.target[1] + (b.target[1] - a.target[1]) * easeT,
-        a.target[2] + (b.target[2] - a.target[2]) * easeT
-      );
+  setYear(year: number, immediate = false): void {
+    const clamped = clampYear(year);
+    this.targetYear = clamped;
+    if (immediate) {
+      this.displayYear = clamped;
     }
   }
 
-  setYear(year: number): void {
-    this.currentYear = Math.max(1990, Math.min(2026, year));
+  stepTimeline(deltaSteps: number): { stepIndex: number; year: number } {
+    const nextStep = clampStepIndex(
+      yearToStepIndex(this.targetYear) + deltaSteps
+    );
+    const nextYear = stepIndexToYear(nextStep);
+    this.setYear(nextYear, false);
+    return { stepIndex: nextStep, year: nextYear };
+  }
+
+  getTargetYear(): number {
+    return this.targetYear;
+  }
+
+  getPilotBuildStartYear(): number {
+    const yr = this.gisRig?.pilotBuilding?.yearBuilt ?? 2006;
+    return snapYearToTimelineStep(yr - DEFAULT_BUILD_DURATION_YEARS);
   }
 
   setOrbitMode(enabled: boolean): void {
     this.isOrbitMode = enabled;
     this.controls.enabled = enabled;
     if (enabled) {
+      this.isFocus7504Mode = false;
       this.controls.target.copy(this.activeCamTarget);
+      this.controls.update();
+    }
+  }
+
+  setFocus7504Mode(enabled: boolean): void {
+    this.isFocus7504Mode = enabled;
+    if (enabled && this.isOrbitMode && this.cameraSpline) {
+      this.cameraSpline.evaluate7504Orbit(
+        this.elapsedSec,
+        0,
+        this.desiredCamPos,
+        this.desiredCamTarget
+      );
+      this.camera.position.copy(this.desiredCamPos);
+      this.controls.target.copy(this.desiredCamTarget);
+      this.activeCamTarget.copy(this.desiredCamTarget);
       this.controls.update();
     }
   }
@@ -263,7 +320,7 @@ export class AugustaWoodsApp {
     this.camera.position.set(
       this.controls.target.x,
       this.controls.target.y + offset.y,
-      this.controls.target.z + Math.max(40, horizDist)
+      this.controls.target.z + Math.max(24, horizDist)
     );
     this.controls.update();
   }
@@ -291,10 +348,20 @@ export class AugustaWoodsApp {
 
   private applyYear(year: number): void {
     this.terrainRig.updateYear(year);
-    const { augustaWoodsBuiltCount } = this.gisRig.updateYear(year);
+    const res = this.gisRig.updateYear(year, this.elapsedSec);
+    this.terrainRig.setLotExcavationStates(res.excavationStates);
     this.forestRig.updateYear(year);
     this.lastAppliedYear = year;
-    this.callbacks.onYearUpdated?.(year, augustaWoodsBuiltCount);
+    if (this.hoveredBuildingId !== null) {
+      this.pointerDirty = true;
+    }
+    this.callbacks.onYearUpdated?.(
+      year,
+      res.augustaWoodsBuiltCount,
+      res.pilotStage,
+      getSegmentForYear(year),
+      res.activeBuilds
+    );
   }
 
   private updateHoverPick(): void {
@@ -330,16 +397,41 @@ export class AugustaWoodsApp {
   private renderFrame(): void {
     if (this.destroyed) return;
 
-    if (Math.abs(this.currentYear - this.lastAppliedYear) > 0.004) {
-      this.applyYear(this.currentYear);
+    const now = performance.now();
+    const dt = Math.min(0.1, Math.max(0.001, (now - this.lastFrameTime) / 1000));
+    this.lastFrameTime = now;
+    this.elapsedSec += dt;
+
+    // Smoothly animate across each staggered step (2 weeks in build periods, ~6 mos in quiet eras)
+    const diff = this.targetYear - this.displayYear;
+    if (Math.abs(diff) > 0.0004) {
+      const rate = Math.abs(diff) <= 0.15 ? 7.0 : 9.5;
+      const stepFactor = 1 - Math.exp(-rate * dt);
+      this.displayYear += diff * stepFactor;
+      if (Math.abs(this.targetYear - this.displayYear) < 0.0005) {
+        this.displayYear = this.targetYear;
+      }
+    }
+
+    if (Math.abs(this.displayYear - this.lastAppliedYear) > 0.0005) {
+      this.applyYear(this.displayYear);
+    } else if (
+      (this.displayYear >= 1999.2 && this.displayYear <= 2006.95) ||
+      (this.displayYear >= 2014.1 && this.displayYear <= 2015.2)
+    ) {
+      // Keep active construction vehicles, backhoes, mixers & framing crews smoothly animated
+      const live = this.gisRig.updateLiveBuilds(this.displayYear, this.elapsedSec);
+      this.terrainRig.setLotExcavationStates(live.excavationStates);
     }
 
     if (this.isOrbitMode) {
       this.controls.update();
       this.activeCamTarget.copy(this.controls.target);
     } else {
-      this.camera.position.lerp(this.desiredCamPos, 0.08);
-      this.activeCamTarget.lerp(this.desiredCamTarget, 0.08);
+      this.updateCameraGoalForFrame();
+      const camLerp = 1 - Math.exp(-3.6 * dt);
+      this.camera.position.lerp(this.desiredCamPos, camLerp);
+      this.activeCamTarget.lerp(this.desiredCamTarget, camLerp);
       this.camera.lookAt(this.activeCamTarget);
     }
 
@@ -364,11 +456,10 @@ export class AugustaWoodsApp {
     if (this.labelsRig) {
       const w = this.container.clientWidth || window.innerWidth;
       const h = this.container.clientHeight || window.innerHeight;
-      this.labelsRig.update(this.camera, w, h, this.currentYear);
+      this.labelsRig.update(this.camera, w, h, this.displayYear);
     }
 
     this.rafFrames++;
-    const now = performance.now();
     if (now - this.fpsClock >= 600) {
       const fps = Math.round((this.rafFrames * 1000) / (now - this.fpsClock));
       this.callbacks.onFpsUpdated?.(fps);
@@ -381,6 +472,7 @@ export class AugustaWoodsApp {
     this.destroyed = true;
     window.removeEventListener("resize", this.handleResize);
     window.removeEventListener("pointermove", this.handlePointerMove);
+    this.gisRig?.dispose();
     this.labelsRig?.dispose();
     this.renderer?.setAnimationLoop(null);
     this.renderer?.dispose();

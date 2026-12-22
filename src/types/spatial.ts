@@ -80,15 +80,35 @@ export interface ParcelProperties {
   PARCEL_NO?: string;
   SUB_NAME?: string;
   OWNER1?: string;
+  OWNER2?: string;
   ADDR1?: string;
   YRBUILT?: number;
   YRREMOD?: number;
   SPLITDATE?: number;
   STORYHGT?: number;
   SQFT?: number;
+  ACRES?: number;
+  SALE_DATE?: number;
+  SALE_AMNT?: number;
   BASEMENT?: string;
   GRADE?: string;
   SHAPE_Area?: number;
+}
+
+export interface OwnershipTransfer {
+  date: string; // YYYY-MM-DD
+  year: number; // Fractional calendar year for timeline matching
+  owner: string; // Official deeded owner name from Delaware County Auditor
+  type: string;
+  amount: number;
+}
+
+export interface OwnershipHistoryFile {
+  source: string;
+  generatedAt: string;
+  parcelCount: number;
+  transferCount: number;
+  parcels: Record<string, OwnershipTransfer[]>;
 }
 
 export interface AddressProperties {
@@ -123,6 +143,10 @@ export interface JoinedBuilding {
   yearBuilt: number;
   storyHeight: number;
   sqft: number | null;
+  lotAcres: number | null;
+  lotAcresSource: "deeded" | "gis" | null;
+  currentOwner: string;
+  ownershipHistory: OwnershipTransfer[];
   basement: string;
   address: string;
   streetNumber: string;
@@ -179,6 +203,8 @@ export interface SpatialMask {
   };
 }
 
+import type { ElevationCollection } from "../data/elevationsLoader";
+
 export interface SpatialDataset {
   manifest: SubdivisionManifest;
   dem: DemSampler;
@@ -190,4 +216,5 @@ export interface SpatialDataset {
   developmentZones: DevelopmentZone[];
   streetLabels: StreetLabelAnchor[];
   augustaWoodsBuiltTotal: number;
+  elevations: ElevationCollection;
 }

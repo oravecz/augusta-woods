@@ -17,6 +17,8 @@ const CENTER_WGS84 = {
 
 const DELCO_MAPSERVER_BASE =
   "https://maps.delco-gis.org/arcgiswebadaptor/rest/services/DelawareCountyData/MapServer";
+const DELCO_TRANSFER_REPORT_URL =
+  "https://www.co.delaware.oh.us/services/reportservice/transfer.asp";
 const USGS_3DEP_EXPORT_URL =
   "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
 
@@ -844,6 +846,249 @@ echo "Generated $OUTPUT_PNG (elevation range: ${minElev}m .. ${maxElev}m)"
   fs.writeFileSync(scriptPath, script, { mode: 0o755 });
 }
 
+function decodeDelcoReportField(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  const plusFixed = raw.replace(/\+/g, " ");
+  try {
+    return decodeURIComponent(plusFixed).replace(/\s+/g, " ").trim();
+  } catch {
+    return unescape(plusFixed).replace(/\s+/g, " ").trim();
+  }
+}
+
+function parseTransferDate(
+  orderDateStr: string,
+  transferDateStr: string
+): { iso: string; year: number; ts: number } | null {
+  const od = decodeDelcoReportField(orderDateStr);
+  let y: number;
+  let m: number;
+  let d: number;
+  let ts = 0;
+
+  const isoMatch = od.match(
+    /^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}):(\d{2}):(\d{2}))?/
+  );
+  if (isoMatch) {
+    y = Number(isoMatch[1]);
+    m = Number(isoMatch[2]);
+    d = Number(isoMatch[3]);
+    ts = Date.UTC(
+      y,
+      m - 1,
+      d,
+      Number(isoMatch[4] || 0),
+      Number(isoMatch[5] || 0),
+      Number(isoMatch[6] || 0)
+    );
+  } else {
+    const td = decodeDelcoReportField(transferDateStr);
+    const mdMatch = td.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (!mdMatch) return null;
+    m = Number(mdMatch[1]);
+    d = Number(mdMatch[2]);
+    y = Number(mdMatch[3]);
+    ts = Date.UTC(y, m - 1, d);
+  }
+
+  const startOfYear = Date.UTC(y, 0, 1);
+  const startOfNextYear = Date.UTC(y + 1, 0, 1);
+  const yearFloat = Number(
+    (y + (Date.UTC(y, m - 1, d) - startOfYear) / (startOfNextYear - startOfYear)).toFixed(5)
+  );
+  const iso = `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  return { iso, year: yearFloat, ts };
+}
+
+async function fetchOwnershipHistory(
+  parcels: GeoJsonFeatureCollection
+): Promise<void> {
+  const outPath = path.join(PROCESSED_DIR, "ownership_history.json");
+  if (fs.existsSync(outPath)) {
+    console.log("[cache] ownership_history.json exists, keeping existing file.");
+    return;
+  }
+
+  const parcelNos = [
+    ...new Set(
+      parcels.features
+        .map((f) => String(f.properties.PARCEL_NO ?? "").trim())
+        .filter((pn) => pn.length > 0)
+    ),
+  ].sort();
+
+  console.log(
+    `[fetch] Ownership transfer history for ${parcelNos.length} parcels...`
+  );
+
+  const results: Record<
+    string,
+    Array<{
+      date: string;
+      year: number;
+      owner: string;
+      type: string;
+      amount: number;
+    }>
+  > = {};
+  let cursor = 0;
+  let totalTransfers = 0;
+
+  const worker = async (): Promise<void> => {
+    while (cursor < parcelNos.length) {
+      const pn = parcelNos[cursor++];
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const res = await fetch(DELCO_TRANSFER_REPORT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `p=${encodeURIComponent(pn)}`,
+            signal: AbortSignal.timeout(15000),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const txt = (await res.text()).trim();
+          if (!txt || txt === "No Information Found") break;
+          const parsed = JSON.parse(txt.replace(/[\r\n\t]+/g, " ")) as {
+            transfers?: Array<Record<string, unknown>>;
+          };
+          const rows = Array.isArray(parsed.transfers) ? parsed.transfers : [];
+          const normalized = rows
+            .map((r) => {
+              const dt = parseTransferDate(
+                String(r.orderDate ?? ""),
+                String(r.mtransferDate ?? "")
+              );
+              const owner = decodeDelcoReportField(r.ToDeededOwner)
+                .replace(/[-\s]+$/, "")
+                .trim();
+              if (!dt || !owner) return null;
+              const type = decodeDelcoReportField(r.mtransferTypeCode);
+              const amount =
+                Number(
+                  decodeDelcoReportField(String(r.msalesAmount ?? "0")).replace(
+                    /[^0-9.]/g,
+                    ""
+                  )
+                ) || 0;
+              return { date: dt.iso, year: dt.year, owner, type, amount, _ts: dt.ts };
+            })
+            .filter((x): x is NonNullable<typeof x> => x !== null)
+            .sort((a, b) => a._ts - b._ts)
+            .map(({ _ts: _ignored, ...rest }) => rest);
+
+          if (normalized.length > 0) {
+            results[pn] = normalized;
+            totalTransfers += normalized.length;
+          }
+          break;
+        } catch (err) {
+          if (attempt === 3) {
+            console.warn(`        [warn] ownership transfer fetch failed for ${pn}: ${String(err)}`);
+          } else {
+            await new Promise((r) => setTimeout(r, 400 * attempt));
+          }
+        }
+      }
+    }
+  };
+
+  await Promise.all(Array.from({ length: 6 }, () => worker()));
+
+  // Pre-plat deed history from Delaware County Recorder public archives for the two
+  // pre-1990 residences whose parcel IDs were created/re-platted in 2000-2001:
+  const prePlatRecorderEntries: Record<
+    string,
+    Array<{
+      date: string;
+      year: number;
+      owner: string;
+      type: string;
+      amount: number;
+    }>
+  > = {
+    // 7528 Augusta Woods Ter (built 1985; formerly 7711 Africa Rd, parent parcel 317-332-01-013-000)
+    "31733203008000": [
+      {
+        date: "1984-04-16",
+        year: 1984.28962,
+        owner: "BLOCK FRANCIS E & SUZANNE W",
+        type: "Recorder Deed (DB 460/527)",
+        amount: 0,
+      },
+      {
+        date: "1997-05-28",
+        year: 1997.40274,
+        owner: "BLOCK SUZANNE W",
+        type: "Recorder Quit-Claim (DB 623/705)",
+        amount: 0,
+      },
+      {
+        date: "1999-09-14",
+        year: 1999.70137,
+        owner: "EDGEMONT DEVELOPMENT COMPANY LTD",
+        type: "Recorder Deed (OR 1/345)",
+        amount: 625000,
+      },
+      {
+        date: "2000-04-12",
+        year: 2000.27869,
+        owner: "AUGUSTA LAND CORPORATION",
+        type: "Recorder Deed (OR 28/1929)",
+        amount: 639600,
+      },
+      {
+        date: "2000-05-31",
+        year: 2000.41257,
+        owner: "DIAMONDBACK HOMES INC",
+        type: "Recorder Deed (OR 35/19)",
+        amount: 0,
+      },
+      {
+        date: "2000-08-29",
+        year: 2000.65847,
+        owner: "AUGUSTA LAND CORPORATION",
+        type: "Recorder Deed (OR 47/1187)",
+        amount: 0,
+      },
+    ],
+    // 4914 Augusta Woods Ct (built 1988; 5.001-acre tract from Giuseppe A. Pingue)
+    "31733201014001": [
+      {
+        date: "1986-09-05",
+        year: 1986.67671,
+        owner: "PINGUE GIUSEPPE A",
+        type: "Recorder Deed (DB 481/213)",
+        amount: 0,
+      },
+    ],
+  };
+
+  for (const [pn, extra] of Object.entries(prePlatRecorderEntries)) {
+    const existing = results[pn] ?? [];
+    results[pn] = [...extra, ...existing].sort((a, b) => a.year - b.year);
+    totalTransfers += extra.length;
+  }
+
+  fs.writeFileSync(
+    outPath,
+    JSON.stringify(
+      {
+        source:
+          "Delaware County, Ohio Auditor (transfer.asp) + Delaware County Recorder (pre-plat deeds)",
+        generatedAt: new Date().toISOString(),
+        parcelCount: Object.keys(results).length,
+        transferCount: totalTransfers,
+        parcels: results,
+      },
+      null,
+      2
+    )
+  );
+  console.log(
+    `        wrote ownership_history.json (${Object.keys(results).length} parcels, ${totalTransfers} transfers).`
+  );
+}
+
 async function main(): Promise<void> {
   fs.mkdirSync(RAW_DIR, { recursive: true });
   fs.mkdirSync(PROCESSED_DIR, { recursive: true });
@@ -944,6 +1189,7 @@ async function main(): Promise<void> {
   );
 
   // 4. Write local manifest, PDAL pipeline, and GDAL heightmap helper script
+  await fetchOwnershipHistory(parcelsRaw);
   const manifest = buildLocalManifest(projected, demStats);
   fs.writeFileSync(
     path.join(PROCESSED_DIR, "subdivision-manifest.json"),
