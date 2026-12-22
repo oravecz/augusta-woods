@@ -12,10 +12,10 @@ import type { ActiveBuildSummary } from "./scene/gisLayers";
 import {
   formatTimelineDate,
   snapYearToTimelineStep,
-  stepIndexToProgress,
+  TIMELINE_END_YEAR,
   TOTAL_TIMELINE_STEPS,
   yearToProgress,
-  yearToStepIndex,
+  yearToStepIndexFloat,
   type ConstructionStageSummary,
   type TimelineSegment,
 } from "./scene/timeline";
@@ -136,9 +136,10 @@ const inspBasement = document.getElementById("insp-basement")!;
 
 let totalAwHomes = 44;
 let userScrubbing = false;
-let syncingScroll = false;
+/** Where code last put the scrollbar, so its own scroll events are not taken for user input */
+let syncedScrollY = NaN;
 let activeEraIndex = -1;
-let playIntervalId: number | null = null;
+let isPlaying = false;
 let focus7504Active = false;
 let currentTimelineYear = 1990;
 let hoveredBuilding: JoinedBuilding | null = null;
@@ -233,7 +234,7 @@ async function bootstrap(): Promise<void> {
   track.style.height = `calc(100vh + ${TOTAL_TIMELINE_STEPS * PIXELS_PER_SCROLL_STEP}px)`;
   yearSlider.min = "0";
   yearSlider.max = String(TOTAL_TIMELINE_STEPS);
-  yearSlider.step = "1";
+  yearSlider.step = "any";
   yearSlider.value = "0";
 
   const app = new AugustaWoodsApp(
@@ -265,7 +266,11 @@ async function bootstrap(): Promise<void> {
         stepNextBtn.textContent = `+${segment.shortStepLabel} ▶`;
         hudHomes.textContent = `${builtCount} / ${totalAwHomes}`;
         if (!userScrubbing) {
-          yearSlider.value = String(yearToStepIndex(year));
+          yearSlider.value = String(yearToStepIndexFloat(year));
+        }
+        if (isPlaying) {
+          syncScrollToProgress(yearToProgress(app.getTargetYear()));
+          if (app.getTargetYear() >= TIMELINE_END_YEAR) stopPlayback();
         }
         const inPilotWindow = year >= 2005.1 && year <= 2006.3;
         if (focus7504Active && !inPilotWindow) {
@@ -309,45 +314,38 @@ async function bootstrap(): Promise<void> {
     const targetScrollY = Math.round(
       Math.max(0, Math.min(1, progress01)) * maxScroll
     );
-    syncingScroll = true;
+    syncedScrollY = targetScrollY;
     window.scrollTo({ top: targetScrollY, behavior: "instant" as ScrollBehavior });
-    requestAnimationFrame(() => {
-      syncingScroll = false;
-    });
   };
 
   const setTimelineYear = (year: number, immediate = false): void => {
     const snapped = snapYearToTimelineStep(year);
     app.setYear(snapped, immediate);
-    yearSlider.value = String(yearToStepIndex(snapped));
     syncScrollToProgress(yearToProgress(snapped));
   };
 
   const stopPlayback = (): void => {
-    if (playIntervalId !== null) {
-      window.clearInterval(playIntervalId);
-      playIntervalId = null;
-    }
+    isPlaying = false;
+    app.setPlaying(false);
     stepPlayBtn.classList.remove("is-playing");
     stepPlayBtn.textContent = "Play";
   };
 
   const togglePlayback = (): void => {
-    if (playIntervalId !== null) {
+    if (isPlaying) {
       stopPlayback();
       return;
     }
+    if (app.getTargetYear() >= TIMELINE_END_YEAR) return;
+    isPlaying = true;
+    app.setPlaying(true);
     stepPlayBtn.classList.add("is-playing");
     stepPlayBtn.textContent = "Pause";
-    // Advance 1 staggered step every 1.05s (~6 mos in quiet eras, 2 wks during house builds)
-    playIntervalId = window.setInterval(() => {
-      const { stepIndex } = app.stepTimeline(1);
-      yearSlider.value = String(stepIndex);
-      syncScrollToProgress(stepIndexToProgress(stepIndex));
-      if (stepIndex >= TOTAL_TIMELINE_STEPS) {
-        stopPlayback();
-      }
-    }, 1050);
+  };
+
+  const stepBy = (delta: number): void => {
+    stopPlayback();
+    syncScrollToProgress(yearToProgress(app.stepTimeline(delta).year));
   };
 
   ScrollTrigger.create({
@@ -356,13 +354,25 @@ async function bootstrap(): Promise<void> {
     end: "bottom bottom",
     scrub: false,
     onUpdate: (self) => {
-      if (!userScrubbing && !syncingScroll) {
-        if (playIntervalId !== null) stopPlayback();
+      if (!userScrubbing && !(Math.abs(self.scroll() - syncedScrollY) < 2)) {
+        syncedScrollY = NaN;
+        if (isPlaying) stopPlayback();
         app.setTimelineProgress(self.progress);
       }
     },
   });
   ScrollTrigger.refresh();
+  // Playback moves the scrollbar every frame, so catch the user's own scroll at its source
+  for (const type of ["wheel", "touchmove"]) {
+    window.addEventListener(
+      type,
+      () => {
+        // In Free Orbit these gestures move the camera, not the timeline
+        if (isPlaying && !document.body.classList.contains("is-orbit-mode")) stopPlayback();
+      },
+      { passive: true }
+    );
+  }
 
   yearSlider.addEventListener("pointerdown", () => {
     userScrubbing = true;
@@ -370,49 +380,38 @@ async function bootstrap(): Promise<void> {
   });
   yearSlider.addEventListener("input", () => {
     userScrubbing = true;
-    const step = Number(yearSlider.value);
-    app.setTimelineStep(step, false);
-    syncScrollToProgress(stepIndexToProgress(step));
+    const year = app.setTimelineStep(Number(yearSlider.value), true);
+    syncScrollToProgress(yearToProgress(year));
   });
-  yearSlider.addEventListener("change", () => {
-    userScrubbing = false;
-  });
+  for (const type of ["change", "pointerup", "pointercancel"]) {
+    yearSlider.addEventListener(type, () => {
+      userScrubbing = false;
+    });
+  }
 
   stepPrevBtn.addEventListener("click", () => {
-    stopPlayback();
-    const { stepIndex } = app.stepTimeline(-1);
-    yearSlider.value = String(stepIndex);
-    syncScrollToProgress(stepIndexToProgress(stepIndex));
+    stepBy(-1);
   });
 
   stepNextBtn.addEventListener("click", () => {
-    stopPlayback();
-    const { stepIndex } = app.stepTimeline(1);
-    yearSlider.value = String(stepIndex);
-    syncScrollToProgress(stepIndexToProgress(stepIndex));
+    stepBy(1);
   });
 
   stepPlayBtn.addEventListener("click", togglePlayback);
 
   window.addEventListener("keydown", (event) => {
     if (
-      event.target instanceof HTMLInputElement ||
+      (event.target instanceof HTMLInputElement && event.target !== yearSlider) ||
       event.target instanceof HTMLTextAreaElement
     ) {
       return;
     }
     if (event.key === "ArrowRight" || event.key === "]") {
       event.preventDefault();
-      stopPlayback();
-      const { stepIndex } = app.stepTimeline(1);
-      yearSlider.value = String(stepIndex);
-      syncScrollToProgress(stepIndexToProgress(stepIndex));
+      stepBy(1);
     } else if (event.key === "ArrowLeft" || event.key === "[") {
       event.preventDefault();
-      stopPlayback();
-      const { stepIndex } = app.stepTimeline(-1);
-      yearSlider.value = String(stepIndex);
-      syncScrollToProgress(stepIndexToProgress(stepIndex));
+      stepBy(-1);
     } else if (event.key === " ") {
       event.preventDefault();
       togglePlayback();

@@ -1,6 +1,8 @@
 export const TIMELINE_START_YEAR = 1990;
 export const TIMELINE_END_YEAR = 2026;
 export const BIWEEKS_PER_YEAR = 26;
+/** Playback pace: one scroll step (2 weeks or ~6 months) per this many seconds */
+export const PLAYBACK_SECONDS_PER_STEP = 0.525;
 export const TWO_WEEKS_YEARS = 1 / BIWEEKS_PER_YEAR; // ~14.05 days (exact 26 steps/year)
 export const DEFAULT_BUILD_DURATION_YEARS = 0.75; // 9 months = 39 weeks = 19.5 two-week steps
 
@@ -187,17 +189,8 @@ export function snapYearToTimelineStep(year: number): number {
   return stepIndexToYear(yearToStepIndex(year));
 }
 
-export function progressToStepIndex(progress01: number): number {
-  const clamped = Math.max(0, Math.min(1, progress01));
-  return clampStepIndex(clamped * TOTAL_TIMELINE_STEPS);
-}
-
 export function progressToStaggeredYear(progress01: number): number {
-  return stepIndexToYear(progressToStepIndex(progress01));
-}
-
-export function stepIndexToProgress(stepIndex: number): number {
-  return clampStepIndex(stepIndex) / Math.max(1, TOTAL_TIMELINE_STEPS);
+  return stepIndexToYear(progress01 * TOTAL_TIMELINE_STEPS);
 }
 
 export function yearToProgress(year: number): number {
