@@ -964,32 +964,32 @@ export async function loadSpatialDataset(
     elevations,
     ownershipFile,
   ] = await Promise.all([
-    fetch("/data/subdivision-manifest.json").then(
+    fetch("./data/subdivision-manifest.json").then(
       (r) => r.json() as Promise<SubdivisionManifest>
     ),
-    fetch("/data/dem_heightmap_f32.bin").then((r) => r.arrayBuffer()),
-    fetch("/data/canopy.json").then((r) => {
+    fetch("./data/dem_heightmap_f32.bin").then((r) => r.arrayBuffer()),
+    fetch("./data/canopy.json").then((r) => {
       if (!r.ok) throw new Error(`Unable to load canopy estimates (HTTP ${r.status})`);
       return r.json() as Promise<SpatialDataset["canopy"]>;
     }),
-    fetch("/data/subdivisions_meters.geojson").then(
+    fetch("./data/subdivisions_meters.geojson").then(
       (r) =>
         r.json() as Promise<GeoJsonFeatureCollection<Record<string, unknown>>>
     ),
-    fetch("/data/parcels_meters.geojson").then(
+    fetch("./data/parcels_meters.geojson").then(
       (r) => r.json() as Promise<GeoJsonFeatureCollection<ParcelProperties>>
     ),
-    fetch("/data/addresses_meters.geojson").then(
+    fetch("./data/addresses_meters.geojson").then(
       (r) => r.json() as Promise<GeoJsonFeatureCollection<AddressProperties>>
     ),
-    fetch("/data/streets_meters.geojson").then(
+    fetch("./data/streets_meters.geojson").then(
       (r) => r.json() as Promise<GeoJsonFeatureCollection<StreetProperties>>
     ),
-    fetch("/data/buildings_meters.geojson").then(
+    fetch("./data/buildings_meters.geojson").then(
       (r) => r.json() as Promise<GeoJsonFeatureCollection<BuildingProperties>>
     ),
     loadElevationsManifest(),
-    fetch("/data/ownership_history.json")
+    fetch("./data/ownership_history.json")
       .then((r) => (r.ok ? (r.json() as Promise<OwnershipHistoryFile>) : null))
       .catch(() => null),
   ]);
