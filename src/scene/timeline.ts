@@ -1,4 +1,4 @@
-export const TIMELINE_START_YEAR = 1990;
+export const TIMELINE_START_YEAR = 1984;
 export const TIMELINE_END_YEAR = 2026;
 export const BIWEEKS_PER_YEAR = 26;
 /** Playback pace: one scroll step (2 weeks or ~6 months) per this many seconds */
@@ -38,7 +38,7 @@ interface RawTimelineSegment {
 
 /**
  * Staggered scroll-to-time schedule calibrated to actual Augusta Woods build history:
- * - Quiet multi-year stretches (1990–1999, 2006–2014, 2015–2026) cruise at ~6 months/step
+ * - Quiet multi-year stretches (1984–1999, 2006–2014, 2015–2026) cruise at ~6 months/step
  * - Active home construction periods (1999.25–2006.17 main buildout & 2014.15–2015.15 final infill)
  *   slow to exact 2 weeks/step (1/26 year) so every 9-month home build unfolds across ~19.5 steps.
  */
@@ -56,7 +56,7 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     label: "Pre-Development Woods",
     startYear: TIMELINE_START_YEAR,
     endYear: MAIN_BUILDOUT_START,
-    steps: 18, // ~6.2 months per scroll step
+    steps: 30, // ~6.1 months per scroll step
     isBuildPeriod: false,
     cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
@@ -113,7 +113,7 @@ export const TIMELINE_SEGMENTS: readonly TimelineSegment[] = RAW_SEGMENTS.map(
   }
 );
 
-export const TOTAL_TIMELINE_STEPS = accumStep; // 262 staggered scroll positions
+export const TOTAL_TIMELINE_STEPS = accumStep; // 274 staggered scroll positions
 
 const MONTH_ABBR = [
   "Jan",

@@ -1,4 +1,5 @@
 import type { JoinedBuilding, OwnershipTransfer } from "../types/spatial";
+import { SCHOTTENSTEIN_BOUGHT } from "../scene/landOwners";
 
 const MONTH_ABBR = [
   "Jan",
@@ -224,4 +225,36 @@ export function formatLotAcreage(
     return `${formatted} ac`;
   }
   return `${lotAcres.toFixed(2)} ac`;
+}
+
+/**
+ * Tract sizes before platting, by parcel; the Auditor's parcel data only has today's lots.
+ */
+const PRE_PLAT_ACRES: Record<string, Array<{ until: number; acres: number }>> = {
+  // 7528, Blocks: 49.9 ac bought in 1984 (DB 460/527) less the Pingue tract; 24.90 on the 1981 tax map.
+  // The east end went to M/I Schottenstein Homes for Highland Lakes; see SCHOTTENSTEIN_BOUGHT for its date.
+  "31733203008000": [
+    { until: SCHOTTENSTEIN_BOUGHT, acres: 24.9 },
+    { until: 2001.65479, acres: 15.184 },
+  ],
+  // 4914, Pingues: 24.952 ac until 19.973 ac was sold in 1996 (DB 605/124), then the 5.001 ac kept
+  "31733201014001": [
+    { until: 1996.39344, acres: 24.952 },
+    { until: 2000.27869, acres: 5.001 },
+  ],
+};
+
+/**
+ * Format the acreage that went with a home at the active timeline date.
+ */
+export function formatLotAcreageForDate(
+  building: JoinedBuilding,
+  timelineYear: number
+): string {
+  const tract = PRE_PLAT_ACRES[building.parcelNo]?.find(
+    (t) => timelineYear < t.until
+  );
+  return tract
+    ? formatLotAcreage(tract.acres, "deeded")
+    : formatLotAcreage(building.lotAcres, building.lotAcresSource);
 }

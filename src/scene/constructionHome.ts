@@ -11,6 +11,7 @@ import {
   type FacadeHeights,
   type HomeStyleProfile,
 } from "./homeCatalog";
+import { standing01 } from "./preDevelopment";
 import type { LotExcavationState } from "./terrain";
 import {
   DEFAULT_BUILD_DURATION_YEARS,
@@ -1282,14 +1283,17 @@ export function createNeighborhoodHomeRig(
   ): NeighborhoodHomeUpdateResult => {
     applyHighlight();
 
-    // Legacy pre-1990 home (7528) stands complete throughout the entire timeline
+    // Legacy pre-1990 home (7528) rises plainly in the half year before it is built, with no build stages
     if (isLegacyPre1990) {
-      root.visible = true;
+      const isBuilt = year >= building.yearBuilt;
+      const risen = standing01(year, building.yearBuilt, null);
+      root.visible = risen > 0.01;
+      root.scale.y = Math.max(0.01, risen);
       finishedRoofGroup.visible = true;
       finishedExteriorGroup.visible = true;
       if (roofBadgeMesh) roofBadgeMesh.visible = showRoofNumbers;
       return {
-        isBuilt: true,
+        isBuilt,
         excavation: {
           id: building.id,
           pitRingWorldXZ,
@@ -1299,10 +1303,10 @@ export function createNeighborhoodHomeRig(
         },
         stage: {
           active: false,
-          completed: true,
-          progress: 1,
-          stageIndex: 4,
-          stageLabel: "Completed Residence",
+          completed: isBuilt,
+          progress: isBuilt ? 1 : 0,
+          stageIndex: isBuilt ? 4 : 0,
+          stageLabel: isBuilt ? "Completed Residence" : "Unbuilt Lot",
         },
         address: building.address,
       };

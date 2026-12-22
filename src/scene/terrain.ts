@@ -22,6 +22,8 @@ import {
 } from "three/tsl";
 import { ELEVATION_EXAGGERATION } from "../data/spatialLoader";
 import type { SpatialDataset } from "../types/spatial";
+import { createPondWater, groundBefore, groundToday, pondReshaped01 } from "./pond";
+import { TIMELINE_START_YEAR } from "./timeline";
 
 export interface LotExcavationState {
   id: number;
@@ -219,13 +221,29 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
   geometry.rotateX(-Math.PI / 2);
 
   const posAttr = geometry.attributes.position as THREE.BufferAttribute;
+  // Ground around the pond, which changes height when the pond is reshaped
+  const pondGround: Array<{ i: number; before: number; today: number }> = [];
   for (let i = 0; i < posAttr.count; i++) {
     const x = posAttr.getX(i);
     const z = posAttr.getZ(i);
-    posAttr.setY(i, dem.sampleRelativeY(x, z));
+    const today = groundToday(dem, x, z);
+    const before = groundBefore(dem, x, z);
+    posAttr.setY(i, today);
+    if (Math.abs(today - before) > 0.01) pondGround.push({ i, before, today });
   }
   posAttr.needsUpdate = true;
   geometry.computeVertexNormals();
+
+  let lastReshaped = 1;
+  const reshapePond = (reshaped: number): void => {
+    if (reshaped === lastReshaped) return;
+    lastReshaped = reshaped;
+    for (const { i, before, today } of pondGround) {
+      posAttr.setY(i, before + (today - before) * reshaped);
+    }
+    posAttr.needsUpdate = true;
+    geometry.computeVertexNormals();
+  };
 
   // Upload RGBA clearing/subdivision/road mask texture
   const maskTexture = new THREE.DataTexture(
@@ -258,7 +276,7 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
   zoneTexture.needsUpdate = true;
 
   // TSL uniforms
-  const uYear = uniform(1990.0);
+  const uYear = uniform(TIMELINE_START_YEAR);
   const uContoursOpacity = uniform(0.55);
   const uZonesOpacity = uniform(0.54);
   const uStreetsOpacity = uniform(1.0);
@@ -305,7 +323,7 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
   const contourMinorColor = color(0xd8e8d6);
   const contourMajorColor = color(0xf3c677);
 
-  // Base 1990 pre-development surface (ravine -> upland -> meadow)
+  // Base pre-development surface (ravine -> upland -> meadow)
   const baseElevationTint = mix(ravineForest, uplandWoods, smoothstep(float(0.12), float(0.62), normHeight));
   const preDevColor = mix(baseElevationTint, meadowGrass, smoothstep(float(0.52), float(0.88), normHeight).mul(0.55));
   const slopeShadedPreDev = mix(preDevColor, ravineForest.mul(0.72), smoothstep(float(0.06), float(0.24), slope));
@@ -317,14 +335,15 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
     contextMask.mul(ctxDevelop).mul(0.45)
   );
 
-  // Color-coded surrounding topological development areas & Africa Rd corridor
+  // Color-coded landowners & development areas; Augusta Woods keeps its tint until it is cleared
+  const subRoadActive = max(phase1Mask.mul(p1Clear), phase2Mask.mul(p2Clear));
   const topoZoneTint = zoneSample.rgb.mul(hillshade).mul(
     mix(float(1.0), float(0.75), smoothstep(float(0.08), float(0.28), slope))
   );
   const withDevZones = mix(
     withContext,
     topoZoneTint,
-    zoneSample.a.mul(uZonesOpacity)
+    zoneSample.a.mul(float(1.0).sub(subRoadActive)).mul(uZonesOpacity)
   );
 
   // Phase 1 clearing -> clay grading -> established turf (hero Augusta Woods)
@@ -378,13 +397,12 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
   const pavedRoadWithCurb = mix(pavedRoad, color(0x363b40), curbEdge.mul(0.45));
 
   const insideAwMask = clamp(phase1Mask.add(phase2Mask), 0.0, 1.0);
-  const subRoadActive = max(phase1Mask.mul(p1Clear), phase2Mask.mul(p2Clear));
   const roadActive = clamp(
     subRoadActive.add(float(1.0).sub(insideAwMask)),
     0.0,
     1.0
-  );
-  // Pre-existing roads (Africa Rd, surrounding streets) are black asphalt from 1990;
+  ).mul(float(1.0).sub(smoothstep(float(0.5), float(1.0), zoneSample.a).mul(float(1.0).sub(insideAwMask))));
+  // Neighbors' streets stay under their earlier owner's tint until platted, then open as black asphalt;
   // new Augusta Woods roads & cul-de-sacs grade from gravel -> black asphalt in 2000-2001.
   const subRoadPave = smoothstep(float(2000.2), float(2001.6), uYear);
   const roadPaveFactor = mix(float(1.0), subRoadPave, insideAwMask);
@@ -438,11 +456,14 @@ export function createTerrainRig(dataset: SpatialDataset): TerrainRig {
   group.name = "terrain-group";
   group.add(terrainMesh);
   group.add(skirt);
+  group.add(createPondWater(dem));
 
   return {
     group,
     updateYear: (year: number) => {
       uYear.value = year;
+      if (mask.paintOwners(year)) zoneTexture.needsUpdate = true;
+      reshapePond(pondReshaped01(year));
     },
     setContoursVisible: (visible: boolean) => {
       uContoursOpacity.value = visible ? 0.55 : 0.0;

@@ -1,6 +1,6 @@
 # AGENTS.md — Augusta Woods 3D Scrollytelling Guide
 
-This repository reconstructs the **1990–2026** development of the **Augusta Woods** subdivision (Genoa Township, Delaware County, Ohio) as a Three.js WebGPU (with WebGL2 fallback) interactive 3D scrollytelling experience built from real GIS vector layers, USGS 3DEP DEM elevation data, and property elevation imagery.
+This repository reconstructs the **1984–2026** development of the **Augusta Woods** subdivision (Genoa Township, Delaware County, Ohio) as a Three.js WebGPU (with WebGL2 fallback) interactive 3D scrollytelling experience built from real GIS vector layers, USGS 3DEP DEM elevation data, and property elevation imagery.
 
 ---
 
@@ -8,6 +8,7 @@ This repository reconstructs the **1990–2026** development of the **Augusta Wo
 
 - **Origin:** Centered at `-82.9370000, 40.1503740` (WGS84), converted to local right-handed meters (`1,057m × 419m`).
 - **Axes:** `+X` = East, `+Y` = Elevation (`ELEVATION_EXAGGERATION = 1.35`), `-Z` = North, `+Z` = South.
+- **Ground raster extent:** `dem_heightmap_f32.bin` covers about 545 m north to south, more than the 419 m scene. Read heights only through `createDemSampler` (`src/data/spatialLoader.ts`), which accounts for it.
 - **Data Serving:** Vite middleware (`vite.config.ts`) serves `/data/*` from `data/processed/` and `/elevations/*` (plus dynamically generated `/elevations/manifest.json`) from `elevations/`, copying both into `dist/` during production builds.
 
 ---
@@ -70,8 +71,8 @@ Every home enrolled in the detailed construction routine must follow this **9-mo
 
 ## Timeline & Scroll Cadence Standard
 
-- **Staggered Multi-Rate Scroll Strategy (`src/scene/timeline.ts`):** Because multi-year stretches have little or no residential construction, scroll speed adapts automatically to real subdivision activity across **262 total scroll positions** (`100px` per step):
-  - `1990.00 → 1999.25` (Pre-development woods): **~6 months / step** (`18` steps)
+- **Staggered Multi-Rate Scroll Strategy (`src/scene/timeline.ts`):** Because multi-year stretches have little or no residential construction, scroll speed adapts automatically to real subdivision activity across **274 total scroll positions** (`100px` per step):
+  - `1984.00 → 1999.25` (Two tracts: Wagner and Rumbaugh, then Block and Pingue): **~6 months / step** (`30` steps)
   - `1999.25 → 2006.17` (Phase 1 & 2 active home buildout — 41 homes including 7504): **exact 2 weeks / step** (`1 / 26` year, `180` steps — ~19.5 steps per 9-month home build)
   - `2006.17 → 2014.15` (Quiet post-buildout maturation): **~6 months / step** (`16` steps)
   - `2014.15 → 2015.15` (Final lot infill build — 7572 Augusta Woods Ter): **exact 2 weeks / step** (`1 / 26` year, `26` steps)
@@ -81,7 +82,7 @@ Every home enrolled in the detailed construction routine must follow this **9-mo
 - **UI Controls:** Timeline slider (`#year-slider`), dynamic step buttons (`◀ -6m` / `+6m ▶` in quiet eras, `◀ -2w` / `+2w ▶` during build periods), `Play/Pause` (`Space`), and `ArrowLeft`/`ArrowRight` keys stay synchronized with the scroll track and display the active cadence (`2 wks/step · Home Build` vs `~6 mos/step · Quiet Era`) alongside month/week (`Apr 2005 · Wk 14`).
 
 ### Continuous Drone Camera Choreography (`src/scene/cameraPath.ts`)
-- **Never stop or dwell statically in one spot.** Camera motion across `1990–2026` uses a **C¹-continuous non-uniform cubic Hermite spline** parameterized over the staggered scroll progress (`yearToProgress(displayYear)`), evaluated every frame with critically damped smoothing and a subtle organic aerial drift.
+- **Never stop or dwell statically in one spot.** Camera motion across `1984–2026` uses a **C¹-continuous non-uniform cubic Hermite spline** parameterized over the staggered scroll progress (`yearToProgress(displayYear)`), evaluated every frame with critically damped smoothing and a subtle organic aerial drift.
 - **Highlight active changes:** Waypoints flow chronologically to where construction actually occurs — sweeping from the wooded overview into Frasier Rd (2000–2001 Phase 1 boom) → Augusta Woods Ct & Terrace (2002–2004 Phase 2) → diving along Augusta Woods Ter into a continuous ~150° close-up orbit around **7504 Augusta Woods Ter** (`2005.25 → 2006.05`) → pulling back over the established subdivision → sweeping around **7572 Augusta Woods Ter** (2014–2015 final infill) → rising into a wide present-day panorama (2026).
 - **Terrain clearance:** Every camera spline evaluation enforces minimum clearance above the USGS 3DEP terrain surface so dives and orbits never clip the ground.
 
@@ -93,9 +94,35 @@ Every home enrolled in the detailed construction routine must follow this **9-mo
   - **7504 Augusta Woods Ter** uses the bespoke hero routine (`src/scene/construction7504.ts`) with custom portico, wrought-iron balcony, and arched front dormer; its walls use the shared elevation wrap.
   - **All 21 other primary platted homes on Augusta Woods Ct & Augusta Woods Ter** (`4802`, `4832`, `4858`, `4863`, `4882`, `4889`, `4900`, `4907`, `4918`, `7475`, `7479`, `7482`, `7483`, `7528`, `7553`, `7560`, `7566`, `7572`, `7582`, `7601`, `7604`) use the generalized flush polygon builder (`src/scene/constructionHome.ts`) paired with their verified architectural style & elevation-photo profiles (`src/scene/homeCatalog.ts`, calibrated from `/elevations/` and Google Earth).
   - **Excluded legacy parcel:** `4914 Augusta Woods Ct` (1988, outside the platted subdivision) renders as a standard non-textured property like Frasier Rd homes (`findHomeStyleProfile` returns `null`).
-  - Legacy pre-1990 home `7528 Augusta Woods Ter` (built 1985) renders complete from 1990 onward; the 21 homes built from 2000–2015 stagger naturally within their Auditor `YRBUILT` years and share a pooled construction vehicle fleet (`src/scene/constructionFleet.ts`, driving along real GIS street polylines via `buildLotAccessPlan`) and a unified multi-lot dynamic terrain excavation cutout layer (`src/scene/terrain.ts`).
+  - Legacy pre-1990 home `7528 Augusta Woods Ter` (built 1985) rises plainly in the half year before its `YRBUILT`, with no build stages, because it predates the roads the trucks use; the 21 homes built from 2000–2015 stagger naturally within their Auditor `YRBUILT` years and share a pooled construction vehicle fleet (`src/scene/constructionFleet.ts`, driving along real GIS street polylines via `buildLotAccessPlan`) and a unified multi-lot dynamic terrain excavation cutout layer (`src/scene/terrain.ts`).
   - Elevation filter: `PILOT_ELEVATION_STREET_NUMBERS = null` in `src/data/elevationsLoader.ts` (still guarding Frasier Rd duplicate street numbers `7566` and `7582`).
 - **Expanding to Frasier Rd:** Add Frasier Rd elevation photos (`<street num>_<directional>.jpg` with parcel disambiguation) and style profiles to `homeCatalog.ts`, and extend `buildLotAccessPlan` (`src/scene/constructionVehicles.ts`) to route trucks along Frasier Rd.
+
+---
+
+## Pre-Development Landscape (1984–2001)
+
+- **Two tracts:** the timeline opens in January 1984 with the two properties on the county's **1981 tax map** (Forrest Wagner 24.90 ac north, James A. Rumbaugh 25.00 ac south). Each is tinted in the color of the phase it became, and the tint fades as that phase is cleared. `FARM_LABELS` in `src/scene/preDevelopment.ts` names the owner at each date.
+- **Not farmed:** neither tract was actively farmed in this period (per the owner of this project; a 1980s aerial shows woods). Keep the trees, do not open up fields, and call them "land", not "farms", on screen.
+- **Pond by Africa Rd** (`src/scene/pond.ts`): two outlines traced from county aerials. The wide 1980s pond, still there in 1997, shows from 1984; today's narrower, longer one, first seen in 2002, replaces it while Augusta Woods Ter is graded (`2001.05 → 2001.6`, inferred). Each is about 0.84 acres. The bank slope is a guess. Self-check: `bun scripts/check-pond.ts`.
+- **Neighbors' earlier owners** (`src/scene/landOwners.ts`): `HOLDINGS` gives each owner's name, color, dates and land; `ZONE_SINCE` gives the date each of today's neighbors begins. Before that date the neighbor's name, lot lines, streets and legend entry stay hidden and its woods stand. Owners come from the county's 1981 and 1993 tax maps, dates from Auditor transfers and plats. Do not show a present-day name before its date. `OPEN_FIELDS` keeps trees off the fields the 1997 aerial shows on the Henderson and Westervelt land. Self-check: `bun scripts/check-land-owners.ts`.
+- **Northern tract's east end** (`BLOCK_EAST_END`, 10 acres) went to M/I Schottenstein Homes for Highland Lakes. The date (`SCHOTTENSTEIN_BOUGHT = 1988.8`) is estimated from deed-book numbers; replace it if the deeds (Books 506/34 and 507/284) turn up.
+- **Africa Rd edge:** the Augusta Woods plat runs to the middle of the road. `trimToRoadside` ends it at the roadside, in line with Augusta Woods 2 and the land to the south.
+- **Nothing is built in January 1984.** The USGS Galena map revised from 1980 photos (source URL in `preDevelopment.ts`) shows no lane, barns or houses at these sites. Each driveway arrives with its house; the barns' arrival with the 1985 house is a guess. The same map marks one building on the northern tract by Africa Rd, near scene `(-271, -57)`, which the scene does not have.
+- `src/scene/preDevelopment.ts` holds the driveways and barns that predate the subdivision, traced from the Delaware County Auditor **1997 aerial** (source URL in the file). Trace from a dated aerial; do not invent routes.
+- **Blocks' lane** (Africa Rd → 7528 → two barns): the barns come down before 7482 breaks ground on barn 1's site (`2001.09`); the lane fades as Augusta Woods Ter is graded. Its second Africa Rd entrance fades out `1990 → 1998`: worn in an aerial from 1988 or later, nearly gone in the 1997 one.
+- **Pingue driveway** (Africa Rd → 4914): the straight section fades as Augusta Woods Ct is graded; the wooded loop stays to 2026 as 4914's driveway.
+- **Acreage:** the hover card shows the tract each family owned at that date (`PRE_PLAT_ACRES` in `src/data/propertyOwnership.ts`), not today's lot. Self-check: `bun scripts/check-lot-acreage.ts`.
+- Barn footprints are measured. Their heights and wall color are guesses.
+- Self-check: `bun scripts/check-pre-development.ts`.
+
+---
+
+## Narrative Cards
+
+- The narrative card (`ERA_CHAPTERS` in `src/main.ts`) describes only key events in the history of Augusta Woods and its two homeowners' associations. No app tips, technical notes or home descriptions.
+- Take every date from a deed, plat, county minutes or state filing. Say "most likely" where the date is inferred, as with land clearing.
+- "First new home" excludes Frasier Rd. Leave out the Shaver lot purchases and the $1M sales.
 
 ---
 

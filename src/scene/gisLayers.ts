@@ -1,5 +1,6 @@
 import * as THREE from "three/webgpu";
 import { getElevationsForBuilding } from "../data/elevationsLoader";
+import { classifyParcelZone } from "../data/spatialLoader";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
   createPilotConstruction7504,
@@ -11,9 +12,19 @@ import {
   type NeighborhoodHomeRig,
 } from "./constructionHome";
 import { findHomeStyleProfile } from "./homeCatalog";
+import { ZONE_SINCE } from "./landOwners";
+import {
+  OLD_BARNS,
+  OLD_DRIVES,
+  createOldBarn,
+  standing01,
+  type OldDrive,
+} from "./preDevelopment";
+import { groundBefore } from "./pond";
 import type { LotExcavationState } from "./terrain";
 import {
   PILOT_CONSTRUCTION_ADDRESS_MATCH,
+  TIMELINE_START_YEAR,
   type ConstructionStageSummary,
 } from "./timeline";
 
@@ -263,30 +274,36 @@ function buildStreetRibbonGeometry(
       pts.push(last);
     }
 
+    // Neighboring segments share edge points, so bends leave no wedge-shaped gaps
+    const edgeOffsetAt = (i: number): [number, number] => {
+      const [ax, az] = pts[Math.max(0, i - 1)];
+      const [bx, bz] = pts[Math.min(pts.length - 1, i + 1)];
+      const len = Math.hypot(bx - ax, bz - az) || 1;
+      return [(-(bz - az) / len) * halfWidth, ((bx - ax) / len) * halfWidth];
+    };
+
     let accumDist = 0;
     for (let i = 0; i < pts.length - 1; i++) {
       const [x0, z0] = pts[i];
       const [x1, z1] = pts[i + 1];
-      const dx = x1 - x0;
-      const dz = z1 - z0;
-      const len = Math.hypot(dx, dz);
+      const len = Math.hypot(x1 - x0, z1 - z0);
       if (len < 0.25 || len > 35) continue;
 
       const v0 = accumDist / repeatLengthMeters;
       accumDist += len;
       const v1 = accumDist / repeatLengthMeters;
 
-      const nx = (-dz / len) * halfWidth;
-      const nz = (dx / len) * halfWidth;
+      const [nx0, nz0] = edgeOffsetAt(i);
+      const [nx1, nz1] = edgeOffsetAt(i + 1);
 
-      const lx0 = x0 + nx;
-      const lz0 = z0 + nz;
-      const rx0 = x0 - nx;
-      const rz0 = z0 - nz;
-      const lx1 = x1 + nx;
-      const lz1 = z1 + nz;
-      const rx1 = x1 - nx;
-      const rz1 = z1 - nz;
+      const lx0 = x0 + nx0;
+      const lz0 = z0 + nz0;
+      const rx0 = x0 - nx0;
+      const rz0 = z0 - nz0;
+      const lx1 = x1 + nx1;
+      const lz1 = z1 + nz1;
+      const rx1 = x1 - nx1;
+      const rz1 = z1 - nz1;
 
       const ly0 = dem.sampleRelativeY(lx0, lz0) + yOffset;
       const ry0 = dem.sampleRelativeY(rx0, rz0) + yOffset;
@@ -295,20 +312,20 @@ function buildStreetRibbonGeometry(
 
       positions.push(
         lx0, ly0, lz0,
+        rx1, ry1, rz1,
         rx0, ry0, rz0,
-        rx1, ry1, rz1,
         lx0, ly0, lz0,
-        rx1, ry1, rz1,
-        lx1, ly1, lz1
+        lx1, ly1, lz1,
+        rx1, ry1, rz1
       );
 
       uvs.push(
         0, v0,
+        1, v1,
         1, v0,
-        1, v1,
         0, v0,
-        1, v1,
-        0, v1
+        0, v1,
+        1, v1
       );
 
       for (let k = 0; k < 6; k++) normals.push(0, 1, 0);
@@ -350,14 +367,18 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
   parcelsGroup.name = "parcels-group";
   const phase1Rings: Array<Array<[number, number]>> = [];
   const phase2Rings: Array<Array<[number, number]>> = [];
-  const contextParcelRings: Array<Array<[number, number]>> = [];
+  // Neighbors' lots, keyed by the year they were laid out
+  const contextParcelRings = new Map<number, Array<Array<[number, number]>>>();
 
   for (const feat of parcels.features) {
     const sub = String(feat.properties.SUB_NAME ?? "").trim().toUpperCase();
     const rings = extractRings(feat.geometry);
     if (sub === "AUGUSTA WOODS") phase1Rings.push(...rings);
     else if (sub.includes("AUGUSTA WOODS 2")) phase2Rings.push(...rings);
-    else contextParcelRings.push(...rings);
+    else {
+      const since = ZONE_SINCE[classifyParcelZone(feat.properties) ?? ""] ?? TIMELINE_START_YEAR;
+      contextParcelRings.set(since, [...(contextParcelRings.get(since) ?? []), ...rings]);
+    }
   }
 
   const phase1ParcelMat = new THREE.LineBasicMaterial({
@@ -384,10 +405,13 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     buildDrapedLineSegments(phase2Rings, dem, 0.22, halfW, halfD),
     phase2ParcelMat
   );
-  const contextParcelsLines = new THREE.LineSegments(
-    buildDrapedLineSegments(contextParcelRings, dem, 0.16, halfW, halfD),
-    contextParcelMat
-  );
+  const contextParcelsLines = [...contextParcelRings].map(([since, rings]) => ({
+    since,
+    lines: new THREE.LineSegments(
+      buildDrapedLineSegments(rings, dem, 0.16, halfW, halfD),
+      contextParcelMat
+    ),
+  }));
 
   // Subdivision perimeter outline
   const subRings = subdivisions.features.flatMap((f) => extractRings(f.geometry));
@@ -403,7 +427,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
   parcelsGroup.add(
     phase1ParcelsLines,
     phase2ParcelsLines,
-    contextParcelsLines,
+    ...contextParcelsLines.map((c) => c.lines),
     subBorderLines
   );
   group.add(parcelsGroup);
@@ -459,12 +483,40 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     streetVisuals.push({
       mesh,
       material: mat,
-      startYear: 1985,
-      paveYear: 1988,
+      // Africa Rd is older than the timeline, so it is never seen being graded or paved
+      startYear: TIMELINE_START_YEAR - 1,
+      paveYear: TIMELINE_START_YEAR - 1,
       isAugustaWoods: false,
       isAfricaRd: true,
     });
   }
+
+  // Driveways from before the subdivision, smoothed through their traced points
+  const oldGround = { ...dem, sampleRelativeY: (x: number, z: number) => groundBefore(dem, x, z) };
+  const oldDriveVisuals = Object.values<OldDrive>(OLD_DRIVES).map((drive) => {
+    const curve = new THREE.CatmullRomCurve3(
+      drive.path.map(([x, z]) => new THREE.Vector3(x, 0, z)),
+      false,
+      "centripetal"
+    );
+    const pts = curve
+      .getSpacedPoints(Math.ceil(curve.getLength() / 2))
+      .map((p): [number, number] => [p.x, p.z]);
+    const material = new THREE.MeshStandardMaterial({
+      color: drive.color,
+      roughness: 0.96,
+      transparent: true,
+      depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(
+      buildStreetRibbonGeometry([pts], oldGround, drive.halfWidth, halfW, halfD, 0.28),
+      material
+    );
+    mesh.receiveShadow = true;
+    mesh.renderOrder = 1;
+    streetsGroup.add(mesh);
+    return { mesh, material, built: drive.built, removed: drive.removed };
+  });
   group.add(streetsGroup);
 
   // 3. Buildings + Roof Street Numbers
@@ -669,11 +721,17 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     });
   }
 
+  const oldBarnVisuals = OLD_BARNS.map((barn) => {
+    const root = createOldBarn(barn, dem);
+    awBuildingsGroup.add(root);
+    return { root, built: barn.built, removed: barn.removed };
+  });
+
   group.add(awBuildingsGroup, contextBuildingsGroup);
 
   let highlightedId: number | null = null;
   let showContext = true;
-  let lastYear = 1990;
+  let lastYear = TIMELINE_START_YEAR;
 
   // Tint multipliers applied over the black asphalt texture:
   // gravel tint during initial grading -> pure white (un-tinted deep black asphalt) once paved
@@ -753,6 +811,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     phase2ParcelMat.opacity = 0.78 * p2Opacity;
     phase2ParcelsLines.visible = p2Opacity > 0.02;
     subBorderLines.visible = p1Opacity > 0.02;
+    for (const c of contextParcelsLines) c.lines.visible = showContext && year >= c.since;
 
     for (const s of streetVisuals) {
       if (!s.isAugustaWoods && !s.isAfricaRd && !showContext) {
@@ -768,6 +827,16 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       s.material.opacity = gradeT;
       const paveT = Math.max(0, Math.min(1, (year - s.paveYear) / 0.55));
       s.material.color.lerpColors(gravelTint, pavedAsphaltTint, paveT);
+    }
+
+    for (const d of oldDriveVisuals) {
+      d.material.opacity = standing01(year, d.built, d.removed);
+      d.mesh.visible = d.material.opacity > 0.01;
+    }
+    for (const b of oldBarnVisuals) {
+      const standing = standing01(year, b.built, b.removed);
+      b.root.visible = standing > 0.01;
+      b.root.scale.y = Math.max(0.01, standing);
     }
 
     let augustaWoodsBuiltCount = 0;
@@ -876,7 +945,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       if (layer === "context") {
         showContext = visible;
         contextBuildingsGroup.visible = visible;
-        contextParcelsLines.visible = visible;
+        for (const c of contextParcelsLines) c.lines.visible = visible && lastYear >= c.since;
       }
       if (layer === "roofNumbers") {
         showRoofNumbers = visible;
