@@ -150,7 +150,7 @@ export function classifyParcelZone(props: ParcelProperties): string | null {
   return null;
 }
 
-function extractOuterRings(
+export function extractOuterRings(
   geometry: { type: string; coordinates: unknown } | null
 ): Array<Array<[number, number]>> {
   if (!geometry || !Array.isArray(geometry.coordinates)) return [];
@@ -203,7 +203,7 @@ function ringCentroid(ring: Array<[number, number]>): [number, number] {
   return [sx / Math.max(1, n), sz / Math.max(1, n)];
 }
 
-function distSqToSegment(
+export function distSqToSegment(
   px: number,
   pz: number,
   ax: number,
@@ -767,7 +767,28 @@ function computeRingsAreaMetersSq(
   return total;
 }
 
-function joinBuildingsWithParcelsAndAddresses(
+/** Share primary house selection between the construction and canopy clearance plans. */
+export function primaryResidenceIds(buildings: JoinedBuilding[]): Set<number> {
+  const primaryCtTerIdByParcel = new Map<string, { id: number; area: number }>();
+  for (const b of buildings) {
+    if (!b.isAugustaWoods) continue;
+    const upper = b.address.toUpperCase();
+    if (!upper.includes("AUGUSTA WOODS CT") && !upper.includes("AUGUSTA WOODS TER")) {
+      continue;
+    }
+    const area = computeRingsAreaMetersSq([b.ring]);
+    const key = b.parcelNo !== "—" ? b.parcelNo : upper;
+    const prev = primaryCtTerIdByParcel.get(key);
+    if (!prev || area > prev.area) {
+      primaryCtTerIdByParcel.set(key, { id: b.id, area });
+    }
+  }
+  return new Set(
+    Array.from(primaryCtTerIdByParcel.values()).map((v) => v.id)
+  );
+}
+
+export function joinBuildingsWithParcelsAndAddresses(
   buildingsFc: GeoJsonFeatureCollection<BuildingProperties>,
   parcelsFc: GeoJsonFeatureCollection<ParcelProperties>,
   addressesFc: GeoJsonFeatureCollection<AddressProperties>,
@@ -934,6 +955,7 @@ export async function loadSpatialDataset(
   const [
     manifest,
     demBuffer,
+    canopy,
     subdivisions,
     parcels,
     addresses,
@@ -946,6 +968,10 @@ export async function loadSpatialDataset(
       (r) => r.json() as Promise<SubdivisionManifest>
     ),
     fetch("/data/dem_heightmap_f32.bin").then((r) => r.arrayBuffer()),
+    fetch("/data/canopy.json").then((r) => {
+      if (!r.ok) throw new Error(`Unable to load canopy estimates (HTTP ${r.status})`);
+      return r.json() as Promise<SpatialDataset["canopy"]>;
+    }),
     fetch("/data/subdivisions_meters.geojson").then(
       (r) =>
         r.json() as Promise<GeoJsonFeatureCollection<Record<string, unknown>>>
@@ -1001,6 +1027,7 @@ export async function loadSpatialDataset(
   return {
     manifest,
     dem,
+    canopy,
     mask,
     subdivisions,
     parcels,

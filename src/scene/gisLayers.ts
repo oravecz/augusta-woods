@@ -1,6 +1,6 @@
 import * as THREE from "three/webgpu";
 import { getElevationsForBuilding } from "../data/elevationsLoader";
-import { classifyParcelZone } from "../data/spatialLoader";
+import { classifyParcelZone, primaryResidenceIds } from "../data/spatialLoader";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
   createPilotConstruction7504,
@@ -75,14 +75,6 @@ export interface GisLayersRig {
   ) => void;
   setHighlightedBuilding: (buildingId: number | null) => void;
   dispose: () => void;
-}
-
-function polygonArea2D(ring: Array<[number, number]>): number {
-  let area = 0;
-  for (let i = 0; i < ring.length - 1; i++) {
-    area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
-  }
-  return Math.abs(area) * 0.5;
 }
 
 function extractRings(
@@ -537,25 +529,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
   const constructionFleet = createConstructionFleetPool(dem, 6);
   awBuildingsGroup.add(constructionFleet.group);
 
-  // Identify primary residence polygon per parcel on Augusta Woods Ct & Augusta Woods Ter
-  // (so accessory sheds/pool houses don't trigger full home excavation rigs)
-  const primaryCtTerIdByParcel = new Map<string, { id: number; area: number }>();
-  for (const b of buildings) {
-    if (!b.isAugustaWoods) continue;
-    const upper = b.address.toUpperCase();
-    if (!upper.includes("AUGUSTA WOODS CT") && !upper.includes("AUGUSTA WOODS TER")) {
-      continue;
-    }
-    const area = polygonArea2D(b.ring);
-    const key = b.parcelNo !== "—" ? b.parcelNo : upper;
-    const prev = primaryCtTerIdByParcel.get(key);
-    if (!prev || area > prev.area) {
-      primaryCtTerIdByParcel.set(key, { id: b.id, area });
-    }
-  }
-  const primaryCtTerIds = new Set<number>(
-    Array.from(primaryCtTerIdByParcel.values()).map((v) => v.id)
-  );
+  const primaryCtTerIds = primaryResidenceIds(buildings);
 
   const awPalette = [0xe8dac2, 0xdcc9ae, 0xe4d2ba, 0xd4c3ab, 0xebdfcb];
   const framingColor = new THREE.Color(0xd98d3c);

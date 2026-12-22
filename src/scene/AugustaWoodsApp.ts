@@ -489,6 +489,7 @@ export class AugustaWoodsApp {
     window.removeEventListener("resize", this.handleResize);
     window.removeEventListener("pointermove", this.handlePointerMove);
     this.gisRig?.dispose();
+    this.forestRig?.dispose();
     this.labelsRig?.dispose();
     this.renderer?.setAnimationLoop(null);
     this.renderer?.dispose();

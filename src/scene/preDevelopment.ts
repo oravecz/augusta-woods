@@ -167,9 +167,10 @@ export function standing01(year: number, built: number, removed: Removal): numbe
   return risen * (1 - Math.max(0, Math.min(1, (year - removed[0]) / (removed[1] - removed[0]))));
 }
 
-/** Tree-free ground: matches the 6.2m corridor the forest keeps along the other driveways. */
-export function isOnOldDriveOrBarn(x: number, z: number): boolean {
-  for (const { path, halfWidth } of Object.values(OLD_DRIVES)) {
+/** A later planting can occupy a lane or barn site after removal. */
+export function isOnOldDriveOrBarn(x: number, z: number, planted = -Infinity): boolean {
+  for (const { path, halfWidth, removed } of Object.values(OLD_DRIVES)) {
+    if (removed && planted >= removed[1]) continue;
     for (let i = 0; i < path.length - 1; i++) {
       const [ax, az] = path[i];
       const vx = path[i + 1][0] - ax;
@@ -178,7 +179,8 @@ export function isOnOldDriveOrBarn(x: number, z: number): boolean {
       if (Math.hypot(x - ax - t * vx, z - az - t * vz) < halfWidth + 4.3) return true;
     }
   }
-  return OLD_BARNS.some(({ corner, across, length }) => {
+  return OLD_BARNS.some(({ corner, across, length, removed }) => {
+    if (planted >= removed[1]) return false;
     const width = Math.hypot(...across);
     const [ux, uz] = [across[0] / width, across[1] / width];
     const dx = x - corner[0];

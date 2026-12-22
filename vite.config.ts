@@ -7,6 +7,7 @@ const ELEVATIONS_DIR = path.resolve(__dirname, "elevations");
 const WEB_DATA_FILES = [
   "subdivision-manifest.json",
   "dem_heightmap_f32.bin",
+  "canopy.json",
   "subdivisions_meters.geojson",
   "parcels_meters.geojson",
   "addresses_meters.geojson",

@@ -213,7 +213,14 @@ export interface SpatialMask {
 
 import type { ElevationCollection } from "../data/elevationsLoader";
 
+/** Fitted crowns in scene meters. Zero denotes no 2006 observation or no known loss. */
+export type CanopyRecord = [
+  x: number, z: number, height2006: number, height: number, radius: number,
+  start: number, end: number, form: 0 | 1 | 2,
+];
+
 export interface SpatialDataset {
+  canopy: CanopyRecord[];
   manifest: SubdivisionManifest;
   dem: DemSampler;
   mask: SpatialMask;
