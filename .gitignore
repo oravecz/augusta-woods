@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+data/raw/.contours_progress.json
+
+# Exclude unclipped county-wide 2ft contour GeoJSONs (>100 MB GitHub file limit);
+# clipped 3.7 MB contours (data/processed/contours_2ft_clipped_meters.geojson) are tracked.
+data/raw/contours_2ft.geojson
+data/processed/contours_2ft_meters.geojson
