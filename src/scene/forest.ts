@@ -1,283 +1,209 @@
 import * as THREE from "three/webgpu";
-import type { SpatialDataset } from "../types/spatial";
+import { distSqToSegment, primaryResidenceIds } from "../data/spatialLoader";
+import type { CanopyRecord, SpatialDataset } from "../types/spatial";
+import { buildLotAccessPlan } from "./constructionVehicles";
+import { findHomeStyleProfile } from "./homeCatalog";
+import { createInstanceBatch } from "./instanceBatch";
 import { OPEN_FIELDS, developedYear, isInside } from "./landOwners";
 import { isPondOrBank } from "./pond";
 import { isOnOldDriveOrBarn } from "./preDevelopment";
-import { TIMELINE_START_YEAR } from "./timeline";
-
-interface TreeSlot {
-  x: number;
-  y: number;
-  z: number;
-  baseScale: number;
-  yaw: number;
-  clearYear: number | null; // null = survives to 2026 (ravine & perimeter woods)
-  crownTint: THREE.Color;
-}
+import { DEFAULT_BUILD_DURATION_YEARS, TIMELINE_END_YEAR, TIMELINE_START_YEAR } from "./timeline";
+import { createFoliageTexture, createTreeGeometry } from "./treeGeometry";
 
 export interface ForestRig {
   group: THREE.Group;
   treeCount: number;
   updateYear: (year: number) => void;
   setVisible: (visible: boolean) => void;
+  dispose: () => void;
 }
 
-// Deterministic Mulberry32 PRNG so tree layout is repeatable across visual checks
-function createRng(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state += 0x6d2b79f5;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+type XZ = [number, number];
+type Form = CanopyRecord[7];
+type ForestData = Pick<SpatialDataset, "buildings" | "streets" | "dem" | "canopy"> & {
+  mask: Pick<SpatialDataset["mask"], "sample">;
+};
+
+function within(x: number, z: number, path: XZ[], width: number): boolean {
+  for (let i = 1; i < path.length; i++) {
+    if (distSqToSegment(x, z, ...path[i - 1], ...path[i]) < width * width) return true;
+  }
+  return false;
 }
 
-export function createForestRig(dataset: SpatialDataset): ForestRig {
-  const { dem, mask, buildings } = dataset;
-  const rng = createRng(43082);
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 820;
-  const candidateAttempts = isMobile ? 2200 : 3800;
-
-  const halfW = dem.widthMeters / 2 - 6;
-  const halfD = dem.depthMeters / 2 - 6;
-
-  // Quick building exclusion circles + driveway approach corridors on Augusta Woods Ct & Ter
-  const buildingPads = buildings.map((b) => ({
-    x: b.centroidXZ[0],
-    z: b.centroidXZ[1],
-    rSq: b.isAugustaWoods ? 18.5 * 18.5 : 15 * 15,
-    yearBuilt: b.yearBuilt,
-    isCtTer:
-      b.isAugustaWoods &&
-      (b.address.toUpperCase().includes("AUGUSTA WOODS CT") ||
-        b.address.toUpperCase().includes("AUGUSTA WOODS TER")),
-  }));
-
-  // Collect AW Ct & Ter street points so we can clear driveway corridors from house pad to road
-  const awRoadPts: Array<[number, number]> = [];
-  for (const feat of dataset.streets.features) {
-    if (!feat.geometry) continue;
-    const name = String(
-      feat.properties.LSN ?? feat.properties.STR_NAME ?? ""
-    ).toUpperCase();
-    if (!name.includes("AUGUSTA WOODS")) continue;
-    const lines =
-      feat.geometry.type === "LineString"
-        ? [feat.geometry.coordinates as Array<[number, number]>]
-        : feat.geometry.type === "MultiLineString"
-          ? (feat.geometry.coordinates as Array<Array<[number, number]>>)
-          : [];
-    for (const line of lines) {
-      for (const pt of line) awRoadPts.push(pt);
-    }
-  }
-
-  const drivewayCorridors: Array<{
-    ax: number;
-    az: number;
-    bx: number;
-    bz: number;
-    clearYear: number;
-  }> = [];
-  for (const bp of buildingPads) {
-    if (!bp.isCtTer || awRoadPts.length === 0) continue;
-    let bestPt = awRoadPts[0];
-    let bestD2 = Infinity;
-    for (let k = 0; k < awRoadPts.length; k++) {
-      const dx = awRoadPts[k][0] - bp.x;
-      const dz = awRoadPts[k][1] - bp.z;
-      const d2 = dx * dx + dz * dz;
-      if (d2 < bestD2) {
-        bestD2 = d2;
-        bestPt = awRoadPts[k];
-      }
-    }
-    if (bestD2 < 140 * 140) {
-      drivewayCorridors.push({
-        ax: bp.x,
-        az: bp.z,
-        bx: bestPt[0],
-        bz: bestPt[1],
-        clearYear: bp.yearBuilt - 1.15,
-      });
-    }
-  }
-
-  const palette = [
-    new THREE.Color(0x2d4e2a),
-    new THREE.Color(0x3a5f32),
-    new THREE.Color(0x476b37),
-    new THREE.Color(0x284326),
-    new THREE.Color(0x52733d),
-  ];
-
-  const slots: TreeSlot[] = [];
-
-  for (let i = 0; i < candidateAttempts; i++) {
-    const x = (rng() * 2 - 1) * halfW;
-    const z = (rng() * 2 - 1) * halfD;
-    const m = mask.sample(x, z);
-
-    // Avoid spawning directly inside existing road corridors
-    if (m.road > 0.32 && m.phase1 < 0.2 && m.phase2 < 0.2) continue;
-
-    // Higher canopy density in lower ravine slopes & unplatted woodlots
-    const absElev = dem.sampleAbsoluteElevation(x, z);
-    const normElev = (absElev - dem.minElevation) / Math.max(1, dem.reliefMeters);
-    const ravineBonus = normElev < 0.45 ? 0.92 : 0.62;
-    if (rng() > ravineBonus) continue;
-
-    // Determine clearing timestamp
-    let clearYear: number | null = null;
-
-    if (m.phase1 > 0.5) {
-      // Phase 1 lots cleared in 1999.6 - 2000.3 (keep ~18% backyard perimeter trees)
-      if (m.road > 0.25 || rng() < 0.82) {
-        clearYear = 1999.5 + rng() * 0.85;
-      }
-    } else if (m.phase2 > 0.5) {
-      // Phase 2 wooded ridge cleared in 2001.0 - 2001.9 (keep ~28% mature woods along ravine edge)
-      if (m.road > 0.25 || rng() < 0.72) {
-        clearYear = 2001.0 + rng() * 0.95;
-      }
-    } else if (m.context > 0.5) {
-      // Neighbors' land is cleared as it is developed; Indian Run's was, long before the timeline starts
-      if (rng() < 0.65) {
-        const developed = developedYear(x, z);
-        const spread = rng();
-        clearYear = developed > TIMELINE_START_YEAR ? developed - 0.3 + spread * 1.5 : developed - 0.5;
-      }
-    }
-
-    // Any tree overlapping a future building pad clears right before excavation
-    for (let b = 0; b < buildingPads.length; b++) {
-      const bp = buildingPads[b];
-      const dx = x - bp.x;
-      const dz = z - bp.z;
-      if (dx * dx + dz * dz < bp.rSq) {
-        const padClear = bp.yearBuilt - 1.1;
-        clearYear = clearYear === null ? padClear : Math.min(clearYear, padClear);
-        break;
-      }
-    }
-
-    // Keep 7504 Augusta Woods Ter's East driveway & construction staging corridor clear
-    if (x >= -108 && x <= -95 && z >= -134 && z <= -82) {
-      const driveClear = 2005.0;
-      clearYear = clearYear === null ? driveClear : Math.min(clearYear, driveClear);
-    }
-
-    // Clear trees along any Augusta Woods Ct / Ter lot driveway corridor before build starts
-    for (let c = 0; c < drivewayCorridors.length; c++) {
-      const seg = drivewayCorridors[c];
-      const vx = seg.bx - seg.ax;
-      const vz = seg.bz - seg.az;
-      const l2 = vx * vx + vz * vz;
-      if (l2 < 1) continue;
-      const t = Math.max(0, Math.min(1, ((x - seg.ax) * vx + (z - seg.az) * vz) / l2));
-      const dx = x - (seg.ax + t * vx);
-      const dz = z - (seg.az + t * vz);
-      if (dx * dx + dz * dz < 6.2 * 6.2) {
-        clearYear =
-          clearYear === null ? seg.clearYear : Math.min(clearYear, seg.clearYear);
-        break;
-      }
-    }
-
-    // Don't spawn trees already cleared before the timeline starts
-    if (clearYear !== null && clearYear < TIMELINE_START_YEAR - 0.5) continue;
-
-    const y = dem.sampleRelativeY(x, z);
-    const slot: TreeSlot = {
-      x,
-      y,
-      z,
-      baseScale: 0.78 + rng() * 0.72,
-      yaw: rng() * Math.PI * 2,
-      clearYear,
-      crownTint: palette[Math.floor(rng() * palette.length)].clone(),
+function lotClearances({ buildings, streets, dem }: ForestData) {
+  const primary = primaryResidenceIds(buildings);
+  return buildings.map((b) => {
+    const profile = primary.has(b.id) && findHomeStyleProfile(b.streetNumber, b.address);
+    const detailed = profile && b.yearBuilt >= 1990;
+    const finish = b.yearBuilt + (profile ? profile.completionOffsetYears : 0);
+    const clear = finish - (detailed ? DEFAULT_BUILD_DURATION_YEARS : 1);
+    const hero = detailed && b.streetNumber === "7504";
+    const drive =
+      detailed && !hero
+        ? buildLotAccessPlan(streets, dem, b.address, b.centroidXZ, b.ring).drivewaySpine
+        : [];
+    const points = [...b.ring, ...drive];
+    const xs = points.map((p) => p[0]),
+      zs = points.map((p) => p[1]);
+    return {
+      ring: b.ring,
+      drive,
+      clear,
+      finish,
+      hero,
+      minX: Math.min(...xs) - 7,
+      maxX: Math.max(...xs) + 7,
+      minZ: Math.min(...zs) - 7,
+      maxZ: Math.max(...zs) + 7,
     };
-    // Tested after the rng draws, so skipping one tree leaves every other tree where it was
-    const isOpen = OPEN_FIELDS.some((field) => isInside(x, z, field));
-    if (!isOpen && !isOnOldDriveOrBarn(x, z) && !isPondOrBank(dem, x, z)) slots.push(slot);
+  });
+}
+
+function planTrees(data: ForestData) {
+  const lots = lotClearances(data);
+  const trees = [];
+  for (const [x, z, height06, height, radius, planted, loss, form] of data.canopy) {
+    if (isPondOrBank(data.dem, x, z) || isOnOldDriveOrBarn(x, z, planted)) continue;
+    if (planted <= 1997 && OPEN_FIELDS.some((ring) => isInside(x, z, ring))) continue;
+
+    const { phase1, phase2, road } = data.mask.sample(x, z);
+    // The model's 2006 cutoff means a stand disappeared by the first laser survey.
+    // Only these inferred losses and future roadbeds follow grading. Keep the other crowns.
+    let end = loss || Infinity;
+    if (loss === 2006 || road > 0.18) {
+      const grading = phase1 > 0.5 ? 1999.55 : phase2 > 0.5 ? 2001.05 : developedYear(x, z);
+      const alongStreet = (x + 270) / 750;
+      end = Math.min(end, grading + THREE.MathUtils.clamp(alongStreet, 0, 1) * 0.38);
+      if (grading <= TIMELINE_START_YEAR) continue;
+    }
+
+    let start = planted;
+    for (const lot of lots) {
+      // 7504 has its own east drive, turnaround and truck staging pad.
+      const eastDrive = lot.hero && x >= -108 && x <= -95 && z >= -134 && z <= -82;
+      if (!eastDrive && (x < lot.minX || x > lot.maxX || z < lot.minZ || z > lot.maxZ)) continue;
+      const drive = eastDrive || within(x, z, lot.drive, 4.5);
+      const footprint = isInside(x, z, lot.ring) || within(x, z, lot.ring, 1.8);
+      if (drive || footprint) end = Math.min(end, lot.clear);
+      else if (within(x, z, lot.ring, 5)) {
+        if (loss) end = Math.min(end, lot.clear);
+        else if (start >= lot.clear) start = Math.max(start, lot.finish);
+      }
+    }
+    if (end <= start || start >= TIMELINE_END_YEAR) continue;
+    // Vary appearance by position only. A change on one parcel cannot recolor the next.
+    const seed = Math.sin(x * 71.31 + z * 17.79) * 4713;
+    const variation = seed - Math.floor(seed);
+    const tint = new THREE.Color().setHSL(
+      (form === 2 ? 0.32 : 0.17) + 0.21 * variation,
+      0.47,
+      0.62 + 0.31 * Math.abs(Math.sin(seed))
+    );
+    trees.push({
+      x,
+      y: data.dem.sampleRelativeY(x, z) - 0.12,
+      z,
+      height06,
+      height,
+      radius,
+      start,
+      end,
+      form,
+      tint,
+      angle: seed,
+      aspect: 0.84 + 0.28 * variation,
+    });
   }
+  return trees;
+}
 
-  const count = slots.length;
+type Tree = ReturnType<typeof planTrees>[number];
 
-  // Low-poly stylized Ohio hardwood trunk + faceted crown (2 draw calls total!)
-  const trunkGeom = new THREE.CylinderGeometry(0.32, 0.52, 4.4, 5);
-  trunkGeom.translate(0, 2.2, 0);
-  const trunkMat = new THREE.MeshStandardMaterial({
-    color: 0x4d3a2c,
+/** Independent of playback direction. Match each available survey, easing in newly planted saplings. */
+function growth(t: Tree, year: number): number {
+  if (year < t.start || year >= t.end) return 0;
+  const original = t.start === TIMELINE_START_YEAR;
+  const duration = t.end - year;
+  const clearing = duration < 0.18 ? THREE.MathUtils.smoothstep(duration, 0, 0.18) : 1;
+  const planting = original ? 1 : THREE.MathUtils.smoothstep(year - t.start, 0, 0.35);
+  const initial = original ? 0.9 : Math.min(0.6, 1.7 / t.height);
+  let scale: number;
+  if (t.height06 > 0 && t.start < 2006) {
+    const mid = t.height06 / t.height;
+    scale =
+      year <= 2006
+        ? THREE.MathUtils.lerp(initial * mid, mid, (year - t.start) / (2006 - t.start))
+        : THREE.MathUtils.lerp(mid, 1, (year - 2006) / (TIMELINE_END_YEAR - 2006));
+  } else {
+    scale = THREE.MathUtils.lerp(initial, 1, (year - t.start) / (TIMELINE_END_YEAR - t.start));
+  }
+  return planting * clearing * scale;
+}
+
+export function createForestRig(data: ForestData): ForestRig {
+  const trees = planTrees(data);
+  const group = new THREE.Group();
+  group.name = "canopy";
+  const foliage = createFoliageTexture();
+  const material = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    map: foliage,
+    alphaTest: 0.42,
     roughness: 0.95,
   });
-
-  const crownGeom = new THREE.DodecahedronGeometry(3.4, 0);
-  crownGeom.scale(1.05, 1.18, 1.05);
-  crownGeom.translate(0, 6.2, 0);
-  const crownMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.88,
-    metalness: 0.02,
+  const mobile = typeof window !== "undefined" && window.innerWidth < 820;
+  const batches = ([0, 1, 2] as Form[]).map((form) => {
+    const members = trees.filter((t) => t.form === form);
+    const mesh = createInstanceBatch(createTreeGeometry(form, mobile), material, members.length);
+    mesh.castShadow = mesh.receiveShadow = true;
+    // A batch spans the entire map and its active members change as the timeline moves.
+    mesh.frustumCulled = false;
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    group.add(mesh);
+    return { mesh, members };
   });
 
-  const trunkMesh = new THREE.InstancedMesh(trunkGeom, trunkMat, count);
-  const crownMesh = new THREE.InstancedMesh(crownGeom, crownMat, count);
-  crownMesh.castShadow = true;
-  crownMesh.receiveShadow = true;
-  trunkMesh.receiveShadow = true;
-
-  for (let i = 0; i < count; i++) {
-    crownMesh.setColorAt(i, slots[i].crownTint);
-  }
-  if (crownMesh.instanceColor) {
-    crownMesh.instanceColor.needsUpdate = true;
-  }
-
-  const group = new THREE.Group();
-  group.name = "hardwood-canopy";
-  group.add(trunkMesh, crownMesh);
-
-  const dummy = new THREE.Object3D();
-
-  const updateYear = (year: number): void => {
-    const maturity = 1.0 + Math.max(0, Math.min(1, (year - 1990) / 36)) * 0.14;
-
-    for (let i = 0; i < count; i++) {
-      const slot = slots[i];
-      let scaleFactor = slot.baseScale * maturity;
-
-      if (slot.clearYear !== null) {
-        const dt = year - slot.clearYear;
-        if (dt >= 0.45) {
-          scaleFactor = 0;
-        } else if (dt > 0) {
-          const t = 1 - dt / 0.45;
-          scaleFactor *= t * t;
-        }
+  const transform = new THREE.Object3D();
+  let lastYear: number;
+  function updateYear(year: number) {
+    if (year === lastYear) return;
+    lastYear = year;
+    for (const { mesh, members } of batches) {
+      let count = 0;
+      for (const t of members) {
+        const scale = growth(t, year);
+        if (scale < 0.001) continue;
+        transform.position.set(t.x, t.y, t.z);
+        transform.rotation.y = t.angle;
+        // Established trees already occupy most of their canopy space at the
+        // opening. Let their crown area, rather than diameter, track height.
+        const radius = t.radius * (t.start === TIMELINE_START_YEAR ? Math.sqrt(scale) : scale);
+        transform.scale.set(radius, t.height * scale, radius * t.aspect);
+        transform.updateMatrix();
+        mesh.setMatrixAt(count, transform.matrix);
+        mesh.setColorAt(count++, t.tint);
       }
-
-      dummy.position.set(slot.x, slot.y - 0.15, slot.z);
-      dummy.rotation.set(0, slot.yaw, 0);
-      dummy.scale.setScalar(scaleFactor);
-      dummy.updateMatrix();
-      trunkMesh.setMatrixAt(i, dummy.matrix);
-      crownMesh.setMatrixAt(i, dummy.matrix);
+      mesh.geometry.instanceCount = count;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
-
-    trunkMesh.instanceMatrix.needsUpdate = true;
-    crownMesh.instanceMatrix.needsUpdate = true;
-  };
-
+  }
   updateYear(TIMELINE_START_YEAR);
-
   return {
     group,
-    treeCount: count,
+    treeCount: trees.length,
     updateYear,
-    setVisible: (visible: boolean) => {
+    setVisible: (visible) => {
       group.visible = visible;
+    },
+    dispose() {
+      for (const { mesh } of batches) {
+        mesh.geometry.dispose();
+        mesh.dispose();
+      }
+      material.dispose();
+      foliage.dispose();
     },
   };
 }

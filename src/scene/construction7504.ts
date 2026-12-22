@@ -18,6 +18,7 @@ import {
 } from "./constructionVehicles";
 import { getElevationsForBuilding } from "../data/elevationsLoader";
 import { planFacadeWrap } from "./facadeWrap";
+import { createInstanceBatch } from "./instanceBatch";
 import {
   buildFacadeBandGeometry,
   createHomeElevationMaterials,
@@ -1101,7 +1102,7 @@ export function createPilotConstruction7504(
     roughness: 0.86,
     metalness: 0.02,
   });
-  const sticksInstanced = new THREE.InstancedMesh(
+  const sticksInstanced = createInstanceBatch(
     unitStickGeom,
     pineLumberMat,
     stickPieces.length

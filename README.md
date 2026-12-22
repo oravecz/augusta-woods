@@ -2,7 +2,7 @@
 
 ## Spatial Data Artifacts & Pipeline Role
 
-To reconstruct the 1984–2026 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project ingests raw GIS vector layers, elevation datasets, and historical imagery into `/data/raw/`.
+To reconstruct the 1984–2026 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project combines GIS vector layers, a ground elevation model and historical imagery. The canopy reconstruction uses a separate local survey cache.
 
 ### 1. Vector & Parcel Artifacts (`/data/raw/*.geojson`)
 Fetched automatically from the [Delaware County GIS REST MapServer](https://delco-gis.org) via `fetch-augusta-woods.ts` (reprojected from native `EPSG:3734` to `WGS84` / `EPSG:4326` before local meter conversion):
@@ -14,17 +14,27 @@ Fetched automatically from the [Delaware County GIS REST MapServer](https://delc
 * **`buildings.geojson` (Layer 3):** 2D structural footprints of completed residences. Used to align and ground-truth the 3D house meshes reconstructed from 2026 oblique aerial photography, as well as generate excavated basement and foundation shells.
 * **`contours_2ft.geojson` (Layer 4):** High-resolution 2-foot elevation contour lines. Used alongside LiDAR DEMs to verify lot grading, drainage swales, and retention pond geometry.
 
-### 2. Elevation & Canopy Artifacts (LiDAR / DEM)
-Sourced from the [OGRIP Data Download Portal](https://ohio.gov) and [Delaware County GIS](https://delaware.oh.us):
+### 2. Ground elevation and tree cover
 
-* **Bare-Earth Digital Elevation Model (DEM):** Provides the baseline terrain surface (`ground.tif`), smoothed for the 1990s pre-development topography and morphed into graded lot pads and road cuts for the 2002–2026 states.
-* **Classified LiDAR Point Clouds (`LAS`/`LAZ`):** Used to extract exact roof ridge elevations, validate 2026 building heights, and measure surviving mature tree heights along ravine and perimeter buffers.
+The USGS 3DEP bare-earth DEM supplies the ground surface. The scene uses the same terrain sampler for trees and homes. Only the ground relief is exaggerated.
 
-### 3. Historical Orthoimagery & Plats
-Sourced from the [Delaware County GIS Data Hub](https://arcgis.com), [DALIS Archives](https://dalisproject.org), and [Delaware County Plat & Survey Finder](https://delaware.oh.us):
+* The 1980s photo shows a broad open lawn east of the pond, scattered trees, a narrow belt along the north edge, a second opening between the lanes and dense woods to the southeast. The [1997](https://www.arcgis.com/home/item.html?id=b2e38253a87b42da9d7ced260c6c4ab9) and [2002](https://www.arcgis.com/home/item.html?id=3747913b5f074d48ade1e952845adb99) county aerials help locate those edges against the pond, lanes and buildings. The late 1980s pattern is an estimate for the January 1984 opening.
+* The [2006 USGS Ohio North survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OH_NORTH_2006/LAZ/) and [2026 county LiDAR](https://www.arcgis.com/home/item.html?id=cf97022b81744d82a38c2937aee1d207) provide heights above nearby ground returns. The model fits crown centers to local high points and estimates neighboring crowns in continuous stands.
+* [USDA NAIP growing-season imagery](https://planetarycomputer.microsoft.com/dataset/naip) from 2013, 2015, 2017, 2021, 2023 and 2025 helps distinguish crowns from lawns using near-infrared response and local texture. A bare winter photograph alone never triggers a removal.
 
-* **1991 & 1997 Historical Orthophotos:** Ground-truth aerial imagery of the pre-development farmland and woodlots. Converted into vegetation density masks to procedurally scatter native Ohio hardwood trees (`InstancedMesh`) prior to clearing.
-* **2002 & 2006 Historical Orthophotos:** Mid-timeline visual keyframes capturing initial road grading, utility trenching, active home framing, and progressive lot completion.
-* **Recorded Subdivision Plats:** Engineering plat drawings confirming exact section phasing, utility easements, and original lot grading contours.
+`data/processed/canopy.json` stores rows of `[x, z, height2006, height, radius, start, end, form]` in scene meters and decimal years. Zero in the 2006 height or end column means no earlier estimate or no known loss, respectively. Form 0 is open-grown broadleaf, 1 is woodland broadleaf and 2 is conifer. The year 2006 in the end column marks pre-survey losses within traced stands. Their precise clearance follows grading and construction in `src/scene/forest.ts`.
 
+The positions represent approximate crown centers. Trunk locations, crown widths, forms and dates between observations are inferred. A fixed seed fills gaps within the historic woodland boundaries where development removed the trees. Scrubbing preserves surviving trees and introduces later landscaping. Site exclusions protect the pond, roads, buildings, active lanes and truck routes.
 
+### Rebuilding the canopy
+
+The app and production build use the included JSON. Only regeneration requires Bash, curl, unzip, jq and [uv](https://docs.astral.sh/uv/). Run from the repository root with the processed GIS layers in place. The download step reuses existing files in the cache.
+
+```sh
+cache="$HOME/.cache/augusta-woods/canopy"
+bash scripts/fetch-canopy.sh "$cache"
+uv run scripts/build-canopy.py "$cache"
+bun scripts/check-canopy.ts
+```
+
+The Delaware County, Ohio Auditor's GIS Office provided the county aerials and 2026 LiDAR used for reference. Keep the survey files outside the project. The [county terms](https://www.arcgis.com/home/item.html?id=cf97022b81744d82a38c2937aee1d207) restrict sale and distribution of its data and services. Review those terms before publishing derived work.

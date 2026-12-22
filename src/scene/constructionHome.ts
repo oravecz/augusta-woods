@@ -5,6 +5,7 @@ import type { ConstructionFleetPool } from "./constructionFleet";
 import { buildLotAccessPlan, type LotAccessPlan } from "./constructionVehicles";
 import { normalizeFootprintRing } from "./elevationTexturing";
 import { planFacadeWrap } from "./facadeWrap";
+import { createInstanceBatch } from "./instanceBatch";
 import {
   buildFacadeBandGeometry,
   createHomeElevationMaterials,
@@ -1119,7 +1120,7 @@ export function createNeighborhoodHomeRig(
     const pineMat = new THREE.MeshStandardMaterial({ color: 0xdca75c, roughness: 0.86 });
     const osbMat = new THREE.MeshStandardMaterial({ color: 0xc49557, roughness: 0.9 });
 
-    sticksInstanced = new THREE.InstancedMesh(
+    sticksInstanced = createInstanceBatch(
       unitStickGeom,
       pineMat,
       Math.max(1, stickPieces.length)
