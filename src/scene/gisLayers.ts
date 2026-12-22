@@ -10,10 +10,6 @@ import {
   createNeighborhoodHomeRig,
   type NeighborhoodHomeRig,
 } from "./constructionHome";
-import {
-  buildDirectionalWallsGeometry,
-  createElevationMaterialSet,
-} from "./elevationTexturing";
 import { findHomeStyleProfile } from "./homeCatalog";
 import type { LotExcavationState } from "./terrain";
 import {
@@ -28,9 +24,8 @@ interface BuildingVisual {
   wallMesh: THREE.Mesh;
   roofMesh: THREE.Mesh;
   roofLabelMesh: THREE.Mesh | null;
-  wallMaterials: THREE.MeshStandardMaterial[];
+  wallMat: THREE.MeshStandardMaterial;
   roofMat: THREE.MeshStandardMaterial;
-  hasElevationPhotos: boolean;
   targetHeight: number;
   baseColor: THREE.Color;
 }
@@ -512,7 +507,6 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
 
   const awPalette = [0xe8dac2, 0xdcc9ae, 0xe4d2ba, 0xd4c3ab, 0xebdfcb];
   const framingColor = new THREE.Color(0xd98d3c);
-  const whiteColor = new THREE.Color(0xffffff);
   const highlightEmissive = new THREE.Color(0x52340f);
   const zeroEmissive = new THREE.Color(0x000000);
 
@@ -526,14 +520,17 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
 
   for (let i = 0; i < buildings.length; i++) {
     const b = buildings[i];
+    const styleProfile = b.isAugustaWoods
+      ? findHomeStyleProfile(b.streetNumber, b.address)
+      : null;
 
     // Bespoke hero multi-step construction & elevation-photo rig for 7504 Augusta Woods Ter
     if (
-      b.isAugustaWoods &&
+      styleProfile &&
       b.address.toUpperCase().includes(PILOT_CONSTRUCTION_ADDRESS_MATCH) &&
       !pilotRig
     ) {
-      pilotRig = createPilotConstruction7504(b, dataset);
+      pilotRig = createPilotConstruction7504(b, styleProfile, dataset);
       awBuildingsGroup.add(pilotRig.group);
       buildingPickables.push(...pilotRig.pickables);
       disposables.push(() => pilotRig?.dispose());
@@ -542,27 +539,23 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
 
     // Generalized flush multi-stage 9-month build + elevation-photo rig for all other
     // primary residences on Augusta Woods Ct & Augusta Woods Ter
-    if (b.isAugustaWoods && primaryCtTerIds.has(b.id)) {
-      const styleProfile = findHomeStyleProfile(b.streetNumber, b.address);
-      if (styleProfile) {
-        const elevEntries = getElevationsForBuilding(
+    if (styleProfile && primaryCtTerIds.has(b.id)) {
+      const homeRig = createNeighborhoodHomeRig(
+        b,
+        styleProfile,
+        getElevationsForBuilding(
           dataset.elevations,
           b.streetNumber,
           b.address,
           b.isAugustaWoods
-        );
-        const homeRig = createNeighborhoodHomeRig(
-          b,
-          styleProfile,
-          elevEntries,
-          dataset
-        );
-        awBuildingsGroup.add(homeRig.group);
-        buildingPickables.push(...homeRig.pickables);
-        neighborhoodRigs.push(homeRig);
-        disposables.push(() => homeRig.dispose());
-        continue;
-      }
+        ),
+        dataset
+      );
+      awBuildingsGroup.add(homeRig.group);
+      buildingPickables.push(...homeRig.pickables);
+      neighborhoodRigs.push(homeRig);
+      disposables.push(() => homeRig.dispose());
+      continue;
     }
 
     const [cx, cz] = b.centroidXZ;
@@ -580,53 +573,27 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     padMesh.position.y = -0.35;
     padMesh.receiveShadow = true;
 
-    const baseColor = new THREE.Color(
-      b.isAugustaWoods ? awPalette[i % awPalette.length] : 0x6e7874
-    );
+    // Outbuildings on a photographed home's lot match its siding
+    const baseColor = styleProfile
+      ? new THREE.Color(`rgb(${styleProfile.wallRgb.join(",")})`)
+      : new THREE.Color(b.isAugustaWoods ? awPalette[i % awPalette.length] : 0x6e7874);
 
-    const elevEntries = getElevationsForBuilding(
-      dataset.elevations,
-      b.streetNumber,
-      b.address,
-      b.isAugustaWoods
-    );
-    const hasElevationPhotos = elevEntries.length > 0;
-
-    let wallMesh: THREE.Mesh;
-    let wallMaterials: THREE.MeshStandardMaterial[];
-    let roofMat: THREE.MeshStandardMaterial;
-
-    if (hasElevationPhotos) {
-      const elevSet = createElevationMaterialSet(
-        elevEntries,
-        baseColor,
-        0x363d44,
-        b.storyHeight
-      );
-      disposables.push(elevSet.dispose);
-      const wallGeom = buildDirectionalWallsGeometry(b.ring, cx, cz);
-      wallMaterials = elevSet.wallMaterials;
-      roofMat = elevSet.roofMaterial;
-      wallMesh = new THREE.Mesh(wallGeom, wallMaterials);
-    } else {
-      const wallGeom = new THREE.ExtrudeGeometry(shape, {
-        depth: 1.0,
-        bevelEnabled: false,
-      });
-      wallGeom.rotateX(-Math.PI / 2);
-      const wallMat = new THREE.MeshStandardMaterial({
-        color: baseColor.clone(),
-        roughness: b.isAugustaWoods ? 0.72 : 0.88,
-        metalness: 0.04,
-      });
-      wallMaterials = [wallMat];
-      roofMat = new THREE.MeshStandardMaterial({
-        color: b.isAugustaWoods ? 0x363d44 : 0x454d4a,
-        roughness: 0.82,
-        metalness: 0.08,
-      });
-      wallMesh = new THREE.Mesh(wallGeom, wallMat);
-    }
+    const wallGeom = new THREE.ExtrudeGeometry(shape, {
+      depth: 1.0,
+      bevelEnabled: false,
+    });
+    wallGeom.rotateX(-Math.PI / 2);
+    const wallMat = new THREE.MeshStandardMaterial({
+      color: baseColor.clone(),
+      roughness: b.isAugustaWoods ? 0.72 : 0.88,
+      metalness: 0.04,
+    });
+    const roofMat = new THREE.MeshStandardMaterial({
+      color: b.isAugustaWoods ? 0x363d44 : 0x454d4a,
+      roughness: 0.82,
+      metalness: 0.08,
+    });
+    const wallMesh = new THREE.Mesh(wallGeom, wallMat);
 
     wallMesh.castShadow = b.isAugustaWoods;
     wallMesh.receiveShadow = true;
@@ -695,9 +662,8 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       wallMesh,
       roofMesh,
       roofLabelMesh,
-      wallMaterials,
+      wallMat,
       roofMat,
-      hasElevationPhotos,
       targetHeight,
       baseColor,
     });
@@ -830,7 +796,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
         bv.padMesh.scale.set(1, 1, 1);
         bv.wallMesh.visible = true;
         bv.wallMesh.scale.set(1, Math.max(0.25, bv.targetHeight * eased), 1);
-        for (const wm of bv.wallMaterials) wm.color.copy(framingColor);
+        bv.wallMat.color.copy(framingColor);
         bv.roofMesh.visible = false;
         if (bv.roofLabelMesh) bv.roofLabelMesh.visible = false;
       } else {
@@ -838,10 +804,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
         bv.padMesh.scale.set(1, 1, 1);
         bv.wallMesh.visible = true;
         bv.wallMesh.scale.set(1, bv.targetHeight, 1);
-        const targetTint = bv.hasElevationPhotos ? whiteColor : bv.baseColor;
-        for (const wm of bv.wallMaterials) {
-          wm.color.lerpColors(framingColor, targetTint, finishT);
-        }
+        bv.wallMat.color.lerpColors(framingColor, bv.baseColor, finishT);
         bv.roofMesh.visible = true;
         bv.roofMesh.position.y = bv.targetHeight;
         bv.roofMesh.scale.set(1, Math.max(0.05, finishT), 1);
@@ -853,9 +816,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       }
 
       const isSelected = bv.data.id === highlightedId;
-      for (const wm of bv.wallMaterials) {
-        wm.emissive.copy(isSelected ? highlightEmissive : zeroEmissive);
-      }
+      bv.wallMat.emissive.copy(isSelected ? highlightEmissive : zeroEmissive);
       bv.roofMat.emissive.copy(isSelected ? highlightEmissive : zeroEmissive);
     }
 

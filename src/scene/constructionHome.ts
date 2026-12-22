@@ -4,8 +4,11 @@ import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import type { ConstructionFleetPool } from "./constructionFleet";
 import { buildLotAccessPlan, type LotAccessPlan } from "./constructionVehicles";
 import { normalizeFootprintRing } from "./elevationTexturing";
+import { planFacadeWrap } from "./facadeWrap";
 import {
-  createHomeElevationTextures,
+  buildFacadeBandGeometry,
+  createHomeElevationMaterials,
+  type FacadeHeights,
   type HomeStyleProfile,
 } from "./homeCatalog";
 import type { LotExcavationState } from "./terrain";
@@ -239,171 +242,6 @@ function buildHollowWallRingGeometry(
   const geom = new THREE.BufferGeometry();
   geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geom.computeVertexNormals();
-  return geom;
-}
-
-/**
- * Build an outward-facing perimeter band (yBottom -> yTop) grouped into 4 cardinal
- * material slots [0=N, 1=E, 2=S, 3=W] with viewer left-to-right UVs.
- */
-function buildCardinalWallBandGeometry(
-  pts: Array<[number, number]>,
-  yBottom: number,
-  yTop: number,
-  vBottom = 0,
-  vTop = 1
-): THREE.BufferGeometry {
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minZ = Infinity;
-  let maxZ = -Infinity;
-  for (const [x, z] of pts) {
-    if (x < minX) minX = x;
-    if (x > maxX) maxX = x;
-    if (z < minZ) minZ = z;
-    if (z > maxZ) maxZ = z;
-  }
-  const spanX = Math.max(1, maxX - minX);
-  const spanZ = Math.max(1, maxZ - minZ);
-
-  const buckets: Array<{ positions: number[]; normals: number[]; uvs: number[] }> =
-    [0, 1, 2, 3].map(() => ({ positions: [], normals: [], uvs: [] }));
-
-  for (let i = 0; i < pts.length; i++) {
-    const [ax, az] = pts[i];
-    const [bx, bz] = pts[(i + 1) % pts.length];
-    const dx = bx - ax;
-    const dz = bz - az;
-    const len = Math.hypot(dx, dz);
-    if (len < 1e-4) continue;
-
-    // Outward normal for area2 > 0 ring
-    const nx = dz / len;
-    const nz = -dx / len;
-
-    let gIdx: number;
-    let uA: number;
-    let uB: number;
-    if (Math.abs(nz) >= Math.abs(nx)) {
-      if (nz < 0) {
-        gIdx = 0; // North (-Z)
-        uA = (maxX - ax) / spanX;
-        uB = (maxX - bx) / spanX;
-      } else {
-        gIdx = 2; // South (+Z)
-        uA = (ax - minX) / spanX;
-        uB = (bx - minX) / spanX;
-      }
-    } else if (nx > 0) {
-      gIdx = 1; // East (+X)
-      uA = (maxZ - az) / spanZ;
-      uB = (maxZ - bz) / spanZ;
-    } else {
-      gIdx = 3; // West (-X)
-      uA = (az - minZ) / spanZ;
-      uB = (bz - minZ) / spanZ;
-    }
-
-    const bucket = buckets[gIdx];
-    bucket.positions.push(
-      bx, yBottom, bz,
-      ax, yBottom, az,
-      ax, yTop, az,
-      bx, yBottom, bz,
-      ax, yTop, az,
-      bx, yTop, bz
-    );
-    for (let k = 0; k < 6; k++) bucket.normals.push(nx, 0, nz);
-    bucket.uvs.push(
-      uB, vBottom,
-      uA, vBottom,
-      uA, vTop,
-      uB, vBottom,
-      uA, vTop,
-      uB, vTop
-    );
-  }
-
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const geom = new THREE.BufferGeometry();
-
-  let startVert = 0;
-  for (let g = 0; g < 4; g++) {
-    const b = buckets[g];
-    const count = b.positions.length / 3;
-    positions.push(...b.positions);
-    normals.push(...b.normals);
-    uvs.push(...b.uvs);
-    geom.addGroup(startVert, count, g);
-    startVert += count;
-  }
-
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  return geom;
-}
-
-/**
- * Build flush coplanar above-grade foundation cladding directly along `pts`
- * (0.00m step with exterior siding above, covering poured concrete down into terrain grade).
- * Group 0 = standard stone/brick foundation wrap, Group 1 = tall walkout basement wall (> 1.15m exposed).
- */
-function buildFlushFoundationCladdingGeometry(
-  pts: Array<[number, number]>,
-  dem: SpatialDataset["dem"],
-  cx: number,
-  cz: number,
-  baseY: number,
-  yBottom: number,
-  yTop: number
-): THREE.BufferGeometry {
-  const std = { positions: [] as number[], normals: [] as number[], uvs: [] as number[] };
-  const walk = { positions: [] as number[], normals: [] as number[], uvs: [] as number[] };
-
-  for (let i = 0; i < pts.length; i++) {
-    const [ax, az] = pts[i];
-    const [bx, bz] = pts[(i + 1) % pts.length];
-    const dx = bx - ax;
-    const dz = bz - az;
-    const len = Math.hypot(dx, dz);
-    if (len < 0.08) continue;
-
-    const nx = dz / len;
-    const nz = -dx / len;
-    const midGradeY =
-      dem.sampleRelativeY(cx + (ax + bx) * 0.5, cz + (az + bz) * 0.5) - baseY;
-    const exposedH = yTop - midGradeY;
-    const useWalkout = exposedH > 1.25 && len > 4.2;
-
-    const bucket = useWalkout ? walk : std;
-    const uMax = useWalkout ? 1.0 : len / 5.2;
-
-    bucket.positions.push(
-      bx, yBottom, bz,
-      ax, yBottom, az,
-      ax, yTop, az,
-      bx, yBottom, bz,
-      ax, yTop, az,
-      bx, yTop, bz
-    );
-    for (let k = 0; k < 6; k++) bucket.normals.push(nx, 0, nz);
-    bucket.uvs.push(0, 0, uMax, 0, uMax, 1, 0, 0, uMax, 1, 0, 1);
-  }
-
-  const positions = [...std.positions, ...walk.positions];
-  const normals = [...std.normals, ...walk.normals];
-  const uvs = [...std.uvs, ...walk.uvs];
-  const geom = new THREE.BufferGeometry();
-  const stdCount = std.positions.length / 3;
-  const walkCount = walk.positions.length / 3;
-  geom.addGroup(0, stdCount, 0);
-  geom.addGroup(stdCount, walkCount, 1);
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   return geom;
 }
 
@@ -855,10 +693,17 @@ export function createNeighborhoodHomeRig(
   root.position.set(cx, baseY, cz);
 
   const pickables: THREE.Object3D[] = [];
-  const textures = createHomeElevationTextures(
+  const facadeFaces = planFacadeWrap(cleanPts);
+  const facadeHeights: FacadeHeights = {
+    eaveY,
+    bottomY: minRimY,
+    gradeAt: (x, z) => dem.sampleRelativeY(cx + x, cz + z) - baseY,
+  };
+  const elevationMaterials = createHomeElevationMaterials(
     profile,
     elevationEntries,
-    building.storyHeight
+    facadeFaces,
+    facadeHeights
   );
 
   // ---------------------------------------------------------------------------
@@ -1320,7 +1165,7 @@ export function createNeighborhoodHomeRig(
   const finishedRoofGroup = new THREE.Group();
   const roofShingleMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    map: textures.roofShingleTexture,
+    map: elevationMaterials.roofShingleTexture,
     roughness: 0.88,
     metalness: 0.04,
   });
@@ -1347,33 +1192,10 @@ export function createNeighborhoodHomeRig(
   // ---------------------------------------------------------------------------
   // 4. Stage 4b: Elevation-Photo Exterior Walls + Coplanar Above-Grade Foundation Cladding
   // ---------------------------------------------------------------------------
-  const wallMaterials = textures.wallTextures.map(
-    (tex) =>
-      new THREE.MeshStandardMaterial({
-        map: tex,
-        roughness: 0.78,
-        metalness: 0.02,
-      })
-  );
-
-  const foundationCladMaterials = [
-    new THREE.MeshStandardMaterial({
-      map: textures.foundationTexture,
-      roughness: 0.88,
-      metalness: 0.02,
-    }),
-    new THREE.MeshStandardMaterial({
-      map: textures.walkoutFoundationTexture,
-      roughness: 0.86,
-      metalness: 0.02,
-    }),
-  ];
-
-  const totalWallH = eaveY - foundationTopY;
-  const f1Frac = isOneStory ? 1.0 : firstFloorH / totalWallH;
+  const { wallMaterials } = elevationMaterials;
 
   const sidingFloor1 = new THREE.Mesh(
-    buildCardinalWallBandGeometry(cleanPts, foundationTopY, firstTopY, 0, f1Frac),
+    buildFacadeBandGeometry(facadeFaces, foundationTopY, firstTopY, facadeHeights),
     wallMaterials
   );
   sidingFloor1.castShadow = true;
@@ -1384,7 +1206,7 @@ export function createNeighborhoodHomeRig(
   let sidingFloor2: THREE.Mesh | null = null;
   if (!isOneStory) {
     sidingFloor2 = new THREE.Mesh(
-      buildCardinalWallBandGeometry(cleanPts, firstTopY, eaveY, f1Frac, 1.0),
+      buildFacadeBandGeometry(facadeFaces, firstTopY, eaveY, facadeHeights),
       wallMaterials
     );
     sidingFloor2.castShadow = true;
@@ -1393,18 +1215,10 @@ export function createNeighborhoodHomeRig(
     pickables.push(sidingFloor2);
   }
 
-  // Coplanar flush above-grade foundation cladding directly beneath sidingFloor1
+  // Above-grade foundation continues the same elevation image down to the terrain
   const foundationCladdingMesh = new THREE.Mesh(
-    buildFlushFoundationCladdingGeometry(
-      cleanPts,
-      dem,
-      cx,
-      cz,
-      baseY,
-      basementFloorY,
-      foundationTopY + 0.01
-    ),
-    foundationCladMaterials
+    buildFacadeBandGeometry(facadeFaces, basementFloorY, foundationTopY, facadeHeights),
+    wallMaterials
   );
   foundationCladdingMesh.castShadow = true;
   foundationCladdingMesh.receiveShadow = true;
@@ -1458,7 +1272,6 @@ export function createNeighborhoodHomeRig(
   const applyHighlight = () => {
     const em = isHighlighted ? highlightEmissive : zeroEmissive;
     for (const m of wallMaterials) m.emissive.copy(em);
-    for (const m of foundationCladMaterials) m.emissive.copy(em);
     roofShingleMat.emissive.copy(em);
   };
 
@@ -1712,7 +1525,7 @@ export function createNeighborhoodHomeRig(
       isHighlighted = highlighted;
     },
     dispose: () => {
-      textures.dispose();
+      elevationMaterials.dispose();
       roofBadgeTex?.dispose();
     },
   };

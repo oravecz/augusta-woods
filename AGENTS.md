@@ -19,11 +19,13 @@ This repository reconstructs the **1990–2026** development of the **Augusta Wo
 - **Required filename format:** `<street num>_<directional>.jpg` (also supports `.jpeg`, `.png`, `.webp`), where `<directional>` is a compass facing: `n`, `ne`, `e`, `se`, `s`, `sw`, `w`, `nw` (for example: `7504_s.jpg`, `7504_se.jpg`, `7504_w.jpg`).
 - **Duplicate street number disambiguation:** Some house numbers exist on both Augusta Woods Ter and Frasier Rd (e.g., `7566`, `7582`). Verify Delaware County Auditor parcel IDs printed on the photo banner before mapping (`getElevationsForBuilding` in `src/data/elevationsLoader.ts`).
 
-### Texture Extraction & Directional Projection Rules
-- **Never render raw uncropped Auditor photos onto walls.** Strip bottom parcel-number/date banners, black pillarbox bars, sky, and foreground lawn (`src/scene/elevationTexturing.ts`).
-- **Oblique aerial renderings** (`_se`, `_w`, `_ne`, etc.) must be column-rectified (`drawRectifiedFacadeQuad`) onto upright wall rectangles, excluding surrounding trees, ground pads, and map UI markers.
-- **Directional wall mapping:** Use outward-normal-oriented per-cardinal wall geometry (`N`, `E`, `S`, `W`) with left-to-right viewer-aligned UVs (`buildDirectionalWallsGeometry`) so each supplied directional elevation maps onto its matching side of the home.
-- **Unphotographed sides:** Synthesize harmonized siding, stone/brick base skirts, trim, and window textures sampled from the home's own elevation photos so rear/missing elevations match seamlessly.
+### Elevation Wrap Rules
+- **One photo wraps one whole side.** `planFacadeWrap` (`src/scene/facadeWrap.ts`) groups the footprint's walls into four sides in the house's own rotated axes. Every jutting or recessed face on a side takes its own slice of one shared left-to-right span, so a photo is never repeated per face.
+- **Foundation included.** Each side has a single elevation image running from the lowest grade to the eave. The foundation, 1st-floor and 2nd-floor bands all sample that image (`buildFacadeBandGeometry` in `src/scene/homeCatalog.ts`).
+- **Photos are registered by hand** in `src/scene/facadePhotos.ts`. Each entry lists stations (where a wall corner meets the eave and the ground in the photo), an outline that removes roof and sky, and a siding sample used to match exposure and color. A new photo does nothing until it has an entry there.
+- **Never invent openings.** Sides without a usable photo, and faces hidden behind another wing, get the home's plain predominant siding color (`wallRgb`). Do not synthesize windows, doors, garage doors, stone skirts or walkouts.
+- **Check the parcel ID** printed on the Auditor banner against `parcels_meters.geojson` before naming a photo.
+- Self-check: `bun scripts/check-facade-wrap.ts`.
 - **Roofs:** Extract weathered shingle color/grain from the elevation photos and map onto pitched hipped roof geometry (with dormers, white fascia trim, and portico details where visible).
 
 ---
@@ -58,7 +60,7 @@ Every home enrolled in the detailed construction routine must follow this **9-mo
 ### Stage 4 — Roof Sheathing, Shingles, Elevation-Photo Siding & Finish (`p: 0.70 → 1.00`, ~12 weeks)
 1. **Contractor Work Van** (with roof ladder rack) drives into the property during roofing/siding installation, makes a mid-stage supply run, and drives cleanly off the property as completion approaches (`p: 0.945 → 0.99`).
 2. **Roof (`0.70 → 0.84`):** OSB roof sheathing closes over the open timber trusses (`0.70 → 0.76`), followed by the finished shingled hipped roof, white fascia trim, dormers, and roof accents matching the elevation photos (`0.76 → 0.84`).
-3. **Exterior Siding & Above-Grade Foundation Cladding (`0.78 → 0.96`):** Elevation-photo-textured siding, stone veneer skirts, garage doors, and portico/balcony trim wrap bottom-up over the inset stick-framed skeleton (1st floor → 2nd floor) with zero Z-fighting. All foundation walls exposed above finished grade (including sloped daylight/walkout basement walls) must also be clad down into terrain grade with matching stone veneer / walkout exterior textures so no raw concrete foundation remains exposed once completed.
+3. **Exterior Siding & Above-Grade Foundation Cladding (`0.78 → 0.96`):** Elevation-photo-textured siding and portico/balcony trim wrap bottom-up over the inset stick-framed skeleton (1st floor → 2nd floor) with zero Z-fighting. Foundation walls exposed above finished grade continue the same elevation image down to the terrain, so no raw concrete remains exposed once completed.
 4. **Site Finish (`0.91 → 1.00`):** Gravel construction drive transitions to finished residential concrete, staging/stakes clear away, lot turf restores, and the roof address badge appears.
 
 ### Vehicle Movement Standard
@@ -88,7 +90,7 @@ Every home enrolled in the detailed construction routine must follow this **9-mo
 ## Neighborhood Coverage & Rollout Architecture
 
 - **Active Full-Detail Neighborhood Scope:** All **22 primary platted residences on Augusta Woods Ct and Augusta Woods Ter** are enrolled in the elevation-photo / architectural texturing, pitched hipped roof, flush foundation cladding, and 9-month 4-stage multi-step construction routine:
-  - **7504 Augusta Woods Ter** uses the bespoke hero routine (`src/scene/construction7504.ts`) with custom portico, wrought-iron balcony, arched front dormer, and direct `7504_s.jpg` crops.
+  - **7504 Augusta Woods Ter** uses the bespoke hero routine (`src/scene/construction7504.ts`) with custom portico, wrought-iron balcony, and arched front dormer; its walls use the shared elevation wrap.
   - **All 21 other primary platted homes on Augusta Woods Ct & Augusta Woods Ter** (`4802`, `4832`, `4858`, `4863`, `4882`, `4889`, `4900`, `4907`, `4918`, `7475`, `7479`, `7482`, `7483`, `7528`, `7553`, `7560`, `7566`, `7572`, `7582`, `7601`, `7604`) use the generalized flush polygon builder (`src/scene/constructionHome.ts`) paired with their verified architectural style & elevation-photo profiles (`src/scene/homeCatalog.ts`, calibrated from `/elevations/` and Google Earth).
   - **Excluded legacy parcel:** `4914 Augusta Woods Ct` (1988, outside the platted subdivision) renders as a standard non-textured property like Frasier Rd homes (`findHomeStyleProfile` returns `null`).
   - Legacy pre-1990 home `7528 Augusta Woods Ter` (built 1985) renders complete from 1990 onward; the 21 homes built from 2000–2015 stagger naturally within their Auditor `YRBUILT` years and share a pooled construction vehicle fleet (`src/scene/constructionFleet.ts`, driving along real GIS street polylines via `buildLotAccessPlan`) and a unified multi-lot dynamic terrain excavation cutout layer (`src/scene/terrain.ts`).

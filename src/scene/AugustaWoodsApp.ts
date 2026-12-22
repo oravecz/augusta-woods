@@ -158,6 +158,8 @@ export class AugustaWoodsApp {
     sun.shadow.camera.top = 310;
     sun.shadow.camera.bottom = -310;
     sun.shadow.bias = -0.0005;
+    // About one shadow-map texel (0.57m); less self-shadows sunlit walls in stripes
+    sun.shadow.normalBias = 0.6;
     this.scene.add(sun);
 
     const rim = new THREE.DirectionalLight(0x88b4c9, 0.45);
