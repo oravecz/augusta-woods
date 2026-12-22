@@ -16,10 +16,14 @@ import {
   type LumberTruckRig,
   type TerrainRoadPath,
 } from "./constructionVehicles";
+import { getElevationsForBuilding } from "../data/elevationsLoader";
+import { planFacadeWrap } from "./facadeWrap";
 import {
-  create7504ElevationTextures,
-  type Hero7504Textures,
-} from "./elevationTexturing";
+  buildFacadeBandGeometry,
+  createHomeElevationMaterials,
+  type FacadeHeights,
+  type HomeStyleProfile,
+} from "./homeCatalog";
 import type { LotExcavationState } from "./terrain";
 import {
   DEFAULT_BUILD_DURATION_YEARS,
@@ -220,71 +224,6 @@ function buildHippedRoofGeometry(
 }
 
 /**
- * Build an individual upright textured facade panel with outward-facing CCW triangles
- * and viewer left-to-right horizontal UVs.
- */
-function buildFacadeQuad(
-  x0: number,
-  z0: number,
-  x1: number,
-  z1: number,
-  yBottom: number,
-  yTop: number,
-  outwardNormalXZ: [number, number],
-  uLeft = 0,
-  uRight = 1,
-  vBottom = 0,
-  vTop = 1
-): THREE.BufferGeometry {
-  // Viewer standing outside looking inward (-nx, 0, -nz) with up (0, 1, 0) has:
-  // right = forward x up = (-nx, 0, -nz) x (0, 1, 0) = (+nz, 0, -nx)
-  const dx = x1 - x0;
-  const dz = z1 - z0;
-  const rightX = outwardNormalXZ[1];
-  const rightZ = -outwardNormalXZ[0];
-  const align = dx * rightX + dz * rightZ;
-
-  const lx = align >= 0 ? x0 : x1;
-  const lz = align >= 0 ? z0 : z1;
-  const rx = align >= 0 ? x1 : x0;
-  const rz = align >= 0 ? z1 : z0;
-
-  // Outward CCW winding: (L_bot, R_bot, R_top) and (L_bot, R_top, L_top)
-  // Cross((R - L), (0, +H, 0)) = (rightX, 0, rightZ) x (0, H, 0) = (-H*rightZ, 0, H*rightX) = H*(nx, 0, nz)!
-  const positions = [
-    lx, yBottom, lz,
-    rx, yBottom, rz,
-    rx, yTop, rz,
-    lx, yBottom, lz,
-    rx, yTop, rz,
-    lx, yTop, lz,
-  ];
-  const [nx, nz] = outwardNormalXZ;
-  const normals = [
-    nx, 0, nz,
-    nx, 0, nz,
-    nx, 0, nz,
-    nx, 0, nz,
-    nx, 0, nz,
-    nx, 0, nz,
-  ];
-  const uvs = [
-    uLeft, vBottom,
-    uRight, vBottom,
-    uRight, vTop,
-    uLeft, vBottom,
-    uRight, vTop,
-    uLeft, vTop,
-  ];
-
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  return geom;
-}
-
-/**
  * Build a ribbon geometry draped onto terrain DEM along 7504's curved driveway.
  */
 function buildDrivewayGeometry(
@@ -416,6 +355,7 @@ function createRoofBadgeTexture7504(): THREE.CanvasTexture {
  */
 export function createPilotConstruction7504(
   building: JoinedBuilding,
+  profile: HomeStyleProfile,
   dataset: SpatialDataset
 ): PilotConstructionRig {
   const { dem, streets } = dataset;
@@ -459,7 +399,25 @@ export function createPilotConstruction7504(
   root.add(vehiclesRoot);
 
   const pickables: THREE.Object3D[] = [];
-  const textures: Hero7504Textures = create7504ElevationTextures();
+  const facadeFaces = planFacadeWrap(HOUSE_PERIMETER_PTS);
+  const gradeAt = (lx: number, lz: number): number =>
+    dem.sampleRelativeY(...alignedToWorldXZ(lx, lz)) - baseY;
+  const facadeHeights: FacadeHeights = {
+    eaveY: SECOND_TOP_Y,
+    bottomY: Math.min(...HOUSE_PERIMETER_PTS.map(([lx, lz]) => gradeAt(lx, lz))),
+    gradeAt,
+  };
+  const elevationMaterials = createHomeElevationMaterials(
+    profile,
+    getElevationsForBuilding(
+      dataset.elevations,
+      building.streetNumber,
+      building.address,
+      building.isAugustaWoods
+    ),
+    facadeFaces,
+    facadeHeights
+  );
   const accessPath: TerrainRoadPath = build7504AccessPath(streets, dem);
 
   // ---------------------------------------------------------------------------
@@ -1214,7 +1172,7 @@ export function createPilotConstruction7504(
   finishedRoofGroup.name = "finished-shingled-roof-7504";
   const roofShingleMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    map: textures.roofShingleTex,
+    map: elevationMaterials.roofShingleTexture,
     roughness: 0.88,
     metalness: 0.05,
   });
@@ -1325,82 +1283,20 @@ export function createPilotConstruction7504(
   pickables.push(mainShingleRoof, garageShingleRoof);
 
   // ---------------------------------------------------------------------------
-  // 6. Stage 4b: Exterior Elevation-Photo Siding, Stone Veneer & Front Portico
+  // 6. Stage 4b: Exterior Elevation-Photo Siding & Front Portico
   // ---------------------------------------------------------------------------
   const finishedExteriorGroup = new THREE.Group();
   finishedExteriorGroup.name = "finished-exterior-siding-7504";
 
-  const matSouthMain = new THREE.MeshStandardMaterial({
-    map: textures.southMainTex,
-    roughness: 0.76,
-    metalness: 0.02,
-  });
-  const matSouthUpperRight = new THREE.MeshStandardMaterial({
-    map: textures.southUpperRightTex,
-    roughness: 0.76,
-    metalness: 0.02,
-  });
-  const matSouthGarage = new THREE.MeshStandardMaterial({
-    map: textures.southGarageTex,
-    roughness: 0.76,
-    metalness: 0.02,
-  });
-  const matGarageReturn = new THREE.MeshStandardMaterial({
-    map: textures.garageReturnTex,
-    roughness: 0.78,
-    metalness: 0.02,
-  });
-  const matEast = new THREE.MeshStandardMaterial({
-    map: textures.eastGarageTex,
-    roughness: 0.76,
-    metalness: 0.03,
-  });
-  const matWest = new THREE.MeshStandardMaterial({
-    map: textures.westFacadeTex,
-    roughness: 0.78,
-    metalness: 0.02,
-  });
-  const matNorth = new THREE.MeshStandardMaterial({
-    map: textures.northRearTex,
-    roughness: 0.78,
-    metalness: 0.02,
-  });
-  const matFoundationStone = new THREE.MeshStandardMaterial({
-    map: textures.foundationStoneTex,
-    roughness: 0.88,
-    metalness: 0.02,
-  });
-  const matWalkoutRearFoundation = new THREE.MeshStandardMaterial({
-    map: textures.walkoutRearFoundationTex,
-    roughness: 0.86,
-    metalness: 0.02,
-  });
-  const exteriorWallMaterials = [
-    matSouthMain,
-    matSouthUpperRight,
-    matSouthGarage,
-    matGarageReturn,
-    matEast,
-    matWest,
-    matNorth,
-    matFoundationStone,
-    matWalkoutRearFoundation,
-  ];
+  const { wallMaterials } = elevationMaterials;
 
   // Split exterior walls into 1st-floor and 2nd-floor bands so siding visibly climbs from
   // ground floor up to 2nd floor over the open stick framing during Stage 4!
   const sidingFloor1 = new THREE.Group();
   const sidingFloor2 = new THREE.Group();
 
-  const mainH = SECOND_TOP_Y - FOUNDATION_TOP_Y;
-  const f1Frac = FIRST_FLOOR_H / mainH; // ~0.52
-
-  const addExteriorPanel = (
-    parent: THREE.Group,
-    geom: THREE.BufferGeometry,
-    mat: THREE.MeshStandardMaterial
-  ) => {
-    const mesh = new THREE.Mesh(geom, mat);
+  const addExteriorBand = (parent: THREE.Group, geom: THREE.BufferGeometry) => {
+    const mesh = new THREE.Mesh(geom, wallMaterials);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.userData.building = building;
@@ -1408,80 +1304,33 @@ export function createPilotConstruction7504(
     pickables.push(mesh);
   };
 
-  // --- First-floor elevation-photo walls (all strictly outward-facing!) ---
-  // South main wall facing South (+Z): 7504_s.jpg left facade (stone + portico entrance + lime-green door)
-  addExteriorPanel(
+  // The projecting garage wing is one storey; its walls stop at the garage eave
+  addExteriorBand(
     sidingFloor1,
-    buildFacadeQuad(MAIN_MIN_X, MAIN_MAX_Z, GARAGE_MIN_X, MAIN_MAX_Z, FOUNDATION_TOP_Y, FIRST_TOP_Y, [0, 1], 0, 1, 0, f1Frac),
-    matSouthMain
+    buildFacadeBandGeometry(
+      facadeFaces,
+      FOUNDATION_TOP_Y,
+      ({ a, b }) => (a[1] + b[1] > 2 * MAIN_MAX_Z + 0.01 ? GARAGE_TOP_Y : FIRST_TOP_Y),
+      facadeHeights
+    )
   );
-  // South projecting garage wing facing South (+Z): 7504_s.jpg right wing (twin windows + stone skirt)
-  addExteriorPanel(
-    sidingFloor1,
-    buildFacadeQuad(GARAGE_MIN_X, GARAGE_MAX_Z, GARAGE_MAX_X, GARAGE_MAX_Z, FOUNDATION_TOP_Y, GARAGE_TOP_Y, [0, 1], 0, 1, 0, 1),
-    matSouthGarage
-  );
-  // West return wall of projecting garage wing facing West (-X)
-  addExteriorPanel(
-    sidingFloor1,
-    buildFacadeQuad(GARAGE_MIN_X, GARAGE_MIN_Z, GARAGE_MIN_X, GARAGE_MAX_Z, FOUNDATION_TOP_Y, GARAGE_TOP_Y, [-1, 0], 0, 1, 0, 1),
-    matGarageReturn
-  );
-  // East garage wing wall facing East (+X): side-entry single + double white garage doors (7504_se.jpg)
-  addExteriorPanel(
-    sidingFloor1,
-    buildFacadeQuad(GARAGE_MAX_X, GARAGE_MIN_Z, GARAGE_MAX_X, GARAGE_MAX_Z, FOUNDATION_TOP_Y, GARAGE_TOP_Y, [1, 0], 0, 0.52, 0, 1),
-    matEast
-  );
-  // East main rear wall (1st floor) facing East (+X): service door + rear East windows
-  addExteriorPanel(
-    sidingFloor1,
-    buildFacadeQuad(MAIN_MAX_X, MAIN_MIN_Z, MAIN_MAX_X, MAIN_MAX_Z, FOUNDATION_TOP_Y, FIRST_TOP_Y, [1, 0], 0.52, 1.0, 0, f1Frac),
-    matEast
-  );
-  // West main wall (1st floor) facing West (-X)
-  addExteriorPanel(
-    sidingFloor1,
-    buildFacadeQuad(MAIN_MIN_X, MAIN_MIN_Z, MAIN_MIN_X, MAIN_MAX_Z, FOUNDATION_TOP_Y, FIRST_TOP_Y, [-1, 0], 0, 1, 0, f1Frac),
-    matWest
-  );
-  // North rear wall (1st floor) facing North (-Z)
-  addExteriorPanel(
-    sidingFloor1,
-    buildFacadeQuad(MAIN_MIN_X, MAIN_MIN_Z, MAIN_MAX_X, MAIN_MIN_Z, FOUNDATION_TOP_Y, FIRST_TOP_Y, [0, -1], 0, 1, 0, f1Frac),
-    matNorth
-  );
-
-  // --- Second-floor elevation-photo walls (all strictly outward-facing!) ---
-  // South 2nd-floor main left section aligned vertically right over the 1st-floor main wall & portico
-  addExteriorPanel(
+  // The 2nd floor covers only the main block but keeps its place on the full elevations
+  addExteriorBand(
     sidingFloor2,
-    buildFacadeQuad(MAIN_MIN_X, MAIN_MAX_Z, GARAGE_MIN_X, MAIN_MAX_Z, FIRST_TOP_Y, SECOND_TOP_Y, [0, 1], 0, 1, f1Frac, 1),
-    matSouthMain
-  );
-  // South 2nd-floor right section above/behind the projecting garage wing roof
-  addExteriorPanel(
-    sidingFloor2,
-    buildFacadeQuad(GARAGE_MIN_X, MAIN_MAX_Z, MAIN_MAX_X, MAIN_MAX_Z, FIRST_TOP_Y, SECOND_TOP_Y, [0, 1], 0, 1, 0, 1),
-    matSouthUpperRight
-  );
-  // East main wall 2nd floor facing East (+X)
-  addExteriorPanel(
-    sidingFloor2,
-    buildFacadeQuad(MAIN_MAX_X, MAIN_MIN_Z, MAIN_MAX_X, MAIN_MAX_Z, FIRST_TOP_Y, SECOND_TOP_Y, [1, 0], 0.52, 1.0, f1Frac, 1),
-    matEast
-  );
-  // West main wall 2nd floor facing West (-X)
-  addExteriorPanel(
-    sidingFloor2,
-    buildFacadeQuad(MAIN_MIN_X, MAIN_MIN_Z, MAIN_MIN_X, MAIN_MAX_Z, FIRST_TOP_Y, SECOND_TOP_Y, [-1, 0], 0, 1, f1Frac, 1),
-    matWest
-  );
-  // North rear wall 2nd floor facing North (-Z)
-  addExteriorPanel(
-    sidingFloor2,
-    buildFacadeQuad(MAIN_MIN_X, MAIN_MIN_Z, MAIN_MAX_X, MAIN_MIN_Z, FIRST_TOP_Y, SECOND_TOP_Y, [0, -1], 0, 1, f1Frac, 1),
-    matNorth
+    buildFacadeBandGeometry(
+      planFacadeWrap(
+        [
+          [MAIN_MIN_X, MAIN_MIN_Z],
+          [MAIN_MAX_X, MAIN_MIN_Z],
+          [MAIN_MAX_X, MAIN_MAX_Z],
+          [MAIN_MIN_X, MAIN_MAX_Z],
+        ],
+        HOUSE_PERIMETER_PTS
+      ),
+      FIRST_TOP_Y,
+      SECOND_TOP_Y,
+      facadeHeights
+    )
   );
 
   // --- 3D Architectural Portico, Balcony & Wrought-Iron Railing (7504_s.jpg) ---
@@ -1500,7 +1349,7 @@ export function createPilotConstruction7504(
 
   const porchStoneBase = new THREE.Mesh(
     new THREE.BoxGeometry(porticoW + 0.16, 1.35, porticoD + 0.2),
-    matFoundationStone
+    new THREE.MeshStandardMaterial({ color: 0xb9a78d, roughness: 0.88 })
   );
   porchStoneBase.position.set(porticoCX, FOUNDATION_TOP_Y - 0.84, PORTICO_MIN_Z + porticoD * 0.5);
   porchStoneBase.castShadow = true;
@@ -1552,50 +1401,18 @@ export function createPilotConstruction7504(
   finishedExteriorGroup.visible = false;
   alignedHouseRoot.add(finishedExteriorGroup);
 
-  // --- Above-grade Foundation Cladding Wrap (100% COPLANAR & FLUSH with the 6 perimeter
-  // exterior siding walls — 0.00m step, covering concrete walls from below lowest grade to FOUNDATION_TOP_Y!) ---
+  // Above-grade foundation continues the same elevation images down to the terrain
   const foundationCladdingGroup = new THREE.Group();
-  foundationCladdingGroup.name = "foundation-stone-cladding-7504";
-
-  const addFlushFoundationPanel = (
-    x0: number,
-    z0: number,
-    x1: number,
-    z1: number,
-    outwardNormalXZ: [number, number],
-    mat: THREE.MeshStandardMaterial,
-    uRepeat?: number
-  ) => {
-    const len = Math.hypot(x1 - x0, z1 - z0);
-    const geom = buildFacadeQuad(
-      x0,
-      z0,
-      x1,
-      z1,
+  foundationCladdingGroup.name = "foundation-cladding-7504";
+  addExteriorBand(
+    foundationCladdingGroup,
+    buildFacadeBandGeometry(
+      facadeFaces,
       BASEMENT_FLOOR_Y,
-      FOUNDATION_TOP_Y + 0.01,
-      outwardNormalXZ,
-      0,
-      uRepeat ?? len / 5.5,
-      0,
-      1
-    );
-    const mesh = new THREE.Mesh(geom, mat);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.userData.building = building;
-    foundationCladdingGroup.add(mesh);
-    pickables.push(mesh);
-  };
-
-  // Exact same 6 flush perimeter planes as sidingFloor1 & foundationWallBoxes!
-  addFlushFoundationPanel(MAIN_MIN_X, MAIN_MAX_Z, GARAGE_MIN_X, MAIN_MAX_Z, [0, 1], matFoundationStone);
-  addFlushFoundationPanel(GARAGE_MIN_X, GARAGE_MAX_Z, GARAGE_MAX_X, GARAGE_MAX_Z, [0, 1], matFoundationStone);
-  addFlushFoundationPanel(GARAGE_MIN_X, GARAGE_MIN_Z, GARAGE_MIN_X, GARAGE_MAX_Z, [-1, 0], matFoundationStone);
-  addFlushFoundationPanel(MAIN_MAX_X, MAIN_MIN_Z, MAIN_MAX_X, GARAGE_MAX_Z, [1, 0], matFoundationStone);
-  addFlushFoundationPanel(MAIN_MIN_X, MAIN_MIN_Z, MAIN_MIN_X, MAIN_MAX_Z, [-1, 0], matFoundationStone);
-  // North rear tall walkout foundation wall uses stone veneer with walkout basement windows
-  addFlushFoundationPanel(MAIN_MIN_X, MAIN_MIN_Z, MAIN_MAX_X, MAIN_MIN_Z, [0, -1], matWalkoutRearFoundation, 1);
+      FOUNDATION_TOP_Y,
+      facadeHeights
+    )
+  );
 
   foundationCladdingGroup.visible = false;
   alignedHouseRoot.add(foundationCladdingGroup);
@@ -1856,7 +1673,7 @@ export function createPilotConstruction7504(
     finishedExteriorGroup.visible = f1SidingT > 0.01;
     foundationCladdingGroup.visible = f1SidingT > 0.01;
     if (finishedExteriorGroup.visible) {
-      // Stone veneer / walkout foundation cladding climbs upward from basement grade to sill plate
+      // Foundation cladding climbs upward from basement grade to sill plate
       const fCladS = Math.max(0.02, f1SidingT);
       foundationCladdingGroup.scale.set(1, fCladS, 1);
       foundationCladdingGroup.position.y = BASEMENT_FLOOR_Y * (1 - fCladS);
@@ -2039,7 +1856,7 @@ export function createPilotConstruction7504(
 
     // Hover highlight emissive feedback
     const em = isHighlighted ? highlightEmissive : zeroEmissive;
-    for (const m of exteriorWallMaterials) m.emissive.copy(em);
+    for (const m of wallMaterials) m.emissive.copy(em);
     roofShingleMat.emissive.copy(em);
 
     return {
@@ -2070,7 +1887,7 @@ export function createPilotConstruction7504(
       isHighlighted = highlighted;
     },
     dispose: () => {
-      textures.dispose();
+      elevationMaterials.dispose();
       roofBadgeTex.dispose();
     },
   };

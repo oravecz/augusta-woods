@@ -23,17 +23,6 @@ const VALID_DIRS = new Set<CompassDirection>([
   "nw",
 ]);
 
-export const COMPASS_VECTORS: Record<CompassDirection, [number, number]> = {
-  n: [0, -1],
-  ne: [Math.SQRT1_2, -Math.SQRT1_2],
-  e: [1, 0],
-  se: [Math.SQRT1_2, Math.SQRT1_2],
-  s: [0, 1],
-  sw: [-Math.SQRT1_2, Math.SQRT1_2],
-  w: [-1, 0],
-  nw: [-Math.SQRT1_2, -Math.SQRT1_2],
-};
-
 /**
  * Elevation scope filter: `null` enables all supplied `<street num>_<directional>.jpg`
  * elevation files on Augusta Woods Ct & Augusta Woods Ter.
