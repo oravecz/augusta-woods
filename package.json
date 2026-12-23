@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "bun run build --base=./ --sourcemap=false",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "fetch-data": "node fetch-augusta-woods.ts"

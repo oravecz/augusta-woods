@@ -1,5 +1,13 @@
 # augusta-woods
 
+## GitHub Pages
+
+Run `bun install --frozen-lockfile` and `bun run build:pages` to build the site in `dist/`. The Pages build omits source maps and uses relative URLs so the scene, terrain and photos load under `/augusta-woods/`. The build uses the checked-in data and needs no GIS downloads.
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) checks pull requests into `develop`. Once **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**, pushes to `develop` publish the site. To publish without another push, run **Actions → GitHub Pages → Run workflow** on `develop`. Deployment is skipped while Pages is disabled.
+
+Publishing makes the site's files, including parcel records, ownership history and elevation photos, publicly accessible on this account. Review the county terms below before enabling Pages.
+
 ## Spatial Data Artifacts & Pipeline Role
 
 To reconstruct the 1984–2026 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project combines GIS vector layers, a ground elevation model and historical imagery. The canopy reconstruction uses a separate local survey cache.

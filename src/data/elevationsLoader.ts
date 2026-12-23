@@ -66,7 +66,7 @@ export async function loadElevationsManifest(): Promise<ElevationCollection> {
   const entries: ElevationManifestEntry[] = [];
 
   try {
-    const resp = await fetch("/elevations/manifest.json");
+    const resp = await fetch("./elevations/manifest.json");
     if (!resp.ok) {
       return { byStreetNumber, entries };
     }
@@ -80,7 +80,7 @@ export async function loadElevationsManifest(): Promise<ElevationCollection> {
         file: raw.file,
         streetNumber: String(raw.streetNumber),
         direction: dir,
-        url: `/elevations/${encodeURIComponent(raw.file)}`,
+        url: `./elevations/${encodeURIComponent(raw.file)}`,
       };
       entries.push(entry);
       const list = byStreetNumber.get(entry.streetNumber) ?? [];
