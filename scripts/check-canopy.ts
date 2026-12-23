@@ -104,6 +104,7 @@ const sample = (x: number, z: number) => {
     phase2: +(phase === "AUGUSTA WOODS 2"),
     context: +!phase,
     road: +!lots.some((r) => isInside(x, z, r)),
+    exempt: +isInside(x, z, lot("4914 AUGUSTA WOODS CT")),
   };
 };
 const rig = createForestRig({ dem, canopy: crowns, streets, buildings: sites, mask: { sample } });
@@ -171,6 +172,28 @@ assert.ok(
   }),
   "7572 landscaping should grow in"
 );
+
+// From the 1996 sale on, 4914's crowns, and only its, take the color of a lot outside the deed restrictions
+const exemptRing = lot("4914 AUGUSTA WOODS CT");
+const pale = (year: number) => {
+  rig.updateYear(year);
+  let count = 0;
+  for (const mesh of rig.group.children as THREE.InstancedMesh<THREE.InstancedBufferGeometry>[]) {
+    for (let i = 0; i < mesh.geometry.instanceCount; i++) {
+      const [x, z] = [mesh.instanceMatrix.array[i * 16 + 12], mesh.instanceMatrix.array[i * 16 + 14]];
+      const isPale = mesh.instanceColor!.array[i * 3] > 1;
+      if (!isPale) continue;
+      assert.ok(isInside(x, z, exemptRing), `crown color at ${x},${z}`);
+      count++;
+    }
+  }
+  return count;
+};
+assert.equal(pale(1996), 0);
+assert.equal(pale(2026), [...last.keys()].filter((k) => isInside(...(k.split(",").map(Number) as [number, number]), exemptRing)).length);
+rig.setZonesVisible(false);
+assert.equal(pale(2026), 0, "Dev Zones off hides the color");
+rig.setZonesVisible(true);
 
 // During excavation, leave enough room for the articulated backhoe and the trucks.
 // At 4858, inferred Jan-2005 planting predates its estimated April start. The

@@ -72,7 +72,6 @@ export interface GisUpdateResult {
 export interface GisLayersRig {
   group: THREE.Group;
   buildingPickables: THREE.Object3D[];
-  pilotBuilding: JoinedBuilding | null;
   updateYear: (year: number, elapsedSec?: number) => GisUpdateResult;
   updateLiveBuilds: (year: number, elapsedSec: number) => GisUpdateResult;
   updateCameraBearing: (bearingRad: number) => void;
@@ -948,7 +947,6 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
   return {
     group,
     buildingPickables,
-    pilotBuilding: pilotRig?.building ?? null,
     updateYear,
     updateLiveBuilds,
     updateCameraBearing,

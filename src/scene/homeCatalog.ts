@@ -16,7 +16,7 @@ export interface HomeStyleProfile {
 /**
  * Verified architectural profiles for all 22 primary subdivision residences on Augusta Woods Ct
  * and Augusta Woods Ter, derived directly from the 35 supplied `/elevations/` photos.
- * Note: 4914 Augusta Woods Ct (1988 legacy estate outside the platted subdivision) is intentionally
+ * Note: 4914 Augusta Woods Ct (1988 house on Lot 3867, older than the plat) is intentionally
  * excluded so it renders as a standard non-textured property like Frasier Rd homes.
  */
 export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [

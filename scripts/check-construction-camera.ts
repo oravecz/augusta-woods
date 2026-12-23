@@ -149,10 +149,8 @@ for (let i = 0; i <= 2_000; i++) {
   assert.ok([...position.toArray(), ...target.toArray()].every(Number.isFinite), "Finite spline output");
   terrainSpline.evaluate(year, 123, position, target);
   minimumClearance = Math.min(minimumClearance, position.y - ground(position.x, position.z));
-  terrainSpline.evaluate7504Orbit(123, progress, position, target);
-  minimumClearance = Math.min(minimumClearance, position.y - ground(position.x, position.z));
 }
-assert.ok(minimumClearance >= 12 - 1e-9, "Both camera modes clear varying terrain by at least 12m");
+assert.ok(minimumClearance >= 12 - 1e-9, "The camera clears varying terrain by at least 12m");
 
 // Sample in scroll progress, the spline's parameter. Terrain clamping is excluded
 // here because contact with the clearance envelope can introduce its own corner.

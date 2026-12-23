@@ -38,15 +38,11 @@ const loadingProgress = document.getElementById("loading-progress")!;
 
 const backendBadge = document.getElementById("backend-badge")!;
 const fpsBadge = document.getElementById("fps-badge")!;
-const hudCadence = document.getElementById("hud-cadence")!;
 const hudYear = document.getElementById("hud-year")!;
 const hudHomes = document.getElementById("hud-homes")!;
 
 const yearSlider = document.getElementById("year-slider") as HTMLInputElement;
 const orbitToggle = document.getElementById("orbit-toggle") as HTMLButtonElement;
-const focus7504Toggle = document.getElementById(
-  "focus-7504-toggle"
-) as HTMLButtonElement;
 const stepPrevBtn = document.getElementById("step-prev") as HTMLButtonElement;
 const stepNextBtn = document.getElementById("step-next") as HTMLButtonElement;
 const stepPlayBtn = document.getElementById("step-play") as HTMLButtonElement;
@@ -87,7 +83,6 @@ let syncedScrollY = NaN;
 let activeEraIndex = -1;
 let navEraIndex = -1;
 let isPlaying = false;
-let focus7504Active = false;
 let currentTimelineYear = TIMELINE_START_YEAR;
 let hoveredBuilding: JoinedBuilding | null = null;
 
@@ -200,12 +195,10 @@ async function bootstrap(): Promise<void> {
       onYearUpdated: (
         year,
         builtCount,
-        pilotStage,
         segment: TimelineSegment
       ) => {
         currentTimelineYear = year;
         hudYear.textContent = formatTimelineDate(year);
-        hudCadence.textContent = segment.cadenceLabel;
         stepPrevBtn.textContent = `◀ -${segment.shortStepLabel}`;
         stepNextBtn.textContent = `+${segment.shortStepLabel} ▶`;
         hudHomes.textContent = `${builtCount} / ${totalAwHomes}`;
@@ -215,11 +208,6 @@ async function bootstrap(): Promise<void> {
         if (isPlaying) {
           syncScrollToProgress(yearToProgress(app.getTargetYear()));
           if (app.getTargetYear() >= TIMELINE_END_YEAR) stopPlayback();
-        }
-        // Keep focus while easing backwards into the build from a later date.
-        if (focus7504Active && pilotStage?.completed && app.getTargetYear() >= year) {
-          focus7504Active = false;
-          focus7504Toggle.classList.remove("is-active");
         }
         if (hoveredBuilding) {
           renderInspector(hoveredBuilding);
@@ -376,11 +364,6 @@ async function bootstrap(): Promise<void> {
   const setOrbitMode = (enabled: boolean): void => {
     orbitToggle.classList.toggle("is-active", enabled);
     document.body.classList.toggle("is-orbit-mode", enabled);
-    if (enabled && focus7504Active) {
-      focus7504Active = false;
-      focus7504Toggle.classList.remove("is-active");
-      app.setFocus7504Mode(false);
-    }
     app.setOrbitMode(enabled);
   };
 
@@ -388,25 +371,8 @@ async function bootstrap(): Promise<void> {
     setOrbitMode(!orbitToggle.classList.contains("is-active"));
   });
 
-  const jumpTo7504Build = (): void => {
-    stopPlayback();
-    focus7504Active = true;
-    focus7504Toggle.classList.add("is-active");
-    setOrbitMode(false);
-    // Ride the continuous C1 timeline spline right into 7504's orbiting showcase (never statically locked)
-    app.setFocus7504Mode(false);
-    setTimelineYear(app.getPilotBuildStartYear());
-  };
-
-  focus7504Toggle.addEventListener("click", () => {
-    jumpTo7504Build();
-  });
-
   const jumpTo = (year: number): void => {
     stopPlayback();
-    focus7504Active = false;
-    focus7504Toggle.classList.remove("is-active");
-    app.setFocus7504Mode(false);
     setTimelineYear(year);
   };
 

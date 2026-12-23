@@ -1,7 +1,6 @@
 import * as THREE from "three/webgpu";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { loadSpatialDataset } from "../data/spatialLoader";
-import { constructionProgressAtYear, getConstructionTiming, timingForAddress } from "../data/constructionTiming";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
   createTimelineCameraSpline,
@@ -25,13 +24,11 @@ import {
   clampYear,
   getSegmentForYear,
   progressToStaggeredYear,
-  snapYearToTimelineStep,
   stepIndexToYear,
   PLAYBACK_SECONDS_PER_STEP,
   TIMELINE_START_YEAR,
   yearToStepIndex,
   yearToStepIndexFloat,
-  type ConstructionStageSummary,
   type TimelineSegment,
 } from "./timeline";
 
@@ -51,7 +48,6 @@ export interface AppCallbacks {
   onYearUpdated?: (
     year: number,
     augustaWoodsBuiltCount: number,
-    pilotStage: ConstructionStageSummary | null,
     segment: TimelineSegment
   ) => void;
   onFpsUpdated?: (fps: number) => void;
@@ -80,7 +76,6 @@ export class AugustaWoodsApp {
   private isPlaying = false;
   private lastAppliedYear = -1;
   private isOrbitMode = false;
-  private isFocus7504Mode = false;
 
   private desiredCamPos = new THREE.Vector3(
     ...TIMELINE_CAMERA_WAYPOINTS[0].position
@@ -252,19 +247,6 @@ export class AugustaWoodsApp {
 
   private updateCameraGoalForFrame(): void {
     if (this.isOrbitMode || !this.cameraSpline) return;
-    if (this.isFocus7504Mode) {
-      const timing = this.gisRig?.pilotBuilding
-        ? getConstructionTiming(this.gisRig.pilotBuilding) : timingForAddress("7504 AUGUSTA WOODS TER", 2006);
-      const p = Math.max(0, Math.min(1, constructionProgressAtYear(this.displayYear, timing)));
-      this.cameraSpline.evaluate7504Orbit(
-        this.elapsedSec,
-        p,
-        this.desiredCamPos,
-        this.desiredCamTarget
-      );
-      return;
-    }
-
     // Continuous C1 drone flight driven frame-by-frame by smooth displayYear
     this.cameraSpline.evaluate(
       this.displayYear,
@@ -314,36 +296,13 @@ export class AugustaWoodsApp {
     return this.targetYear;
   }
 
-  getPilotBuildStartYear(): number {
-    const timing = this.gisRig?.pilotBuilding
-      ? getConstructionTiming(this.gisRig.pilotBuilding) : timingForAddress("7504 AUGUSTA WOODS TER", 2006);
-    return snapYearToTimelineStep(timing.startYear);
-  }
-
   setOrbitMode(enabled: boolean): void {
     this.isOrbitMode = enabled;
     this.controls.enabled = enabled;
     // OrbitControls sets touch-action: none even when disabled. Let swipes scroll the story.
     this.renderer.domElement.style.touchAction = enabled ? "none" : "auto";
     if (enabled) {
-      this.isFocus7504Mode = false;
       this.controls.target.copy(this.activeCamTarget);
-      this.controls.update();
-    }
-  }
-
-  setFocus7504Mode(enabled: boolean): void {
-    this.isFocus7504Mode = enabled;
-    if (enabled && this.isOrbitMode && this.cameraSpline) {
-      this.cameraSpline.evaluate7504Orbit(
-        this.elapsedSec,
-        0,
-        this.desiredCamPos,
-        this.desiredCamTarget
-      );
-      this.camera.position.copy(this.desiredCamPos);
-      this.controls.target.copy(this.desiredCamTarget);
-      this.activeCamTarget.copy(this.desiredCamTarget);
       this.controls.update();
     }
   }
@@ -372,6 +331,7 @@ export class AugustaWoodsApp {
       this.terrainRig.setContoursVisible(visible);
     } else if (layer === "zones") {
       this.terrainRig.setZonesVisible(visible);
+      this.forestRig.setZonesVisible(visible);
       this.labelsRig?.setDevZonesVisible(visible);
     } else if (layer === "streetLabels") {
       this.labelsRig?.setStreetLabelsVisible(visible);
@@ -400,7 +360,6 @@ export class AugustaWoodsApp {
     this.callbacks.onYearUpdated?.(
       year,
       res.augustaWoodsBuiltCount,
-      res.pilotStage,
       getSegmentForYear(year)
     );
   }

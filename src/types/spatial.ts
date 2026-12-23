@@ -199,7 +199,7 @@ export interface DemSampler {
 export interface SpatialMask {
   width: number;
   height: number;
-  data: Uint8Array; // RGBA: R=Phase1, G=Phase2, B=RoadCorridor, A=ContextDeveloped
+  data: Uint8Array; // RGBA: R=Phase1 without 4914, G=Phase2, B=RoadCorridor, A=ContextDeveloped
   zoneColorData: Uint8Array; // RGBA: RGB=landowner or development color, A=coverage (0 on open roads)
   /** Recolor zoneColorData for the owners at `year`; true if anything changed. */
   paintOwners: (year: number) => boolean;
@@ -208,6 +208,8 @@ export interface SpatialMask {
     phase2: number;
     road: number;
     context: number;
+    /** 1 on 4914 Augusta Woods Ct; see EXEMPT_LOT. */
+    exempt: number;
   };
 }
 

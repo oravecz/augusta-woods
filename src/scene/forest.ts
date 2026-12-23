@@ -5,7 +5,7 @@ import type { CanopyRecord, SpatialDataset } from "../types/spatial";
 import { buildLotAccessPlan } from "./constructionVehicles";
 import { findHomeStyleProfile } from "./homeCatalog";
 import { createInstanceBatch } from "./instanceBatch";
-import { OPEN_FIELDS, developedYear, isInside } from "./landOwners";
+import { EXEMPT_LOT, OPEN_FIELDS, developedYear, isInside } from "./landOwners";
 import { isPondOrBank } from "./pond";
 import { isOnOldDriveOrBarn } from "./preDevelopment";
 import { TIMELINE_START_YEAR } from "./timeline";
@@ -14,11 +14,15 @@ import { createFoliageTexture, createTreeGeometry } from "./treeGeometry";
 /** The county LiDAR survey that measured today's tree heights. */
 const SURVEY_YEAR = 2026;
 
+/** Turns the green crowns on the exempt lot pale, to match its ground. */
+const EXEMPT_TINT = new THREE.Color(3.4, 1.7, 4.2);
+
 export interface ForestRig {
   group: THREE.Group;
   treeCount: number;
   updateYear: (year: number) => void;
   setVisible: (visible: boolean) => void;
+  setZonesVisible: (visible: boolean) => void;
   dispose: () => void;
 }
 
@@ -75,7 +79,7 @@ function planTrees(data: ForestData) {
     if (isPondOrBank(data.dem, x, z) || isOnOldDriveOrBarn(x, z, planted)) continue;
     if (planted <= 1997 && OPEN_FIELDS.some((ring) => isInside(x, z, ring))) continue;
 
-    const { phase1, phase2, road } = data.mask.sample(x, z);
+    const { phase1, phase2, road, exempt } = data.mask.sample(x, z);
     // The model's 2006 cutoff means a stand disappeared by the first laser survey.
     // Only these inferred losses and future roadbeds follow grading. Keep the other crowns.
     let end = loss || Infinity;
@@ -126,6 +130,7 @@ function planTrees(data: ForestData) {
       end,
       form,
       tint,
+      exempt: exempt > 0.5,
       angle: seed,
       aspect: 0.84 + 0.28 * variation,
     });
@@ -181,9 +186,11 @@ export function createForestRig(data: ForestData): ForestRig {
 
   const transform = new THREE.Object3D();
   let lastYear: number;
+  let zonesVisible = true;
   function updateYear(year: number) {
     if (year === lastYear) return;
     lastYear = year;
+    const showExempt = zonesVisible && year >= EXEMPT_LOT.from;
     for (const { mesh, members } of batches) {
       let count = 0;
       for (const t of members) {
@@ -197,7 +204,7 @@ export function createForestRig(data: ForestData): ForestRig {
         transform.scale.set(radius, t.height * scale, radius * t.aspect);
         transform.updateMatrix();
         mesh.setMatrixAt(count, transform.matrix);
-        mesh.setColorAt(count++, t.tint);
+        mesh.setColorAt(count++, showExempt && t.exempt ? EXEMPT_TINT : t.tint);
       }
       mesh.geometry.instanceCount = count;
       mesh.instanceMatrix.needsUpdate = true;
@@ -211,6 +218,12 @@ export function createForestRig(data: ForestData): ForestRig {
     updateYear,
     setVisible: (visible) => {
       group.visible = visible;
+    },
+    setZonesVisible: (visible) => {
+      zonesVisible = visible;
+      const year = lastYear;
+      lastYear = NaN;
+      updateYear(year);
     },
     dispose() {
       for (const { mesh } of batches) {
