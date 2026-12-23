@@ -90,10 +90,9 @@ export function createCameraFraming(dem?: DemSampler, buildings: readonly Joined
     } else subject = boxSubject(MILESTONE_REGION_BOUNDS[ch.focus.region], ground);
     const start = milestoneSteps[i], next = milestoneSteps[i + 1] ?? Infinity;
     // Path smoothing trails by about a step, so settle on the area just before its card opens.
-    const hold = ch.focus.holdSteps ?? MILESTONE_FOCUS_STEPS;
     return { ...subject, start, yields: selected.length ? 1 : 0.35, lead: leads[i], settled: start - Math.min(1.5, leads[i] / 3),
-      releaseStart: Math.min(start + hold, next - (leads[i + 1] ?? 0)),
-      releaseEnd: Math.min(start + hold + 3, next) };
+      releaseStart: Math.min(start + MILESTONE_FOCUS_STEPS, next - (leads[i + 1] ?? 0)),
+      releaseEnd: Math.min(start + MILESTONE_FOCUS_STEPS + 3, next) };
   });
   const subjects: Subject[] = [...activity, ...milestones];
   const weights = new Float64Array(subjects.length);

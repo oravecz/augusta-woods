@@ -13,8 +13,7 @@ export interface EraChapter {
   /** Short name beside the previous/next arrows. */
   label: string;
   body: string;
-  /** `holdSteps` keeps the camera on this subject past the usual opening steps. */
-  focus: { region: MilestoneRegion; addresses?: string[]; holdSteps?: number };
+  focus: { region: MilestoneRegion; addresses?: string[] };
 }
 
 // A single ordered narrative/focus schedule keeps each card and camera on the same event.
@@ -240,15 +239,6 @@ const chapters: EraChapter[] = [
     body: "Augusta Land Corporation sets up a nonprofit for each plat. The first directors are Steven Smith, Jason Nichols and Patricia Turover for the Augusta Woods HOA, and John Kwasnik, David Shaver and Richard Shoaf for the Augusta Woods II HOA. The developer's John Hopfinger is statutory agent for both.",
   },
   {
-    minYear: constructionDateToYear("2009-12-18"),
-    era: "December 18, 2009",
-    title: "Ohio cancels the Augusta Woods HOA and Augusta Woods II HOA",
-    id: "hoa-cancellation",
-    label: "HOAs cancelled",
-    focus: { region: "neighborhood" },
-    body: "Neither HOA had filed the statement of continued existence that the state requires from nonprofits.",
-  },
-  {
     minYear: constructionDateToYear("2011-12-15"),
     era: "December 15, 2011",
     title: "Augusta Land Corporation is dissolved",
@@ -260,13 +250,13 @@ const chapters: EraChapter[] = [
   {
     minYear: constructionDateToYear("2012-11-08"),
     era: "November 2012",
-    title: "Both HOAs are reinstated with new statutory agents",
-    id: "hoa-reinstatement",
-    label: "HOAs reinstated",
+    title: "Both HOAs name new statutory agents",
+    id: "hoa-new-agents",
+    label: "New statutory agents",
     focus: { region: "neighborhood" },
     // Ohio filings 201231301114/5 and 201232601344/5. The state indexed the second agent form under
     // the Augusta Woods HOA's number, but the form names the Augusta Woods II HOA.
-    body: "The state reinstates the Augusta Woods HOA on November 8, and Steven Smith replaces John Hopfinger as its statutory agent, the person who receives its legal notices. The Augusta Woods II HOA follows on November 20 with John Kwasnik as its agent.",
+    body: "On November 8, Steven Smith replaces John Hopfinger as the Augusta Woods HOA's statutory agent, the person who receives its legal notices. John Kwasnik becomes the Augusta Woods II HOA's agent on November 20.",
   },
   {
     minYear: constructionDateToYear("2015-08-11"),
@@ -280,20 +270,11 @@ const chapters: EraChapter[] = [
   {
     minYear: constructionDateToYear("2017-11-27"),
     era: "November 27, 2017",
-    title: "Ohio cancels the Augusta Woods HOA again",
+    title: "Ohio cancels the Augusta Woods HOA",
     id: "phase1-hoa-cancellation",
-    label: "HOA cancelled again",
+    label: "HOA cancelled",
     focus: { region: "phase1" },
     body: "The state cancels the Augusta Woods HOA for not filing its statement of continued existence. It is never reinstated. The Augusta Woods II HOA had renewed on October 18.",
-  },
-  {
-    minYear: constructionDateToYear("2022-07-22"),
-    era: "July 22, 2022",
-    title: "Augusta Woods II HOA renews again",
-    id: "phase2-hoa-renewal",
-    label: "Second HOA renews",
-    focus: { region: "phase2" },
-    body: "The Augusta Woods II HOA files its next renewal with the state. It is the only one of the two HOAs still active.",
   },
   {
     // Ohio filing 202319805628.
@@ -332,24 +313,6 @@ const chapters: EraChapter[] = [
     title: "Lot 3871 receives a home permit",
     body: "The township issues the home permit for 4863 Augusta Woods Court, Lot 3871, on June 23. The county reports the subdivision roads complete on June 26. Frasier Road home permits had been issued on May 19.",
     focus: { region: "court", addresses: ["4863 AUGUSTA WOODS CT"] },
-  },
-  {
-    id: "7504-permit",
-    label: "7504 permit",
-    minYear: timingForAddress("7504 AUGUSTA WOODS TER", 2006).startYear,
-    era: "December 8, 2005",
-    title: "A home permit for 7504 Augusta Woods Terrace",
-    body: "The township issues the original home permit for Lot 5610. A dated inspection records its foundation on February 1, 2006.",
-    focus: { region: "phase2", addresses: ["7504 AUGUSTA WOODS TER"], holdSteps: 20 },
-  },
-  {
-    id: "7504-zoning-compliance",
-    label: "7504 approved",
-    minYear: timingForAddress("7504 AUGUSTA WOODS TER", 2006).endYear,
-    era: "October 12, 2006",
-    title: "7504 receives final zoning compliance",
-    body: "The township issues the final zoning certificate for 7504 Augusta Woods Terrace, two days after its site inspection passed.",
-    focus: { region: "phase2", addresses: ["7504 AUGUSTA WOODS TER"] },
   },
 ];
 

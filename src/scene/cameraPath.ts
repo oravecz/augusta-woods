@@ -271,12 +271,6 @@ export interface TimelineCameraSpline {
     outTarget: THREE.Vector3,
     viewport?: CameraViewport
   ) => void;
-  evaluate7504Orbit: (
-    elapsedSec: number,
-    buildProgress01: number,
-    outPos: THREE.Vector3,
-    outTarget: THREE.Vector3
-  ) => void;
 }
 
 export function createTimelineCameraSpline(
@@ -434,34 +428,5 @@ export function createTimelineCameraSpline(
     clampAboveTerrain(outPos);
   };
 
-  const evaluate7504Orbit = (
-    elapsedSec: number,
-    buildProgress01: number,
-    outPos: THREE.Vector3,
-    outTarget: THREE.Vector3
-  ): void => {
-    // Continuous scenic arc around 7504 Augusta Woods Ter (centroid -114.3, 21.6, -129.9),
-    // smoothly driven by BOTH construction progress and gentle live orbital flow
-    const cx = -114.0;
-    const cy = 25.0;
-    const cz = -126.5;
-
-    // Sweeps continuously from ESE -> SE -> S -> SW -> back so South/East/West elevations & driveway stay alive
-    const angle =
-      0.55 +
-      buildProgress01 * 1.45 +
-      Math.sin(elapsedSec * 0.16) * 0.58;
-    const radius = 56 + Math.cos(elapsedSec * 0.11) * 7.5;
-    const height = 40 + Math.sin(elapsedSec * 0.14) * 5.0;
-
-    outPos.set(
-      cx + Math.cos(angle) * radius,
-      height,
-      cz + Math.sin(angle) * radius
-    );
-    outTarget.set(cx, cy, cz);
-    clampAboveTerrain(outPos);
-  };
-
-  return { evaluate, evaluate7504Orbit };
+  return { evaluate };
 }

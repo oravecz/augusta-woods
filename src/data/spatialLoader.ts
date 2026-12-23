@@ -14,7 +14,7 @@ import type {
   StreetProperties,
   SubdivisionManifest,
 } from "../types/spatial";
-import { HOLDINGS, ZONE_SINCE, developedYear } from "../scene/landOwners";
+import { EXEMPT_LOT, HOLDINGS, ZONE_SINCE, developedYear } from "../scene/landOwners";
 import { TIMELINE_START_YEAR } from "../scene/timeline";
 import { loadElevationsManifest } from "./elevationsLoader";
 
@@ -354,6 +354,13 @@ function buildSpatialMaskAndZones(
     }
   }
 
+  // Blue marks the exempt lot
+  const exemptLot = parcels.features.find((f) => f.properties.PARCEL_NO === EXEMPT_LOT.parcelNo);
+  phaseLayer.ctx.beginPath();
+  for (const r of extractOuterRings(exemptLot?.geometry ?? null)) traceRing(phaseLayer.ctx, r);
+  phaseLayer.ctx.fillStyle = "rgb(255, 0, 255)";
+  phaseLayer.ctx.fill();
+
   // 2. Exact Road Right-of-Way & Cul-de-Sac Mask:
   // Every parcel stops at the exact drawn road & cul-de-sac boundary, so the
   // complement of all parcel polygons IS the exact road & cul-de-sac outline.
@@ -485,7 +492,7 @@ function buildSpatialMaskAndZones(
       // Context developed mask (A channel): any surrounding parcel not in road ROW
       const ctx = p1 < 128 && p2 < 128 && zAlpha > 128 && road < 128 ? 255 : 0;
 
-      data[idx] = p1;
+      data[idx] = Math.max(0, p1 - phasePx[idx + 2]);
       data[idx + 1] = p2;
       data[idx + 2] = road;
       data[idx + 3] = ctx;
@@ -553,7 +560,7 @@ function buildSpatialMaskAndZones(
     let sumX = 0;
     let sumZ = 0;
     for (let idx = 0; idx < alpha.length; idx += 4) {
-      if (alpha[idx + 3] < 128 || data[idx] > 128 || data[idx + 1] > 128) continue;
+      if (alpha[idx + 3] < 128 || phasePx[idx] > 128 || phasePx[idx + 1] > 128) continue;
       const px = idx / 4;
       const x = (((px % width) + 0.5) / width - 0.5) * manifest.extentMeters.widthX;
       const z = ((Math.floor(px / width) + 0.5) / height - 0.5) * manifest.extentMeters.depthZ;
@@ -565,8 +572,21 @@ function buildSpatialMaskAndZones(
       sumX += x;
       sumZ += z;
     }
-    return { ...h, pixels, centroid: [sumX / pixels.length, sumZ / pixels.length] };
+    return { ...h, isAugustaWoods: false, pixels, centroid: [sumX / pixels.length, sumZ / pixels.length] };
   });
+
+  const exemptPixels: number[] = [];
+  for (let idx = 0; idx < phasePx.length; idx += 4) if (phasePx[idx + 2] > 128) exemptPixels.push(idx);
+  const exemptRing = extractOuterRings(exemptLot?.geometry ?? null)[0] ?? [];
+  const middle = (axis: 0 | 1) => {
+    const values = exemptRing.map((p) => p[axis]);
+    return (Math.min(...values) + Math.max(...values)) / 2;
+  };
+  for (const label of EXEMPT_LOT.labels) {
+    holdings.push({
+      ...label, rgb: EXEMPT_LOT.rgb, land: [], isAugustaWoods: true, pixels: exemptPixels, centroid: [middle(0), middle(1)],
+    });
+  }
 
   const todayColors = zoneColorData.slice();
   let painted = "";
@@ -601,7 +621,7 @@ function buildSpatialMaskAndZones(
       label: h.label,
       colorHex: `#${h.rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`,
       rgb: h.rgb,
-      isAugustaWoods: false,
+      isAugustaWoods: h.isAugustaWoods,
       centroidXZ,
       elevationY: dem.sampleRelativeY(...centroidXZ),
       startYear: h.from,
@@ -635,10 +655,11 @@ function buildSpatialMaskAndZones(
     );
     const idx = (row * width + col) * 4;
     return {
-      phase1: data[idx] / 255,
+      phase1: phasePx[idx] / 255,
       phase2: data[idx + 1] / 255,
       road: data[idx + 2] / 255,
       context: data[idx + 3] / 255,
+      exempt: phasePx[idx + 2] / 255,
     };
   };
 

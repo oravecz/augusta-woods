@@ -28,7 +28,6 @@ export interface TimelineSegment {
   startStep: number;
   endStep: number;
   isBuildPeriod: boolean;
-  cadenceLabel: string;
   shortStepLabel: string;
 }
 
@@ -39,7 +38,6 @@ interface RawTimelineSegment {
   endYear: number;
   steps: number;
   isBuildPeriod: boolean;
-  cadenceLabel: string;
   shortStepLabel: string;
 }
 
@@ -88,7 +86,6 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     endYear: MAIN_BUILDOUT_START,
     steps: quietSteps(TIMELINE_START_YEAR, MAIN_BUILDOUT_START),
     isBuildPeriod: false,
-    cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
   },
   {
@@ -98,7 +95,6 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     endYear: MAIN_BUILDOUT_END,
     steps: mainBuildoutBounds.steps,
     isBuildPeriod: true,
-    cadenceLabel: "2 wks/step · Home Build",
     shortStepLabel: "2w",
   },
   {
@@ -108,7 +104,6 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     endYear: INFILL_BUILD_START,
     steps: quietSteps(MAIN_BUILDOUT_END, INFILL_BUILD_START),
     isBuildPeriod: false,
-    cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
   },
   {
@@ -118,7 +113,6 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     endYear: INFILL_BUILD_END,
     steps: infillBounds.steps,
     isBuildPeriod: true,
-    cadenceLabel: "2 wks/step · Home Build",
     shortStepLabel: "2w",
   },
   {
@@ -128,7 +122,6 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     endYear: TIMELINE_END_YEAR,
     steps: quietSteps(INFILL_BUILD_END, TIMELINE_END_YEAR),
     isBuildPeriod: false,
-    cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
   },
 ];

@@ -65,7 +65,7 @@ const dataset: SpatialDataset = {
   mask: {
     width: 1, height: 1, data: new Uint8Array(4), zoneColorData: new Uint8Array(4),
     paintOwners: () => false,
-    sample: () => ({ phase1: 0, phase2: 0, road: 0, context: 0 }),
+    sample: () => ({ phase1: 0, phase2: 0, road: 0, context: 0, exempt: 0 }),
   },
 };
 const addresses = ["7504 AUGUSTA WOODS TER", "4863 AUGUSTA WOODS CT", "7582 FRASIER RD", "7572 AUGUSTA WOODS TER"];

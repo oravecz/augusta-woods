@@ -23,8 +23,6 @@ const chapter = (id: string) => ERA_CHAPTERS.find(ch => ch.id === id)!;
 assert.equal(chapter("highland-plat").minYear, constructionDateToYear("1992-03-12"));
 assert.equal(chapter("first-frasier-permits").minYear, constructionDateToYear("2000-05-19"));
 assert.equal(chapter("lot-3871-permit").minYear, constructionDateToYear("2000-06-23"));
-assert.equal(chapter("7504-permit").minYear, constructionDateToYear("2005-12-08"));
-assert.equal(chapter("7504-zoning-compliance").minYear, constructionDateToYear("2006-10-12"));
 assert.equal(chapter("last-infill-permit").minYear, constructionDateToYear("2015-08-11"));
 assert.ok(!ERA_CHAPTERS.some(ch => /first.*(?:break ground|groundbreaking)/i.test(ch.title + ch.body)), "No unsupported first-groundbreaking claim");
 assert.ok(!chapter("first-court-home-sale"), "4900 was not the first new home sold to a family");

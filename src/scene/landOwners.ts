@@ -101,6 +101,20 @@ export const HOLDINGS: Holding[] = [
 ];
 
 /**
+ * 4914 Augusta Woods Ct, the 5.001 acres Joanna Pingue kept when she sold the rest (May 24, 1996). It is Lot 3867 of
+ * the Augusta Woods plat but not under its deed restrictions, so it keeps a color of its own and is never graded.
+ */
+export const EXEMPT_LOT = {
+  parcelNo: "31733201014001",
+  from: 1996.393,
+  rgb: [214, 210, 196] as [number, number, number],
+  labels: [
+    { label: "Pingue land · 5 ac", from: 1996.393, to: 2000.279 },
+    { label: "Lot 3867", from: 2000.279, to: Infinity }, // plat recorded April 12, 2000
+  ],
+};
+
+/**
  * Treeless ground on the Henderson and Westervelt land, traced from the county's 1997 aerial (Ortho1997TileService).
  * The USGS Galena map (source in preDevelopment.ts) shows it open too, and condos, parking and ponds cover it today.
  */

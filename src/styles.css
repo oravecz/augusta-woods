@@ -298,6 +298,12 @@ body {
   color: var(--text);
 }
 
+/* Room for the longest date, so its neighbor holds still */
+#hud-year {
+  min-width: 16ch;
+  font-size: 18px;
+}
+
 .hud-menu-btn {
   display: none;
 }
@@ -350,18 +356,6 @@ body {
   background: var(--accent);
   border-color: var(--accent);
   color: #14120e;
-  font-weight: 650;
-}
-
-.chip-pilot {
-  border-color: rgba(114, 174, 214, 0.55);
-  color: #b7dcf6;
-}
-
-.chip-pilot.is-active {
-  background: #5b8cb3;
-  border-color: #7eb2da;
-  color: #ffffff;
   font-weight: 650;
 }
 
