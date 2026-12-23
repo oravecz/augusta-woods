@@ -78,8 +78,9 @@ Construction dates come from `data/processed/construction_history.json` through 
   - `2015.57692 → 2016.38462` (7572's August 11, 2015 permit through its explicitly estimated finish): **exact 2 weeks / step** (`21` steps)
   - `2016.38462 → 2027.00`: **~6 months / step** (`21` steps)
 - **Scroll Track & Slider Parity:** `#scrolly-track` (`TOTAL_TIMELINE_STEPS * 100px + 100vh`) and `#year-slider` (`0..TOTAL_TIMELINE_STEPS`) both map 1-to-1 onto the staggered step index so active construction eras receive high-resolution scrubbing precision while quiet stretches remain quick to traverse.
-- **Continuous Playback:** `Play` advances `targetYear` every frame at a constant one step per `PLAYBACK_SECONDS_PER_STEP`, never in discrete jumps, so the playhead, scrollbar, trucks and camera do not pause between steps. Scrolling and slider dragging also land between steps; only the step buttons, arrow keys and era jumps snap to whole steps. `displayYear` eases toward `targetYear` in every case except slider dragging, which is immediate.
+- **Continuous Playback:** `Play` advances `targetYear` every frame at a constant one step per `PLAYBACK_SECONDS_PER_STEP`, never in discrete jumps, so the playhead, scrollbar, trucks and camera do not pause between steps. Scrolling and slider dragging also land between steps; only the step buttons and arrow keys snap to whole steps. The card's previous/next arrows go to a milestone's exact date, and the `1984` and `2027` ends of the bar go to the start and end. `displayYear` eases toward `targetYear` in every case except slider dragging, which is immediate.
 - **UI Controls:** Timeline slider (`#year-slider`), dynamic step buttons (`◀ -6m` / `+6m ▶` in quiet eras, `◀ -2w` / `+2w ▶` during build periods), `Play/Pause` (`Space`), and `ArrowLeft`/`ArrowRight` keys stay synchronized with the scroll track and display the active cadence (`2 wks/step · Home Build` vs `~6 mos/step · Quiet Era`) alongside month/week (`Apr 2005 · Wk 14`).
+- **Small screens:** the layer, `7504 Build` and `Free Orbit` buttons (`#hud-controls`) open as a popover from the hamburger button; on larger screens the same element sits in the top bar.
 
 ### Continuous Drone Camera Choreography (`src/scene/cameraPath.ts`)
 - **Never stop or dwell statically in one spot.** Camera motion across `1984–2027` uses a **C¹-continuous non-uniform cubic Hermite spline** parameterized over the staggered scroll progress (`yearToProgress(displayYear)`), evaluated every frame with critically damped smoothing and a subtle organic aerial drift.
@@ -108,7 +109,7 @@ Construction dates come from `data/processed/construction_history.json` through 
 - **Two tracts:** the timeline opens in January 1984 with the two properties on the county's **1981 tax map** (Forrest Wagner 24.90 ac north, James A. Rumbaugh 25.00 ac south). Each is tinted in the color of the phase it became, and the tint fades as that phase is cleared. `FARM_LABELS` in `src/scene/preDevelopment.ts` names the owner at each date.
 - **Tree cover** follows the 1980s photo. Keep the western lawn and the gap between the lanes open, the north tree belt intact and the southeast heavily wooded. Neither tract was actively farmed in this period. Call them "land" on screen. See the README for canopy sources and regeneration. Self-check with `bun scripts/check-canopy.ts`.
 - **Pond by Africa Rd** (`src/scene/pond.ts`): two outlines traced from county aerials. The wide 1980s pond, still there in 1997, shows from 1984; today's narrower, longer one, first seen in 2002, replaces it while Augusta Woods Ter is graded (`2001.05 → 2001.6`, inferred). Each is about 0.84 acres. The bank slope is a guess. Self-check: `bun scripts/check-pond.ts`.
-- **Neighbors' earlier owners** (`src/scene/landOwners.ts`): `HOLDINGS` gives each owner's name, color, dates and land; `ZONE_SINCE` gives the date each of today's neighbors begins. Before that date the neighbor's name, lot lines, streets and legend entry stay hidden and its woods stand. Owners come from the county's 1981 and 1993 tax maps, dates from Auditor transfers and plats. Do not show a present-day name before its date. `OPEN_FIELDS` keeps trees off the fields the 1997 aerial shows on the Henderson and Westervelt land. Self-check: `bun scripts/check-land-owners.ts`.
+- **Neighbors' earlier owners** (`src/scene/landOwners.ts`): `HOLDINGS` gives each owner's name, color, dates and land; `ZONE_SINCE` gives the date each of today's neighbors begins. Before that date the neighbor's name, lot lines and streets stay hidden and its woods stand. Owners come from the county's 1981 and 1993 tax maps, dates from Auditor transfers and plats. Do not show a present-day name before its date. `OPEN_FIELDS` keeps trees off the fields the 1997 aerial shows on the Henderson and Westervelt land. Self-check: `bun scripts/check-land-owners.ts`.
 - **Northern tract's east end** (`BLOCK_EAST_END`, 10 acres) went to M/I Schottenstein Homes for Highland Lakes. The date (`SCHOTTENSTEIN_BOUGHT = 1988.8`) is estimated from deed-book numbers; replace it if the deeds (Books 506/34 and 507/284) turn up.
 - **Africa Rd edge:** the Augusta Woods plat runs to the middle of the road. `trimToRoadside` ends it at the roadside, in line with Augusta Woods 2 and the land to the south.
 - **Nothing is built in January 1984.** The USGS Galena map revised from 1980 photos (source URL in `preDevelopment.ts`) shows no lane, barns or houses at these sites. Each driveway arrives with its house; the barns' arrival with the 1985 house is a guess. The same map marks one building on the northern tract by Africa Rd, near scene `(-271, -57)`, which the scene does not have.
@@ -121,9 +122,19 @@ Construction dates come from `data/processed/construction_history.json` through 
 
 ---
 
+## Sale Blips
+
+- A small gold `$` rises and fades over a lot or home as the timeline passes each sale (`src/scene/saleBlips.ts`, styled by `.sale-blip`). Keep it a brief blip. It plays only while time moves forward, and long jumps skip it.
+- Sales are the priced transfers in `ownership_history.json` from May 25, 2000 on. They match the owner's "Augusta Woods property sales" spreadsheet: 156 sales on 44 lots. Self-check: `bun scripts/check-sale-blips.ts`.
+
+---
+
 ## Narrative Cards
 
 - The narrative card (`ERA_CHAPTERS` in `src/data/milestones.ts`) describes only key events in the history of Augusta Woods and its two homeowners' associations. No app tips, technical notes or home descriptions.
+- Each milestone's `label` (21 characters at most) names it beside the card's previous/next arrows. The arrows sit at the card's outer edges and the card is pinned by its bottom edge, so they never move as text changes.
+- On larger screens the card glides to where it hides the least of the map (`placeCard` in `src/cardPlacement.ts`). It holds still under the pointer, and moves only when another spot is clearly better. Self-check: `bun scripts/check-card-placement.ts`.
+- The card shows no lot status or construction progress.
 - Take every date from a deed, plat, county minutes or state filing. Say "most likely" where the date is inferred, as with land clearing.
 - In titles, follow "Augusta Woods" or "Augusta Woods II" with "plat" or "HOA", so it is clear which is meant.
 - Do not claim a "first new home sold to a family" for the Augusta Woods plat. 7482's sale on August 15, 2002 is the first in the Augusta Woods II plat. Leave out the Shaver lot purchases and the $1M sales.

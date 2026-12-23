@@ -28,7 +28,8 @@ assert.equal(chapter("7504-zoning-compliance").minYear, constructionDateToYear("
 assert.equal(chapter("last-infill-permit").minYear, constructionDateToYear("2015-08-11"));
 assert.ok(!ERA_CHAPTERS.some(ch => /first.*(?:break ground|groundbreaking)/i.test(ch.title + ch.body)), "No unsupported first-groundbreaking claim");
 assert.ok(!chapter("first-court-home-sale"), "4900 was not the first new home sold to a family");
-for (const { title } of ERA_CHAPTERS) {
+for (const { title, label } of ERA_CHAPTERS) {
+  assert.ok(label && label.length <= 21, `Label must fit beside its arrow: ${label}`);
   assert.doesNotMatch(title, /Augusta Woods(?! (?:II )?(?:HOA|plat)| Court| Terrace)/, `Say plat or HOA: ${title}`);
 }
 const last = ERA_CHAPTERS.at(-1)!;

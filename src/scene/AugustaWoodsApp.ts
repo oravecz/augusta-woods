@@ -12,13 +12,13 @@ import { dampCameraVector, type CameraViewport } from "./cameraFraming";
 import { createForestRig, type ForestRig } from "./forest";
 import {
   createGisLayersRig,
-  type ActiveBuildSummary,
   type GisLayersRig,
 } from "./gisLayers";
 import {
   createLabelsOverlayRig,
   type LabelsOverlayRig,
 } from "./labelsOverlay";
+import { createSaleBlipsRig, type SaleBlipsRig } from "./saleBlips";
 import { createTerrainRig, type TerrainRig } from "./terrain";
 import {
   clampStepIndex,
@@ -52,8 +52,7 @@ export interface AppCallbacks {
     year: number,
     augustaWoodsBuiltCount: number,
     pilotStage: ConstructionStageSummary | null,
-    segment: TimelineSegment,
-    activeBuilds: ActiveBuildSummary[]
+    segment: TimelineSegment
   ) => void;
   onFpsUpdated?: (fps: number) => void;
   onBuildingHovered?: (building: JoinedBuilding | null) => void;
@@ -73,6 +72,7 @@ export class AugustaWoodsApp {
   private gisRig!: GisLayersRig;
   private forestRig!: ForestRig;
   private labelsRig: LabelsOverlayRig | null = null;
+  private saleBlips: SaleBlipsRig | null = null;
   private cameraSpline!: TimelineCameraSpline;
 
   private targetYear = TIMELINE_START_YEAR;
@@ -98,6 +98,8 @@ export class AugustaWoodsApp {
   private lastReportedBearing = Number.NaN;
 
   private raycaster = new THREE.Raycaster();
+  /** Tiles of ground and treetops, for telling the map from the black around it */
+  private mapTiles: THREE.Box3[] = [];
   private pointerNdc = new THREE.Vector2(-10, -10);
   private pointerDirty = false;
   private hoveredBuildingId: number | null = null;
@@ -178,6 +180,17 @@ export class AugustaWoodsApp {
     this.terrainRig = createTerrainRig(dataset);
     this.gisRig = createGisLayersRig(dataset);
     this.forestRig = createForestRig(dataset);
+    const { widthMeters, depthMeters, sampleRelativeY } = dataset.dem;
+    const tileX = widthMeters / 12, tileZ = depthMeters / 5;
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 5; j++) {
+      const box = new THREE.Box3();
+      for (const u of [0, 0.5, 1]) for (const v of [0, 0.5, 1]) {
+        const x = (i + u) * tileX - widthMeters / 2, z = (j + v) * tileZ - depthMeters / 2;
+        const ground = sampleRelativeY(x, z);
+        box.expandByPoint(new THREE.Vector3(x, ground, z)).expandByPoint(new THREE.Vector3(x, ground + 12, z));
+      }
+      this.mapTiles.push(box);
+    }
     this.cameraSpline = createTimelineCameraSpline(dataset.dem, dataset.buildings);
     this.cameraSpline.evaluate(this.displayYear, 0, this.desiredCamPos, this.desiredCamTarget, this.cameraViewport);
     this.camera.position.copy(this.desiredCamPos);
@@ -190,6 +203,7 @@ export class AugustaWoodsApp {
 
     if (this.labelsContainer) {
       this.labelsRig = createLabelsOverlayRig(this.labelsContainer, dataset);
+      this.saleBlips = createSaleBlipsRig(this.labelsContainer, dataset.buildings);
     }
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -334,6 +348,12 @@ export class AugustaWoodsApp {
     }
   }
 
+  /** Whether a screen point (-1..1 each way, y up) shows the map rather than the black around it. */
+  showsMap(x: number, y: number): boolean {
+    this.raycaster.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    return this.mapTiles.some((tile) => this.raycaster.ray.intersectsBox(tile));
+  }
+
   alignNorthUp(): void {
     if (!this.isOrbitMode) return;
     const offset = this.camera.position.clone().sub(this.controls.target);
@@ -381,8 +401,7 @@ export class AugustaWoodsApp {
       year,
       res.augustaWoodsBuiltCount,
       res.pilotStage,
-      getSegmentForYear(year),
-      res.activeBuilds
+      getSegmentForYear(year)
     );
   }
 
@@ -442,7 +461,9 @@ export class AugustaWoodsApp {
           : stepIndexToYear(step + diff * (1 - Math.exp(-rate * dt)));
     }
 
-    if (Math.abs(this.displayYear - this.lastAppliedYear) > 0.0005) {
+    // Always apply the final date, so a stop exactly on a milestone opens its card
+    const arrived = this.displayYear === this.targetYear && this.displayYear !== this.lastAppliedYear;
+    if (arrived || Math.abs(this.displayYear - this.lastAppliedYear) > 0.0005) {
       this.applyYear(this.displayYear);
     } else if (getSegmentForYear(this.displayYear).isBuildPeriod) {
       // Keep active construction vehicles, backhoes, mixers & framing crews smoothly animated
@@ -485,6 +506,7 @@ export class AugustaWoodsApp {
       const w = this.container.clientWidth || window.innerWidth;
       const h = this.container.clientHeight || window.innerHeight;
       this.labelsRig.update(this.camera, w, h, this.displayYear);
+      this.saleBlips?.update(this.camera, w, h, this.displayYear);
     }
 
     this.rafFrames++;

@@ -12,18 +12,15 @@ import {
   AugustaWoodsApp,
   type LayerToggleKey,
 } from "./scene/AugustaWoodsApp";
-import type { ActiveBuildSummary } from "./scene/gisLayers";
+import { placeCard, type Spot } from "./cardPlacement";
 import { ERA_CHAPTERS } from "./data/milestones";
-import { ZONE_SINCE } from "./scene/landOwners";
 import {
   formatTimelineDate,
-  snapYearToTimelineStep,
   TIMELINE_END_YEAR,
   TIMELINE_START_YEAR,
   TOTAL_TIMELINE_STEPS,
   yearToProgress,
   yearToStepIndexFloat,
-  type ConstructionStageSummary,
   type TimelineSegment,
 } from "./scene/timeline";
 import type { JoinedBuilding } from "./types/spatial";
@@ -43,9 +40,7 @@ const backendBadge = document.getElementById("backend-badge")!;
 const fpsBadge = document.getElementById("fps-badge")!;
 const hudCadence = document.getElementById("hud-cadence")!;
 const hudYear = document.getElementById("hud-year")!;
-const legendZones = document.querySelectorAll<HTMLElement>(".scrubber-legend [data-zone]");
 const hudHomes = document.getElementById("hud-homes")!;
-const hudRelief = document.getElementById("hud-relief")!;
 
 const yearSlider = document.getElementById("year-slider") as HTMLInputElement;
 const orbitToggle = document.getElementById("orbit-toggle") as HTMLButtonElement;
@@ -59,11 +54,9 @@ const stepPlayBtn = document.getElementById("step-play") as HTMLButtonElement;
 const chapterEraEl = document.getElementById("chapter-era")!;
 const chapterTitleEl = document.getElementById("chapter-title")!;
 const chapterBodyEl = document.getElementById("chapter-body")!;
-const pilotBuildPanel = document.getElementById("pilot-build-panel")!;
-const pilotBuildTag = document.getElementById("pilot-build-tag")!;
-const pilotBuildPct = document.getElementById("pilot-build-pct")!;
-const pilotBuildStage = document.getElementById("pilot-build-stage")!;
-const pilotBuildFill = document.getElementById("pilot-build-fill")!;
+const narrativeDock = document.getElementById("narrative-dock")!;
+const milestonePrevBtn = document.getElementById("milestone-prev") as HTMLButtonElement;
+const milestoneNextBtn = document.getElementById("milestone-next") as HTMLButtonElement;
 
 const compassWidget = document.getElementById("compass-widget")!;
 const compassDial = document.getElementById("compass-dial")!;
@@ -92,6 +85,7 @@ let userScrubbing = false;
 /** Where code last put the scrollbar, so its own scroll events are not taken for user input */
 let syncedScrollY = NaN;
 let activeEraIndex = -1;
+let navEraIndex = -1;
 let isPlaying = false;
 let focus7504Active = false;
 let currentTimelineYear = TIMELINE_START_YEAR;
@@ -145,15 +139,31 @@ function renderInspector(building: JoinedBuilding | null): void {
   inspectorCard.classList.remove("is-hidden");
 }
 
-function updateNarrativeForYear(
-  year: number,
-  pilotStage: ConstructionStageSummary | null,
-  activeBuilds: ActiveBuildSummary[]
-): void {
+function chapterIndexAt(year: number): number {
   let idx = 0;
   for (let i = 0; i < ERA_CHAPTERS.length; i++) {
     if (year >= ERA_CHAPTERS[i].minYear) idx = i;
   }
+  return idx;
+}
+
+/** Name the milestones on either side of where the timeline is heading. */
+function updateMilestoneNav(targetYear: number): void {
+  const idx = chapterIndexAt(targetYear);
+  if (idx === navEraIndex) return;
+  navEraIndex = idx;
+  for (const [btn, name, chapter] of [
+    [milestonePrevBtn, "Previous", ERA_CHAPTERS[idx - 1]],
+    [milestoneNextBtn, "Next", ERA_CHAPTERS[idx + 1]],
+  ] as const) {
+    btn.disabled = !chapter;
+    btn.querySelector(".milestone-label")!.textContent = chapter?.label ?? "";
+    btn.setAttribute("aria-label", `${name} milestone${chapter ? `: ${chapter.label}` : ""}`);
+  }
+}
+
+function updateNarrativeForYear(year: number): void {
+  const idx = chapterIndexAt(year);
   if (idx !== activeEraIndex) {
     activeEraIndex = idx;
     const ch = ERA_CHAPTERS[idx];
@@ -161,34 +171,6 @@ function updateNarrativeForYear(
     chapterTitleEl.textContent = ch.title;
     chapterBodyEl.textContent = ch.body;
     chapterBodyEl.scrollTop = 0;
-  }
-
-  const leadBuild = activeBuilds[0] ?? null;
-  const showBuildCard =
-    Boolean(leadBuild) ||
-    Boolean(pilotStage && (pilotStage.active || focus7504Active));
-
-  pilotBuildPanel.classList.toggle("is-hidden", !showBuildCard);
-  if (showBuildCard) {
-    if (leadBuild) {
-      const extraCount = activeBuilds.length - 1;
-      const pct = Math.round(leadBuild.stage.progress * 100);
-      pilotBuildTag.textContent =
-        extraCount > 0
-          ? `${leadBuild.address} (+${extraCount} ACTIVE)`
-          : `${leadBuild.address} · BUILD`;
-      pilotBuildTag.title = `${leadBuild.timing.startLabel}: ${formatConstructionEndpoint(leadBuild.timing, "start")} · ${leadBuild.timing.endLabel}: ${formatConstructionEndpoint(leadBuild.timing, "end")}`;
-      pilotBuildPct.textContent = `${pct}%`;
-      pilotBuildStage.textContent = leadBuild.stage.stageLabel;
-      pilotBuildFill.style.width = `${pct}%`;
-    } else if (pilotStage) {
-      const pct = Math.round(pilotStage.progress * 100);
-      pilotBuildTag.textContent = "7504 AUGUSTA WOODS TER · BUILD";
-      pilotBuildTag.title = "";
-      pilotBuildPct.textContent = `${pct}%`;
-      pilotBuildStage.textContent = pilotStage.stageLabel;
-      pilotBuildFill.style.width = `${pct}%`;
-    }
   }
 }
 
@@ -211,7 +193,6 @@ async function bootstrap(): Promise<void> {
       onBackendReady: (backendName, dataset) => {
         backendBadge.textContent = backendName;
         totalAwHomes = dataset.augustaWoodsBuiltTotal;
-        hudRelief.textContent = `${dataset.dem.reliefMeters.toFixed(1)}m`;
         loadingProgress.style.width = "100%";
         loadingStatus.textContent = "Ready";
         setTimeout(() => loadingOverlay.classList.add("is-hidden"), 250);
@@ -220,12 +201,10 @@ async function bootstrap(): Promise<void> {
         year,
         builtCount,
         pilotStage,
-        segment: TimelineSegment,
-        activeBuilds: ActiveBuildSummary[]
+        segment: TimelineSegment
       ) => {
         currentTimelineYear = year;
         hudYear.textContent = formatTimelineDate(year);
-        legendZones.forEach((el) => (el.hidden = year < ZONE_SINCE[el.dataset.zone!]));
         hudCadence.textContent = segment.cadenceLabel;
         stepPrevBtn.textContent = `◀ -${segment.shortStepLabel}`;
         stepNextBtn.textContent = `+${segment.shortStepLabel} ▶`;
@@ -245,7 +224,8 @@ async function bootstrap(): Promise<void> {
         if (hoveredBuilding) {
           renderInspector(hoveredBuilding);
         }
-        updateNarrativeForYear(year, pilotStage, activeBuilds);
+        updateNarrativeForYear(year);
+        updateMilestoneNav(app.getTargetYear());
       },
       onFpsUpdated: (fps) => {
         fpsBadge.textContent = `${fps} FPS`;
@@ -283,10 +263,9 @@ async function bootstrap(): Promise<void> {
     window.scrollTo({ top: targetScrollY, behavior: "instant" as ScrollBehavior });
   };
 
-  const setTimelineYear = (year: number, immediate = false): void => {
-    const snapped = snapYearToTimelineStep(year);
-    app.setYear(snapped, immediate);
-    syncScrollToProgress(yearToProgress(snapped));
+  const setTimelineYear = (year: number): void => {
+    app.setYear(year);
+    syncScrollToProgress(yearToProgress(year));
   };
 
   const stopPlayback = (): void => {
@@ -409,13 +388,6 @@ async function bootstrap(): Promise<void> {
     setOrbitMode(!orbitToggle.classList.contains("is-active"));
   });
 
-  // Leave Free Orbit if the mobile layout hides the only way to turn it off.
-  window.addEventListener("resize", () => {
-    if (orbitToggle.classList.contains("is-active") && !orbitToggle.offsetWidth) {
-      setOrbitMode(false);
-    }
-  });
-
   const jumpTo7504Build = (): void => {
     stopPlayback();
     focus7504Active = true;
@@ -423,30 +395,55 @@ async function bootstrap(): Promise<void> {
     setOrbitMode(false);
     // Ride the continuous C1 timeline spline right into 7504's orbiting showcase (never statically locked)
     app.setFocus7504Mode(false);
-    setTimelineYear(app.getPilotBuildStartYear(), false);
+    setTimelineYear(app.getPilotBuildStartYear());
   };
 
   focus7504Toggle.addEventListener("click", () => {
     jumpTo7504Build();
   });
 
-  document
-    .querySelectorAll<HTMLButtonElement>(".era-jump")
-    .forEach((btn) => {
-      btn.addEventListener("click", () => {
-        stopPlayback();
-        const jumpYr = Number(btn.dataset.jumpYear ?? TIMELINE_START_YEAR);
-        const isPilotJump = btn.dataset.jumpFocus === "7504";
-        if (isPilotJump) {
-          jumpTo7504Build();
-        } else {
-          focus7504Active = false;
-          focus7504Toggle.classList.remove("is-active");
-          app.setFocus7504Mode(false);
-          setTimelineYear(jumpYr, false);
-        }
-      });
+  const jumpTo = (year: number): void => {
+    stopPlayback();
+    focus7504Active = false;
+    focus7504Toggle.classList.remove("is-active");
+    app.setFocus7504Mode(false);
+    setTimelineYear(year);
+  };
+
+  for (const [btn, delta] of [[milestonePrevBtn, -1], [milestoneNextBtn, 1]] as const) {
+    btn.addEventListener("click", () => {
+      const chapter = ERA_CHAPTERS[chapterIndexAt(app.getTargetYear()) + delta];
+      if (chapter) jumpTo(chapter.minYear);
     });
+  }
+  document.getElementById("timeline-start")!.addEventListener("click", () => jumpTo(TIMELINE_START_YEAR));
+  document.getElementById("timeline-end")!.addEventListener("click", () => jumpTo(TIMELINE_END_YEAR));
+
+  // Keep the milestone card off the map where the view leaves room for it
+  const hudPanels = [".hud-top", ".hud-bottom", ".compass-widget", ".inspector-card"]
+    .map((selector) => document.querySelector<HTMLElement>(selector)!);
+  let cardSpot: Spot | null = null;
+  setInterval(() => {
+    // Small screens dock the card and hide the timeline bar
+    if (!hudPanels[1].offsetHeight) {
+      cardSpot = null;
+      narrativeDock.style.transform = "";
+      return;
+    }
+    // Hold still under the pointer so its arrows can be clicked repeatedly
+    if (narrativeDock.matches(":hover")) return;
+    const { offsetLeft: x, offsetTop, offsetWidth: width, offsetHeight: height } = narrativeDock;
+    const home = { x, bottom: offsetTop + height };
+    cardSpot = placeCard(
+      { width, height },
+      { left: x, top: x, right: window.innerWidth - x, bottom: window.innerHeight - x },
+      hudPanels.map((panel) => panel.getBoundingClientRect()),
+      home,
+      cardSpot ?? home,
+      (px, py) => app.showsMap((px / window.innerWidth) * 2 - 1, 1 - (py / window.innerHeight) * 2)
+    );
+    narrativeDock.style.transform = `translate(${cardSpot.x - home.x}px, ${cardSpot.bottom - home.bottom}px)`;
+  }, 300);
 
   compassWidget.addEventListener("click", () => {
     app.alignNorthUp();
