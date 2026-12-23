@@ -190,7 +190,7 @@ export class AugustaWoodsApp {
     this.controls.minDistance = 16;
     this.controls.maxDistance = 1150;
     this.controls.target.copy(this.activeCamTarget);
-    this.controls.enabled = false;
+    this.setOrbitMode(false);
 
     this.bindEvents();
     this.applyYear(TIMELINE_START_YEAR);
@@ -298,6 +298,8 @@ export class AugustaWoodsApp {
   setOrbitMode(enabled: boolean): void {
     this.isOrbitMode = enabled;
     this.controls.enabled = enabled;
+    // OrbitControls sets touch-action: none even when disabled. Let swipes scroll the story.
+    this.renderer.domElement.style.touchAction = enabled ? "none" : "auto";
     if (enabled) {
       this.isFocus7504Mode = false;
       this.controls.target.copy(this.activeCamTarget);

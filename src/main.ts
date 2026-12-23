@@ -282,6 +282,7 @@ function updateNarrativeForYear(
     chapterEraEl.textContent = ch.era;
     chapterTitleEl.textContent = ch.title;
     chapterBodyEl.textContent = ch.body;
+    chapterBodyEl.scrollTop = 0;
   }
 
   const leadBuild = activeBuilds[0] ?? null;
@@ -514,15 +515,33 @@ async function bootstrap(): Promise<void> {
       });
     });
 
+  const setOrbitMode = (enabled: boolean): void => {
+    orbitToggle.classList.toggle("is-active", enabled);
+    document.body.classList.toggle("is-orbit-mode", enabled);
+    if (enabled && focus7504Active) {
+      focus7504Active = false;
+      focus7504Toggle.classList.remove("is-active");
+      app.setFocus7504Mode(false);
+    }
+    app.setOrbitMode(enabled);
+  };
+
+  orbitToggle.addEventListener("click", () => {
+    setOrbitMode(!orbitToggle.classList.contains("is-active"));
+  });
+
+  // Leave Free Orbit if the mobile layout hides the only way to turn it off.
+  window.addEventListener("resize", () => {
+    if (orbitToggle.classList.contains("is-active") && !orbitToggle.offsetWidth) {
+      setOrbitMode(false);
+    }
+  });
+
   const jumpTo7504Build = (): void => {
     stopPlayback();
     focus7504Active = true;
     focus7504Toggle.classList.add("is-active");
-    if (orbitToggle.classList.contains("is-active")) {
-      orbitToggle.classList.remove("is-active");
-      document.body.classList.remove("is-orbit-mode");
-      app.setOrbitMode(false);
-    }
+    setOrbitMode(false);
     // Ride the continuous C1 timeline spline right into 7504's orbiting showcase (never statically locked)
     app.setFocus7504Mode(false);
     setTimelineYear(app.getPilotBuildStartYear(), false);
@@ -549,18 +568,6 @@ async function bootstrap(): Promise<void> {
         }
       });
     });
-
-  orbitToggle.addEventListener("click", () => {
-    const next = !orbitToggle.classList.contains("is-active");
-    orbitToggle.classList.toggle("is-active", next);
-    document.body.classList.toggle("is-orbit-mode", next);
-    if (next && focus7504Active) {
-      focus7504Active = false;
-      focus7504Toggle.classList.remove("is-active");
-      app.setFocus7504Mode(false);
-    }
-    app.setOrbitMode(next);
-  });
 
   compassWidget.addEventListener("click", () => {
     app.alignNorthUp();

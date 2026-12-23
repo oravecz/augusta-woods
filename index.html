@@ -118,7 +118,7 @@
       </dl>
     </aside>
 
-    <!-- Active Era Narrative Overlay (fixed left while scrolling 2-week track) -->
+    <!-- Current milestone, docked at the bottom on mobile -->
     <aside id="narrative-dock" class="narrative-dock" aria-live="polite">
       <article class="chapter-card is-active">
         <div class="era-jumps" role="group" aria-label="Jump to era">
@@ -129,8 +129,11 @@
           <button class="era-jump" type="button" data-jump-year="2015">2015</button>
           <button class="era-jump" type="button" data-jump-year="2026">2026</button>
         </div>
-        <span id="chapter-era" class="chapter-era"></span>
-        <h2 id="chapter-title"></h2>
+        <div class="chapter-heading">
+          <span class="chapter-brand">Augusta Woods</span>
+          <span id="chapter-era" class="chapter-era"></span>
+          <h2 id="chapter-title"></h2>
+        </div>
         <p id="chapter-body"></p>
 
         <!-- Live Active Construction Site Status (Augusta Woods Ct & Ter) -->
