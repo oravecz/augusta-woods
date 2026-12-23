@@ -1,12 +1,14 @@
 import * as THREE from "three/webgpu";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { loadSpatialDataset } from "../data/spatialLoader";
+import { constructionProgressAtYear, getConstructionTiming, timingForAddress } from "../data/constructionTiming";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
   createTimelineCameraSpline,
   TIMELINE_CAMERA_WAYPOINTS,
   type TimelineCameraSpline,
 } from "./cameraPath";
+import { dampCameraVector, type CameraViewport } from "./cameraFraming";
 import { createForestRig, type ForestRig } from "./forest";
 import {
   createGisLayersRig,
@@ -21,7 +23,6 @@ import { createTerrainRig, type TerrainRig } from "./terrain";
 import {
   clampStepIndex,
   clampYear,
-  DEFAULT_BUILD_DURATION_YEARS,
   getSegmentForYear,
   progressToStaggeredYear,
   snapYearToTimelineStep,
@@ -91,6 +92,9 @@ export class AugustaWoodsApp {
     ...TIMELINE_CAMERA_WAYPOINTS[0].target
   );
   private camForward = new THREE.Vector3();
+  private cameraVelocity = new THREE.Vector3();
+  private cameraTargetVelocity = new THREE.Vector3();
+  private cameraViewport: CameraViewport = { aspect: 16 / 9 };
   private lastReportedBearing = Number.NaN;
 
   private raycaster = new THREE.Raycaster();
@@ -124,7 +128,8 @@ export class AugustaWoodsApp {
     const width = this.container.clientWidth || window.innerWidth;
     const height = this.container.clientHeight || window.innerHeight;
 
-    this.camera = new THREE.PerspectiveCamera(42, width / height, 1, 2400);
+    this.camera = new THREE.PerspectiveCamera(42, width / height, 1, 6000);
+    this.updateCameraViewport(width, height);
     this.camera.position.copy(this.desiredCamPos);
     this.camera.lookAt(this.activeCamTarget);
 
@@ -173,7 +178,11 @@ export class AugustaWoodsApp {
     this.terrainRig = createTerrainRig(dataset);
     this.gisRig = createGisLayersRig(dataset);
     this.forestRig = createForestRig(dataset);
-    this.cameraSpline = createTimelineCameraSpline(dataset.dem);
+    this.cameraSpline = createTimelineCameraSpline(dataset.dem, dataset.buildings);
+    this.cameraSpline.evaluate(this.displayYear, 0, this.desiredCamPos, this.desiredCamTarget, this.cameraViewport);
+    this.camera.position.copy(this.desiredCamPos);
+    this.activeCamTarget.copy(this.desiredCamTarget);
+    this.camera.lookAt(this.activeCamTarget);
 
     this.scene.add(this.terrainRig.group);
     this.scene.add(this.gisRig.group);
@@ -211,8 +220,14 @@ export class AugustaWoodsApp {
     const height = this.container.clientHeight || window.innerHeight;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    this.updateCameraViewport(width, height);
     this.renderer.setSize(width, height);
   };
+
+  private updateCameraViewport(width: number, height: number): void {
+    this.cameraViewport = { aspect: width / height, width, verticalFov: 42,
+      compact: window.matchMedia("(max-width: 768px), (max-width: 980px) and (max-height: 540px), (hover: none) and (pointer: coarse)").matches };
+  }
 
   private handlePointerMove = (event: PointerEvent): void => {
     const rect = this.renderer.domElement.getBoundingClientRect();
@@ -224,15 +239,9 @@ export class AugustaWoodsApp {
   private updateCameraGoalForFrame(): void {
     if (this.isOrbitMode || !this.cameraSpline) return;
     if (this.isFocus7504Mode) {
-      const pilotYr = this.gisRig?.pilotBuilding?.yearBuilt ?? 2006;
-      const p = Math.max(
-        0,
-        Math.min(
-          1,
-          (this.displayYear - (pilotYr - DEFAULT_BUILD_DURATION_YEARS)) /
-            DEFAULT_BUILD_DURATION_YEARS
-        )
-      );
+      const timing = this.gisRig?.pilotBuilding
+        ? getConstructionTiming(this.gisRig.pilotBuilding) : timingForAddress("7504 AUGUSTA WOODS TER", 2006);
+      const p = Math.max(0, Math.min(1, constructionProgressAtYear(this.displayYear, timing)));
       this.cameraSpline.evaluate7504Orbit(
         this.elapsedSec,
         p,
@@ -247,7 +256,8 @@ export class AugustaWoodsApp {
       this.displayYear,
       this.elapsedSec,
       this.desiredCamPos,
-      this.desiredCamTarget
+      this.desiredCamTarget,
+      this.cameraViewport
     );
   }
 
@@ -291,8 +301,9 @@ export class AugustaWoodsApp {
   }
 
   getPilotBuildStartYear(): number {
-    const yr = this.gisRig?.pilotBuilding?.yearBuilt ?? 2006;
-    return snapYearToTimelineStep(yr - DEFAULT_BUILD_DURATION_YEARS);
+    const timing = this.gisRig?.pilotBuilding
+      ? getConstructionTiming(this.gisRig.pilotBuilding) : timingForAddress("7504 AUGUSTA WOODS TER", 2006);
+    return snapYearToTimelineStep(timing.startYear);
   }
 
   setOrbitMode(enabled: boolean): void {
@@ -433,10 +444,7 @@ export class AugustaWoodsApp {
 
     if (Math.abs(this.displayYear - this.lastAppliedYear) > 0.0005) {
       this.applyYear(this.displayYear);
-    } else if (
-      (this.displayYear >= 1999.2 && this.displayYear <= 2006.95) ||
-      (this.displayYear >= 2014.1 && this.displayYear <= 2015.2)
-    ) {
+    } else if (getSegmentForYear(this.displayYear).isBuildPeriod) {
       // Keep active construction vehicles, backhoes, mixers & framing crews smoothly animated
       const live = this.gisRig.updateLiveBuilds(this.displayYear, this.elapsedSec);
       this.terrainRig.setLotExcavationStates(live.excavationStates);
@@ -447,11 +455,13 @@ export class AugustaWoodsApp {
       this.activeCamTarget.copy(this.controls.target);
     } else {
       this.updateCameraGoalForFrame();
-      const camLerp = 1 - Math.exp(-3.6 * dt);
-      this.camera.position.lerp(this.desiredCamPos, camLerp);
-      this.activeCamTarget.lerp(this.desiredCamTarget, camLerp);
+      dampCameraVector(this.camera.position, this.cameraVelocity, this.desiredCamPos, dt);
+      dampCameraVector(this.activeCamTarget, this.cameraTargetVelocity, this.desiredCamTarget, dt);
       this.camera.lookAt(this.activeCamTarget);
     }
+
+    // Thin the haze on wide shots so the framed area never fades out.
+    (this.scene.fog as THREE.FogExp2).density = Math.min(0.00072, 0.55 / this.camera.position.distanceTo(this.activeCamTarget));
 
     // Bearing clockwise from North (-Z) of the direction pointing UP on the canvas
     this.camera.getWorldDirection(this.camForward);

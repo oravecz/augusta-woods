@@ -1,4 +1,5 @@
 import * as THREE from "three/webgpu";
+import { getConstructionTiming } from "../data/constructionTiming";
 import { distSqToSegment, primaryResidenceIds } from "../data/spatialLoader";
 import type { CanopyRecord, SpatialDataset } from "../types/spatial";
 import { buildLotAccessPlan } from "./constructionVehicles";
@@ -7,8 +8,11 @@ import { createInstanceBatch } from "./instanceBatch";
 import { OPEN_FIELDS, developedYear, isInside } from "./landOwners";
 import { isPondOrBank } from "./pond";
 import { isOnOldDriveOrBarn } from "./preDevelopment";
-import { DEFAULT_BUILD_DURATION_YEARS, TIMELINE_END_YEAR, TIMELINE_START_YEAR } from "./timeline";
+import { TIMELINE_START_YEAR } from "./timeline";
 import { createFoliageTexture, createTreeGeometry } from "./treeGeometry";
+
+/** The county LiDAR survey that measured today's tree heights. */
+const SURVEY_YEAR = 2026;
 
 export interface ForestRig {
   group: THREE.Group;
@@ -36,19 +40,23 @@ function lotClearances({ buildings, streets, dem }: ForestData) {
   return buildings.map((b) => {
     const profile = primary.has(b.id) && findHomeStyleProfile(b.streetNumber, b.address);
     const detailed = profile && b.yearBuilt >= 1990;
-    const finish = b.yearBuilt + (profile ? profile.completionOffsetYears : 0);
-    const clear = finish - (detailed ? DEFAULT_BUILD_DURATION_YEARS : 1);
+    const timing = b.isAugustaWoods ? getConstructionTiming(b) : null;
+    const finish = timing?.endYear ?? b.yearBuilt;
+    const clear = timing?.startYear ?? finish - 1;
     const hero = detailed && b.streetNumber === "7504";
-    const drive =
+    const access =
       detailed && !hero
-        ? buildLotAccessPlan(streets, dem, b.address, b.centroidXZ, b.ring).drivewaySpine
-        : [];
-    const points = [...b.ring, ...drive];
+        ? buildLotAccessPlan(streets, dem, b.address, b.centroidXZ, b.ring)
+        : null;
+    const drive = access?.drivewaySpine ?? [];
+    const backhoe = access?.backhoeStationXZ ?? null;
+    const points = [...b.ring, ...drive, ...(backhoe ? [backhoe] : [])];
     const xs = points.map((p) => p[0]),
       zs = points.map((p) => p[1]);
     return {
       ring: b.ring,
       drive,
+      backhoe,
       clear,
       finish,
       hero,
@@ -85,13 +93,20 @@ function planTrees(data: ForestData) {
       if (!eastDrive && (x < lot.minX || x > lot.maxX || z < lot.minZ || z > lot.maxZ)) continue;
       const drive = eastDrive || within(x, z, lot.drive, 4.5);
       const footprint = isInside(x, z, lot.ring) || within(x, z, lot.ring, 1.8);
+      // The excavator works beside the pit, opposite the truck driveway.
+      const equipment = lot.backhoe && Math.hypot(x - lot.backhoe[0], z - lot.backhoe[1]) < 3.5;
       if (drive || footprint) end = Math.min(end, lot.clear);
-      else if (within(x, z, lot.ring, 5)) {
+      else if (equipment || within(x, z, lot.ring, 5)) {
+        // Planting years are inferred: a January date in the construction year
+        // must not make landscaping established inside the equipment work pad.
+        // A surviving older tree is stronger evidence than the inferred pad.
         if (loss) end = Math.min(end, lot.clear);
-        else if (start >= lot.clear) start = Math.max(start, lot.finish);
+        else if (start >= lot.clear || (equipment && start >= Math.floor(lot.clear))) {
+          start = Math.max(start, lot.finish);
+        }
       }
     }
-    if (end <= start || start >= TIMELINE_END_YEAR) continue;
+    if (end <= start || start >= SURVEY_YEAR) continue;
     // Vary appearance by position only. A change on one parcel cannot recolor the next.
     const seed = Math.sin(x * 71.31 + z * 17.79) * 4713;
     const variation = seed - Math.floor(seed);
@@ -134,9 +149,9 @@ function growth(t: Tree, year: number): number {
     scale =
       year <= 2006
         ? THREE.MathUtils.lerp(initial * mid, mid, (year - t.start) / (2006 - t.start))
-        : THREE.MathUtils.lerp(mid, 1, (year - 2006) / (TIMELINE_END_YEAR - 2006));
+        : THREE.MathUtils.lerp(mid, 1, (Math.min(year, SURVEY_YEAR) - 2006) / (SURVEY_YEAR - 2006));
   } else {
-    scale = THREE.MathUtils.lerp(initial, 1, (year - t.start) / (TIMELINE_END_YEAR - t.start));
+    scale = THREE.MathUtils.lerp(initial, 1, (Math.min(year, SURVEY_YEAR) - t.start) / (SURVEY_YEAR - t.start));
   }
   return planting * clearing * scale;
 }

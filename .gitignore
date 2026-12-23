@@ -7,3 +7,6 @@ data/raw/.contours_progress.json
 # clipped 3.7 MB contours (data/processed/contours_2ft_clipped_meters.geojson) are tracked.
 data/raw/contours_2ft.geojson
 data/processed/contours_2ft_meters.geojson
+
+# Downloaded permit packets and research drafts; contain residents' contact details.
+output/

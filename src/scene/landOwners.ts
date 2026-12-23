@@ -12,7 +12,7 @@ type XZ = [number, number];
 /** When each neighbor of today took over its land: a plat for subdivisions, a purchase for the rest. */
 export const ZONE_SINCE: Record<string, number> = {
   highland_lakes_s1: 1989.907,
-  highland_lakes_s2: 1992.186,
+  highland_lakes_s2: 1992 + 71 / 366, // Plat C1096 filed March 12, 1992; March 9 was the Auditor transfer
   highland_lakes_e9: 1997.649,
   villas_maple_creek: 2003.926,
   polaris_village: 2006.852,

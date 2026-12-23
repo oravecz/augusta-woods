@@ -1,7 +1,7 @@
 // Self-check for the pre-development driveways and barns: bun scripts/check-pre-development.ts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { findHomeStyleProfile } from "../src/scene/homeCatalog";
+import { getConstructionTiming } from "../src/data/constructionTiming";
 import { BLOCK_EAST_END, SCHOTTENSTEIN_BOUGHT } from "../src/scene/landOwners";
 import {
   FARM_LABELS,
@@ -11,7 +11,7 @@ import {
   isOnOldDriveOrBarn,
   standing01,
 } from "../src/scene/preDevelopment";
-import { DEFAULT_BUILD_DURATION_YEARS, TIMELINE_START_YEAR } from "../src/scene/timeline";
+import { TIMELINE_START_YEAR } from "../src/scene/timeline";
 
 type XZ = [number, number];
 const load = (name: string) =>
@@ -83,10 +83,9 @@ for (const farm of Object.values(FARM_LABELS)) {
 assert.ok(FARM_LABELS.augusta_woods_2.some((l) => l.from === SCHOTTENSTEIN_BOUGHT));
 
 // Barns are down before the home that replaces barn 1 breaks ground, and the lane outlasts them
-const build7482 =
-  lotOf("7482 AUGUSTA WOODS TER").properties.YRBUILT +
-  findHomeStyleProfile("7482", "7482 AUGUSTA WOODS TER")!.completionOffsetYears -
-  DEFAULT_BUILD_DURATION_YEARS;
+const replacementLot = lotOf("7482 AUGUSTA WOODS TER").properties;
+const build7482 = getConstructionTiming({ parcelNo: replacementLot.PARCEL_NO,
+  address: replacementLot.ADDR1, yearBuilt: replacementLot.YRBUILT, isAugustaWoods: true }).startYear;
 for (const barn of OLD_BARNS) assert.equal(standing01(build7482, barn.built, barn.removed), 0);
 assert.equal(standing01(OLD_BARNS[0].removed[1], blockLane.built, blockLane.removed), 1);
 

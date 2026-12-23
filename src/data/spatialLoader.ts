@@ -1018,9 +1018,9 @@ export async function loadSpatialDataset(
     dem,
     ownershipFile?.parcels ?? {}
   );
-  const augustaWoodsBuiltTotal = buildings.filter(
-    (b) => b.isAugustaWoods
-  ).length;
+  // Count residences by parcel; a detached garage/shed footprint is not another home.
+  const augustaWoodsBuiltTotal = new Set(buildings.filter(b => b.isAugustaWoods)
+    .map(b => b.parcelNo !== "—" ? b.parcelNo : b.address.toUpperCase())).size;
 
   onProgress?.(92, "Compiling WebGPU shaders & instanced canopy…");
 

@@ -1,14 +1,21 @@
+import {
+  CONSTRUCTION_HISTORY,
+  FALLBACK_BUILD_DURATION_YEARS,
+  getConstructionTiming,
+  timingForAddress,
+  type ConstructionTiming,
+} from "../data/constructionTiming";
+
 export const TIMELINE_START_YEAR = 1984;
-export const TIMELINE_END_YEAR = 2026;
+export const TIMELINE_END_YEAR = 2027;
 export const BIWEEKS_PER_YEAR = 26;
 /** Playback pace: one scroll step (2 weeks or ~6 months) per this many seconds */
 export const PLAYBACK_SECONDS_PER_STEP = 0.525;
 export const TWO_WEEKS_YEARS = 1 / BIWEEKS_PER_YEAR; // ~14.05 days (exact 26 steps/year)
-export const DEFAULT_BUILD_DURATION_YEARS = 0.75; // 9 months = 39 weeks = 19.5 two-week steps
+export const DEFAULT_BUILD_DURATION_YEARS = FALLBACK_BUILD_DURATION_YEARS; // Only for homes without dated records
 
 /**
- * Pilot property for the detailed 4-stage construction routine.
- * Extend this set (or switch to a config registry) once 7504 is approved.
+ * Hero address for the detailed camera focus; every home shares the chronology.
  */
 export const PILOT_CONSTRUCTION_ADDRESS_MATCH = "7504 AUGUSTA WOODS";
 
@@ -36,19 +43,42 @@ interface RawTimelineSegment {
   shortStepLabel: string;
 }
 
-/**
- * Staggered scroll-to-time schedule calibrated to actual Augusta Woods build history:
- * - Quiet multi-year stretches (1984–1999, 2006–2014, 2015–2026) cruise at ~6 months/step
- * - Active home construction periods (1999.25–2006.17 main buildout & 2014.15–2015.15 final infill)
- *   slow to exact 2 weeks/step (1/26 year) so every 9-month home build unfolds across ~19.5 steps.
+/** Round outward so every dated or explicitly estimated animation window receives
+ * exact 1/26-year steps. Permit-based starts remain animation proxies, not digging dates.
  */
-const MAIN_BUILDOUT_START = 1999.25;
-const MAIN_BUILDOUT_STEPS = 180; // exact 180 * (1/26) = 6.9231 yrs -> 2006.1731 (covers all 2000-2006 builds + 7504)
-const MAIN_BUILDOUT_END = MAIN_BUILDOUT_START + MAIN_BUILDOUT_STEPS * TWO_WEEKS_YEARS;
+function buildPeriodBounds(timings: readonly ConstructionTiming[]) {
+  const firstStart = Math.min(...timings.map(timing => timing.startYear));
+  const lastFinish = Math.max(...timings.map(timing => timing.endYear));
+  const startYear = TIMELINE_START_YEAR + Math.floor(
+    (firstStart - TIMELINE_START_YEAR) * BIWEEKS_PER_YEAR
+  ) * TWO_WEEKS_YEARS;
+  const steps = Math.max(1, Math.ceil((lastFinish - startYear) * BIWEEKS_PER_YEAR));
+  return { startYear, endYear: startYear + steps * TWO_WEEKS_YEARS, steps };
+}
 
-const INFILL_BUILD_START = 2014.1538461538; // exact 2-week boundary ~late Feb 2014 (covers 7572 built 2015)
-const INFILL_BUILD_STEPS = 26; // exact 1.0 year at 2 weeks/step
-const INFILL_BUILD_END = INFILL_BUILD_START + INFILL_BUILD_STEPS * TWO_WEEKS_YEARS;
+const infillTiming = timingForAddress("7572 AUGUSTA WOODS TER", 2015);
+const mainBuildoutTimings = CONSTRUCTION_HISTORY
+  .filter(record => record.yearBuilt >= 1990 && record.yearBuilt < 2015)
+  .map(record => getConstructionTiming({ ...record, isAugustaWoods: true }));
+const mainBuildoutBounds = buildPeriodBounds([
+  // These representative homes also keep sensible bounds if the history is unavailable.
+  timingForAddress("4863 AUGUSTA WOODS CT", 2000),
+  timingForAddress("7504 AUGUSTA WOODS TER", 2006),
+  ...mainBuildoutTimings,
+]);
+const infillBounds = buildPeriodBounds([infillTiming]);
+
+export const MAIN_BUILDOUT_START = mainBuildoutBounds.startYear;
+export const MAIN_BUILDOUT_END = mainBuildoutBounds.endYear;
+export const INFILL_BUILD_START = infillBounds.startYear;
+export const INFILL_BUILD_END = infillBounds.endYear;
+
+const quietSteps = (startYear: number, endYear: number) =>
+  Math.max(1, Math.round((endYear - startYear) * 2));
+
+/** Active periods follow record-driven construction windows; quiet periods use
+ * approximately six months per step. Scroll, slider and playback share this schedule.
+ */
 
 const RAW_SEGMENTS: RawTimelineSegment[] = [
   {
@@ -56,7 +86,7 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     label: "Pre-Development Woods",
     startYear: TIMELINE_START_YEAR,
     endYear: MAIN_BUILDOUT_START,
-    steps: 30, // ~6.1 months per scroll step
+    steps: quietSteps(TIMELINE_START_YEAR, MAIN_BUILDOUT_START),
     isBuildPeriod: false,
     cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
@@ -66,7 +96,7 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     label: "Phase 1 & 2 Home Buildout",
     startYear: MAIN_BUILDOUT_START,
     endYear: MAIN_BUILDOUT_END,
-    steps: MAIN_BUILDOUT_STEPS, // exact 2 weeks per scroll step
+    steps: mainBuildoutBounds.steps,
     isBuildPeriod: true,
     cadenceLabel: "2 wks/step · Home Build",
     shortStepLabel: "2w",
@@ -76,7 +106,7 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     label: "Established Neighborhood",
     startYear: MAIN_BUILDOUT_END,
     endYear: INFILL_BUILD_START,
-    steps: 16, // ~6.0 months per scroll step
+    steps: quietSteps(MAIN_BUILDOUT_END, INFILL_BUILD_START),
     isBuildPeriod: false,
     cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
@@ -86,7 +116,7 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     label: "Final Lot Infill Build",
     startYear: INFILL_BUILD_START,
     endYear: INFILL_BUILD_END,
-    steps: INFILL_BUILD_STEPS, // exact 2 weeks per scroll step
+    steps: infillBounds.steps,
     isBuildPeriod: true,
     cadenceLabel: "2 wks/step · Home Build",
     shortStepLabel: "2w",
@@ -96,7 +126,7 @@ const RAW_SEGMENTS: RawTimelineSegment[] = [
     label: "Maturing Canopy",
     startYear: INFILL_BUILD_END,
     endYear: TIMELINE_END_YEAR,
-    steps: 22, // ~5.9 months per scroll step
+    steps: quietSteps(INFILL_BUILD_END, TIMELINE_END_YEAR),
     isBuildPeriod: false,
     cadenceLabel: "~6 mos/step · Quiet Era",
     shortStepLabel: "6m",
@@ -113,7 +143,7 @@ export const TIMELINE_SEGMENTS: readonly TimelineSegment[] = RAW_SEGMENTS.map(
   }
 );
 
-export const TOTAL_TIMELINE_STEPS = accumStep; // 274 staggered scroll positions
+export const TOTAL_TIMELINE_STEPS = accumStep;
 
 const MONTH_ABBR = [
   "Jan",
@@ -139,10 +169,10 @@ export function clampStepIndex(stepIndex: number): number {
 }
 
 export function getSegmentForStep(stepIndex: number): TimelineSegment {
-  const s = clampStepIndex(stepIndex);
+  const s = Math.max(0, Math.min(TOTAL_TIMELINE_STEPS, stepIndex));
   for (let i = 0; i < TIMELINE_SEGMENTS.length; i++) {
     const seg = TIMELINE_SEGMENTS[i];
-    if (s <= seg.endStep) return seg;
+    if (s < seg.endStep) return seg;
   }
   return TIMELINE_SEGMENTS[TIMELINE_SEGMENTS.length - 1];
 }
@@ -151,7 +181,7 @@ export function getSegmentForYear(year: number): TimelineSegment {
   const y = clampYear(year);
   for (let i = 0; i < TIMELINE_SEGMENTS.length; i++) {
     const seg = TIMELINE_SEGMENTS[i];
-    if (y <= seg.endYear + 1e-6) return seg;
+    if (y < seg.endYear) return seg;
   }
   return TIMELINE_SEGMENTS[TIMELINE_SEGMENTS.length - 1];
 }
@@ -172,7 +202,7 @@ export function yearToStepIndexFloat(year: number): number {
   const y = clampYear(year);
   for (let i = 0; i < TIMELINE_SEGMENTS.length; i++) {
     const seg = TIMELINE_SEGMENTS[i];
-    if (y <= seg.endYear + 1e-6 || i === TIMELINE_SEGMENTS.length - 1) {
+    if (y <= seg.endYear || i === TIMELINE_SEGMENTS.length - 1) {
       const span = Math.max(1e-6, seg.endYear - seg.startYear);
       const localT = Math.max(0, Math.min(1, (y - seg.startYear) / span));
       return seg.startStep + localT * seg.steps;
@@ -201,10 +231,12 @@ export function formatTimelineDate(year: number): string {
   const clamped = clampYear(year);
   const wholeYear = Math.floor(clamped);
   const frac = Math.max(0, clamped - wholeYear);
-  const monthIdx = Math.min(11, Math.floor(frac * 12));
+  const start = Date.UTC(wholeYear, 0, 1);
+  const time = Math.round(start + frac * (Date.UTC(wholeYear + 1, 0, 1) - start));
+  const monthIdx = new Date(time).getUTCMonth();
   const seg = getSegmentForYear(clamped);
   if (seg.isBuildPeriod) {
-    const weekNum = Math.min(52, Math.floor(frac * 52) + 1);
+    const weekNum = Math.min(53, Math.floor((time - start) / (7 * 86400000)) + 1);
     return `${MONTH_ABBR[monthIdx]} ${wholeYear} · Wk ${String(weekNum).padStart(2, "0")}`;
   }
   return `${MONTH_ABBR[monthIdx]} ${wholeYear}`;
@@ -224,7 +256,10 @@ export function describeNineMonthBuildStage(
 ): ConstructionStageSummary {
   const start = yearBuilt - DEFAULT_BUILD_DURATION_YEARS;
   const p = (year - start) / DEFAULT_BUILD_DURATION_YEARS;
+  return describeConstructionStage(p);
+}
 
+export function describeConstructionStage(p: number): ConstructionStageSummary {
   if (p < 0) {
     return {
       active: false,

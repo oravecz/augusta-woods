@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Augusta Woods (1984–2026) — WebGPU 3D Scrollytelling</title>
+    <title>Augusta Woods (1984–2027) — WebGPU 3D Scrollytelling</title>
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
@@ -53,7 +53,7 @@
         <button class="chip is-active" data-layer="contours">2ft Contours</button>
         <button class="chip is-active" data-layer="trees">Canopy</button>
         <button class="chip is-active" data-layer="context">Context</button>
-        <button id="focus-7504-toggle" class="chip chip-pilot" title="Focus close-up on 7504 Augusta Woods Ter 9-month build">7504 Build</button>
+        <button id="focus-7504-toggle" class="chip chip-pilot" title="Focus close-up on 7504 Augusta Woods Ter construction">7504 Build</button>
         <button id="orbit-toggle" class="chip chip-accent">Free Orbit</button>
       </div>
     </header>
@@ -99,7 +99,7 @@
     <aside id="inspector-card" class="inspector-card is-hidden" aria-live="polite">
       <div class="inspector-header">
         <span id="insp-sub" class="inspector-sub">AUGUSTA WOODS</span>
-        <span id="insp-year" class="inspector-year">2001</span>
+        <span id="insp-year" class="inspector-year" title="County Auditor year built">Auditor · 2001</span>
       </div>
       <div id="insp-addr" class="inspector-addr">7550 FRASIER RD</div>
       <div class="inspector-owner">
@@ -109,6 +109,10 @@
         </div>
         <div id="insp-owner-name" class="inspector-owner-name">—</div>
       </div>
+      <dl id="insp-construction" class="inspector-construction" hidden>
+        <div><dt id="insp-start-label">Estimated start</dt><dd id="insp-start">—</dd></div>
+        <div><dt id="insp-end-label">Estimated completion</dt><dd id="insp-end">—</dd></div>
+      </dl>
       <dl class="inspector-grid">
         <div><dt>Lot Acreage</dt><dd id="insp-acres">—</dd></div>
         <div><dt>Home Area</dt><dd id="insp-sqft">—</dd></div>
@@ -127,7 +131,7 @@
           <button class="era-jump" type="button" data-jump-year="2001.2">2001</button>
           <button class="era-jump is-pilot" type="button" data-jump-year="2005.25" data-jump-focus="7504">7504 Build</button>
           <button class="era-jump" type="button" data-jump-year="2015">2015</button>
-          <button class="era-jump" type="button" data-jump-year="2026">2026</button>
+          <button class="era-jump" type="button" data-jump-year="2027">2027</button>
         </div>
         <div class="chapter-heading">
           <span class="chapter-brand">Augusta Woods</span>
@@ -139,7 +143,7 @@
         <!-- Live Active Construction Site Status (Augusta Woods Ct & Ter) -->
         <div id="pilot-build-panel" class="pilot-build-panel is-hidden">
           <div class="pilot-build-header">
-            <span id="pilot-build-tag" class="pilot-build-tag">ACTIVE BUILD · 9-MO SCHEDULE</span>
+            <span id="pilot-build-tag" class="pilot-build-tag">ACTIVE BUILD</span>
             <span id="pilot-build-pct" class="pilot-build-pct">0%</span>
           </div>
           <div id="pilot-build-stage" class="pilot-build-stage">Stage 1 · Backhoe Excavation &amp; Dirt Haul</div>
@@ -166,12 +170,12 @@
           id="year-slider"
           type="range"
           min="0"
-          max="274"
-          step="1"
+          max="0"
+          step="any"
           value="0"
           aria-label="Staggered timeline scrubber"
         />
-        <span class="scrubber-tick">2026</span>
+        <span class="scrubber-tick">2027</span>
       </div>
       <div class="scrubber-legend">
         <span><i class="dot dot-aw"></i><i class="dot dot-aw2"></i>Augusta Woods I &amp; II</span>

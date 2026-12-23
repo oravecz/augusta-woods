@@ -10,7 +10,7 @@ Publishing makes the site's files, including parcel records, ownership history a
 
 ## Spatial Data Artifacts & Pipeline Role
 
-To reconstruct the 1984–2026 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project combines GIS vector layers, a ground elevation model and historical imagery. The canopy reconstruction uses a separate local survey cache.
+To reconstruct the 1984–2027 transformation of the **Augusta Woods subdivision** (Augusta Woods Ct, Augusta Woods Ter, and Frasier Rd; ZIP `43082`, Genoa Township, Delaware County, Ohio), this project combines GIS vector layers, a ground elevation model and historical imagery. The canopy reconstruction uses a separate local survey cache.
 
 ### 1. Vector & Parcel Artifacts (`/data/raw/*.geojson`)
 Fetched automatically from the [Delaware County GIS REST MapServer](https://delco-gis.org) via `fetch-augusta-woods.ts` (reprojected from native `EPSG:3734` to `WGS84` / `EPSG:4326` before local meter conversion):
@@ -21,6 +21,14 @@ Fetched automatically from the [Delaware County GIS REST MapServer](https://delc
 * **`streets.geojson` (Layer 2):** Road centerline geometry and right-of-way alignments. Used to cut and texture the road network during the 2002 infrastructure development keyframe.
 * **`buildings.geojson` (Layer 3):** 2D structural footprints of completed residences. Used to align and ground-truth the 3D house meshes reconstructed from 2026 oblique aerial photography, as well as generate excavated basement and foundation shells.
 * **`contours_2ft.geojson` (Layer 4):** High-resolution 2-foot elevation contour lines. Used alongside LiDAR DEMs to verify lot grading, drainage swales, and retention pond geometry.
+
+### Construction chronology
+
+The homes use [reviewed permit and compliance evidence](docs/construction-history.md) through `src/data/constructionTiming.ts`, rather than synthetic within-year offsets. The offline [chronology](data/processed/construction_history.json) covers all 44 residences: 35 of the 42 subdivision homes have dated permit evidence, and 21 have a documented final zoning certificate or passed original site inspection. Other endpoints remain explicitly estimated. A permit is a start proxy, not an observed first digging date; zoning approval is identified separately from physical completion.
+
+Recorded foundation and site inspections anchor the animation, trucks, excavation, canopy clearance and camera. The inspector shows each date's basis and flags estimates. Timeline cadence is derived from the same windows, including 7504 through October 2006 and 7572's August 2015 permit through its estimated 2016 finish. Intermediate stages without observations remain estimates.
+
+See the chronology guide for the original files, complete per-home table, uncertainty, source corrections and regeneration commands. Verification includes `bun scripts/check-construction-timing.ts`, `bun scripts/check-construction-camera.ts` and `bun scripts/check-construction-rendering.ts`.
 
 ### 2. Ground elevation and tree cover
 
