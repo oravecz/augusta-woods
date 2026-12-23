@@ -13,6 +13,9 @@ import {
   trimToRoadside,
 } from "../src/data/spatialLoader";
 import { createGisLayersRig, type GisUpdateResult } from "../src/scene/gisLayers";
+import { SHARED_DRIVES, SHARED_DRIVES_GRADING, SHARED_DRIVES_RECORDED,
+  sharedDriveApproach } from "../src/data/sharedDrives";
+import { buildLotAccessPlan } from "../src/scene/constructionVehicles";
 import type { JoinedBuilding, SpatialDataset } from "../src/types/spatial";
 
 // Only texture painting is stubbed. Three.js geometry, GIS joins, terrain sampling,
@@ -268,6 +271,58 @@ check("Full GIS inventory counts 44 residential parcels while preserving every m
   assert.equal(fullRig.updateLiveBuilds(1984, 30).augustaWoodsBuiltCount, 0);
   assert.equal(fullRig.updateYear(2026, 12).augustaWoodsBuiltCount, 44, "forward scrub restores unique home count");
   assert.equal(fullRig.updateLiveBuilds(2026, 30).augustaWoodsBuiltCount, 44);
+});
+
+check("Private drives follow terrain, their grading window, backward scrubs and Streets visibility", () => {
+  const [start, finish] = SHARED_DRIVES_GRADING;
+  for (const drive of SHARED_DRIVES) {
+    const mesh = named(drive.id) as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+    const positions = mesh.geometry.getAttribute("position");
+    assert.ok(positions.count > 30, `${drive.id}: terrain-following surface`);
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i), z = positions.getZ(i);
+      assert.ok(Math.abs(positions.getY(i) - dem.sampleRelativeY(x, z) - 0.3) < 0.0001,
+        `${drive.id}: surface follows the DEM without clipping`);
+    }
+    snapshot(1984);
+    assert.equal(visible(mesh), false);
+    snapshot(start);
+    assert.equal(visible(mesh), false);
+    snapshot((start + finish) / 2);
+    near(mesh.material.opacity, 0.5, "estimated grading transition");
+    snapshot(SHARED_DRIVES_RECORDED);
+    assert.equal(visible(mesh), true);
+    near(mesh.material.opacity, 1, "both drives present by plat recording");
+    rig.setLayerVisibility("streets", false);
+    assert.equal(visible(mesh), false);
+    rig.setLayerVisibility("streets", true);
+    assert.equal(visible(mesh), true);
+    snapshot(2026);
+    snapshot(1997);
+    assert.equal(visible(mesh), false, "rewinding restores the pre-drive landscape");
+  }
+});
+
+check("All six common-drive homes route trucks along the shared track before their lot turn", () => {
+  for (const drive of SHARED_DRIVES) for (const address of drive.addresses) {
+    const home = buildings.find(b => b.address === address);
+    assert.ok(home, address);
+    const access = buildLotAccessPlan(streets, dem, address, home.centroidXZ, home.ring);
+    const approach = sharedDriveApproach(drive, home.centroidXZ);
+    let cursor = 0;
+    for (const [x, z] of approach) {
+      const index = access.path.points.findIndex((p, i) => i >= cursor && Math.hypot(p[0] - x, p[1] - z) < 0.26);
+      assert.ok(index >= 0, `${address}: shared approach visited in order`);
+      cursor = index;
+    }
+    assert.deepEqual(access.drivewaySpine[0], approach[approach.length - 1],
+      `${address}: individual driveway starts at the shared drive`);
+    for (let d = 0; d <= access.path.totalLength; d += 3) {
+      const pose = access.path.samplePose(d);
+      assert.ok(Object.values(pose).every(Number.isFinite), `${address}: finite terrain pose`);
+      near(pose.y, dem.sampleRelativeY(pose.x, pose.z), "truck height follows terrain");
+    }
+  }
 });
 
 rig.dispose();

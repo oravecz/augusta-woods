@@ -18,6 +18,7 @@ import { findHomeStyleProfile } from "../src/scene/homeCatalog";
 import { isInside, OPEN_FIELDS } from "../src/scene/landOwners";
 import { isPondOrBank } from "../src/scene/pond";
 import { isOnOldDriveOrBarn } from "../src/scene/preDevelopment";
+import { isOnSharedDrive } from "../src/data/sharedDrives";
 
 const path = (file: string) => new URL(`../data/processed/${file}`, import.meta.url);
 const load = (file: string) => JSON.parse(readFileSync(path(file), "utf8"));
@@ -252,6 +253,7 @@ for (const [key] of first) {
 }
 for (const [key] of last) {
   const [x, z] = key.split(",").map(Number);
+  assert.ok(!isOnSharedDrive(x, z, 1.5), "tree on a common-access drive at " + key);
   assert.ok(!sites.some((s) => isInside(x, z, s.ring)), "tree inside building at " + key);
   assert.ok(!isPondOrBank(dem, x, z) && !sample(x, z).road, "tree on water or road at " + key);
   assert.ok(!(x >= -106 && x <= -98 && z >= -125 && z <= -85), "7504 work drive at " + key);

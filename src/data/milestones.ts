@@ -1,4 +1,5 @@
 import { constructionDateToYear, timingForAddress } from "./constructionTiming";
+import { SHARED_DRIVES_RECORDED } from "./sharedDrives";
 import { SCHOTTENSTEIN_BOUGHT, ZONE_SINCE } from "../scene/landOwners";
 import { TIMELINE_END_YEAR, TIMELINE_START_YEAR } from "../scene/timeline";
 
@@ -142,13 +143,15 @@ const chapters: EraChapter[] = [
     body: "The county and Augusta Land Corporation sign the agreement for the Augusta Woods II plat on January 2. Clearing most likely follows, and the Blocks' two barns and old driveway come down.",
   },
   {
-    minYear: constructionDateToYear("2001-08-28"),
+    minYear: SHARED_DRIVES_RECORDED,
     era: "August 28, 2001",
-    title: "The Augusta Woods II plat is recorded",
+    title: "The Augusta Woods II plat records Drive A and Drive B",
     id: "augusta-ii-plat",
     label: "Augusta Woods II plat",
     focus: { region: "phase2" },
-    body: "The second plat adds 15 lots along Augusta Woods Terrace. The county had reported the road complete on August 20, and deed restrictions follow on September 10.",
+    // Sheet 2, https://files.delco-gis.org/plats/C2586.pdf. Recording is not a paving date.
+    // Per-lot maintenance shares confirmed by the owner December 23, 2026.
+    body: "The second plat adds 15 lots and records two private common-access drives. Drive A serves lots 5604–5607, each responsible for 1/4 of its maintenance costs. Drive B serves lots 5612–5614, each responsible for 1/3. The county reported the public road complete on August 20; deed restrictions follow on September 10.",
   },
   {
     // Auditor transfers, builder to family: 7628 (Jan 2), 7627 (Jan 7), 4918 (Jan 18), 7478 (Jan 25).

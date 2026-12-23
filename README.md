@@ -30,6 +30,14 @@ Recorded foundation and site inspections anchor the animation, trucks, excavatio
 
 See the chronology guide for the original files, complete per-home table, uncertainty, source corrections and regeneration commands. Verification includes `bun scripts/check-construction-timing.ts`, `bun scripts/check-construction-camera.ts` and `bun scripts/check-construction-rendering.ts`.
 
+### Drive A and Drive B
+
+The [Augusta Woods II plat](https://files.delco-gis.org/plats/C2586.pdf), recorded August 28, 2001, names two private common-access drives. Drive A serves lots 5604–5607 (today 7572, 7566 and 7560 Augusta Woods Terrace); Drive B serves lots 5612–5614 (7475, 7479 and 7483). Sheet 2 cites their maintenance agreements, instruments 200100030301 and 200100030302, and explicitly keeps the drives private.
+
+As confirmed by the owner on December 23, 2026, each of lots 5604–5607 carries a **1/4 share** of Drive A's maintenance costs; each of lots 5612–5614 carries a **1/3 share** of Drive B's. These shares follow the original platted lots. The home at 7566 occupies both lots 5605 and 5606, which together carry a 1/2 share of Drive A's costs.
+
+`src/data/sharedDrives.ts` holds their approximate narrow track centerlines, traced from the county's spring 2002 aerial and checked against the plat. The model estimates their appearance alongside Terrace grading in early to mid-2001; the plat date governs their labels and narrative, and is not asserted as a construction or paving date. Both surfaces follow the DEM, clear trees at grading and carry the affected homes' construction traffic. The Streets control hides their surfaces and labels. Verification is included in `check-construction-rendering.ts` and `check-canopy.ts`.
+
 ### 2. Ground elevation and tree cover
 
 The USGS 3DEP bare-earth DEM supplies the ground surface. The scene uses the same terrain sampler for trees and homes. Only the ground relief is exaggerated.
