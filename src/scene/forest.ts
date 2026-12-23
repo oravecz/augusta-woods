@@ -1,5 +1,6 @@
 import * as THREE from "three/webgpu";
 import { getConstructionTiming } from "../data/constructionTiming";
+import { isOnSharedDrive, SHARED_DRIVES_GRADING } from "../data/sharedDrives";
 import { distSqToSegment, primaryResidenceIds } from "../data/spatialLoader";
 import type { CanopyRecord, SpatialDataset } from "../types/spatial";
 import { buildLotAccessPlan } from "./constructionVehicles";
@@ -91,6 +92,7 @@ function planTrees(data: ForestData) {
     }
 
     let start = planted;
+    if (isOnSharedDrive(x, z, 1.5)) end = Math.min(end, SHARED_DRIVES_GRADING[0]);
     for (const lot of lots) {
       // 7504 has its own east drive, turnaround and truck staging pad.
       const eastDrive = lot.hero && x >= -108 && x <= -95 && z >= -134 && z <= -82;

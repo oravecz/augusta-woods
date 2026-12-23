@@ -5,6 +5,7 @@ import {
   type ConstructionTiming,
 } from "../data/constructionTiming";
 import { getElevationsForBuilding } from "../data/elevationsLoader";
+import { SHARED_DRIVES, sharedDriveVisibility } from "../data/sharedDrives";
 import { classifyParcelZone, primaryResidenceIds } from "../data/spatialLoader";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
@@ -515,6 +516,20 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     streetsGroup.add(mesh);
     return { mesh, material, built: drive.built, removed: drive.removed };
   });
+  const sharedDriveSurface = new THREE.Color(0xaaa498);
+  const sharedDriveVisuals = SHARED_DRIVES.map((drive) => {
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xaaa498, roughness: 0.96, transparent: true, depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(
+      buildStreetRibbonGeometry([drive.path], dem, drive.halfWidth, halfW, halfD, 0.3), material
+    );
+    mesh.name = drive.id;
+    mesh.receiveShadow = true;
+    mesh.renderOrder = 2;
+    streetsGroup.add(mesh);
+    return { mesh, material };
+  });
   group.add(streetsGroup);
 
   // 3. Buildings + Roof Street Numbers
@@ -527,6 +542,12 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
   const buildingPickables: THREE.Object3D[] = [];
   const roofTextureCache = new Map<string, THREE.CanvasTexture>();
   const disposables: Array<() => void> = [];
+  disposables.push(() => {
+    for (const { mesh, material } of sharedDriveVisuals) {
+      mesh.geometry.dispose();
+      material.dispose();
+    }
+  });
   let pilotRig: PilotConstructionRig | null = null;
   const neighborhoodRigs: NeighborhoodHomeRig[] = [];
 
@@ -827,6 +848,12 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     for (const d of oldDriveVisuals) {
       d.material.opacity = standing01(year, d.built, d.removed);
       d.mesh.visible = d.material.opacity > 0.01;
+    }
+    for (const d of sharedDriveVisuals) {
+      const progress = sharedDriveVisibility(year);
+      d.material.opacity = progress;
+      d.material.color.set(0x9b7658).lerp(sharedDriveSurface, progress);
+      d.mesh.visible = progress > 0.01;
     }
     for (const b of oldBarnVisuals) {
       const standing = standing01(year, b.built, b.removed);

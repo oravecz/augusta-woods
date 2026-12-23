@@ -5,6 +5,7 @@ import type {
   StreetLabelAnchor,
 } from "../types/spatial";
 import { FARM_LABELS } from "./preDevelopment";
+import { SHARED_DRIVES, SHARED_DRIVES_RECORDED } from "../data/sharedDrives";
 
 interface ProjectedItem {
   el: HTMLDivElement;
@@ -98,7 +99,16 @@ export function createLabelsOverlayRig(
     }
   }
 
-  for (const street of dataset.streetLabels) {
+  const sharedDriveLabels: StreetLabelAnchor[] = SHARED_DRIVES.map(drive => ({
+    id: drive.id,
+    name: drive.name,
+    posXZ: drive.labelXZ,
+    elevationY: dataset.dem.sampleRelativeY(...drive.labelXZ),
+    isAugustaWoods: true,
+    isAfricaRd: false,
+    startYear: SHARED_DRIVES_RECORDED,
+  }));
+  for (const street of [...dataset.streetLabels, ...sharedDriveLabels]) {
     const el = createStreetEl(street);
     container.appendChild(el);
     items.push({

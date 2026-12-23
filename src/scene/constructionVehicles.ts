@@ -1,4 +1,5 @@
 import * as THREE from "three/webgpu";
+import { sharedDriveApproach, sharedDriveForAddress } from "../data/sharedDrives";
 import type {
   DemSampler,
   GeoJsonFeatureCollection,
@@ -258,6 +259,7 @@ export function buildLotAccessPlan(
 ): LotAccessPlan {
   const upperAddr = address.toUpperCase();
   const isTer = upperAddr.includes("TER");
+  const sharedDrive = sharedDriveForAddress(address);
   const [cx, cz] = centroidXZ;
 
   const waypoints: Array<[number, number]> = [
@@ -306,11 +308,12 @@ export function buildLotAccessPlan(
     }
   }
 
-  // Find closest street centerline point to the lot centroid
+  // Shared-drive homes enter at the recorded common approach, then follow its track.
+  const [routeX, routeZ] = sharedDrive?.path[0] ?? centroidXZ;
   let bestIdx = 0;
   let bestDist = Infinity;
   for (let i = 0; i < branchPts.length; i++) {
-    const d = Math.hypot(branchPts[i][0] - cx, branchPts[i][1] - cz);
+    const d = Math.hypot(branchPts[i][0] - routeX, branchPts[i][1] - routeZ);
     if (d < bestDist) {
       bestDist = d;
       bestIdx = i;
@@ -321,8 +324,13 @@ export function buildLotAccessPlan(
     waypoints.push(branchPts[i]);
   }
 
-  const streetPt: [number, number] =
+  let streetPt: [number, number] =
     branchPts[bestIdx] ?? waypoints[waypoints.length - 1];
+  if (sharedDrive) {
+    const approach = sharedDriveApproach(sharedDrive, centroidXZ);
+    waypoints.push(...approach);
+    streetPt = approach[approach.length - 1];
+  }
 
   // Direction vector from house centroid -> nearest street point
   const toStX = streetPt[0] - cx;
@@ -349,8 +357,9 @@ export function buildLotAccessPlan(
   const padZ = cz + dirZ * Math.max(8.5, padDistFromCenter) + perpZ * sideOffset;
 
   // Smooth curved driveway spine from street apron to house work pad
-  const curbX = streetPt[0] - dirX * 4.5 + perpX * (sideOffset * 0.35);
-  const curbZ = streetPt[1] - dirZ * 4.5 + perpZ * (sideOffset * 0.35);
+  const curbInset = sharedDrive ? sharedDrive.halfWidth * 0.6 : 4.5;
+  const curbX = streetPt[0] - dirX * curbInset + perpX * (sideOffset * 0.35);
+  const curbZ = streetPt[1] - dirZ * curbInset + perpZ * (sideOffset * 0.35);
   const midX = (curbX + padX) * 0.5 + perpX * (sideOffset * 0.3);
   const midZ = (curbZ + padZ) * 0.5 + perpZ * (sideOffset * 0.3);
 
