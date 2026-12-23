@@ -1,4 +1,9 @@
 import * as THREE from "three/webgpu";
+import {
+  constructionProgressAtYear,
+  getConstructionTiming,
+  type ConstructionTiming,
+} from "../data/constructionTiming";
 import { getElevationsForBuilding } from "../data/elevationsLoader";
 import { classifyParcelZone, primaryResidenceIds } from "../data/spatialLoader";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
@@ -30,6 +35,7 @@ import {
 
 interface BuildingVisual {
   data: JoinedBuilding;
+  timing: ConstructionTiming | null;
   root: THREE.Group;
   padMesh: THREE.Mesh;
   wallMesh: THREE.Mesh;
@@ -53,6 +59,7 @@ interface StreetVisual {
 export interface ActiveBuildSummary {
   address: string;
   stage: ConstructionStageSummary;
+  timing: ConstructionTiming;
 }
 
 export interface GisUpdateResult {
@@ -563,7 +570,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       continue;
     }
 
-    // Generalized flush multi-stage 9-month build + elevation-photo rig for all other
+    // Generalized flush multi-stage build + elevation-photo rig for all other
     // primary residences on Augusta Woods Ct & Augusta Woods Ter
     if (styleProfile && primaryCtTerIds.has(b.id)) {
       const homeRig = createNeighborhoodHomeRig(
@@ -683,6 +690,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     buildingPickables.push(wallMesh, roofMesh);
     buildingVisuals.push({
       data: b,
+      timing: b.isAugustaWoods && b.yearBuilt >= 1990 ? getConstructionTiming(b) : null,
       root,
       padMesh,
       wallMesh,
@@ -713,6 +721,11 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
   const pavedAsphaltTint = new THREE.Color(0xffffff);
 
   let lastStandardAwCount = 0;
+  const standardBuiltParcels = new Set<string>();
+  const homeKey = (building: JoinedBuilding): string =>
+    building.parcelNo && building.parcelNo !== "—"
+      ? building.parcelNo
+      : building.address || String(building.id);
 
   const evaluateDetailedRigs = (
     year: number,
@@ -724,6 +737,13 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
     pilotStage: ConstructionStageSummary | null;
   } => {
     let detailedBuiltCount = 0;
+    const completedParcels = new Set(standardBuiltParcels);
+    const countCompletedHome = (building: JoinedBuilding): void => {
+      const key = homeKey(building);
+      if (completedParcels.has(key)) return;
+      completedParcels.add(key);
+      detailedBuiltCount++;
+    };
     const excavationStates: LotExcavationState[] = [];
     const activeBuilds: ActiveBuildSummary[] = [];
     let pilotStage: ConstructionStageSummary | null = null;
@@ -734,7 +754,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       pilotRig.setHighlighted(pilotRig.building.id === highlightedId);
       const res = pilotRig.update(year, elapsedSec);
       pilotStage = res.stage;
-      if (res.isBuilt) detailedBuiltCount++;
+      if (res.isBuilt) countCompletedHome(pilotRig.building);
       if (res.excavation.pitOpen01 > 0.01 || res.excavation.lotDisturbed01 > 0.01) {
         excavationStates.push(res.excavation);
       }
@@ -742,6 +762,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
         activeBuilds.push({
           address: pilotRig.building.address,
           stage: res.stage,
+          timing: getConstructionTiming(pilotRig.building),
         });
       }
     }
@@ -750,7 +771,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       const rig = neighborhoodRigs[i];
       rig.setHighlighted(rig.building.id === highlightedId);
       const res = rig.update(year, elapsedSec, constructionFleet);
-      if (res.isBuilt) detailedBuiltCount++;
+      if (res.isBuilt) countCompletedHome(rig.building);
       if (res.excavation.pitOpen01 > 0.01 || res.excavation.lotDisturbed01 > 0.01) {
         excavationStates.push(res.excavation);
       }
@@ -758,6 +779,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
         activeBuilds.push({
           address: res.address,
           stage: res.stage,
+          timing: getConstructionTiming(rig.building),
         });
       }
     }
@@ -813,13 +835,13 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       b.root.scale.y = Math.max(0.01, standing);
     }
 
-    let augustaWoodsBuiltCount = 0;
+    standardBuiltParcels.clear();
 
     for (const bv of buildingVisuals) {
       const { yearBuilt, isAugustaWoods } = bv.data;
       const delta = year - yearBuilt;
 
-      if (delta < -1.0) {
+      if (bv.timing ? year < bv.timing.startYear : delta < -1.0) {
         bv.root.visible = false;
         continue;
       }
@@ -827,7 +849,24 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       bv.root.visible = true;
       bv.padMesh.visible = true;
 
-      if (delta < -0.5) {
+      if (bv.timing) {
+        const progress = Math.max(0, Math.min(1, constructionProgressAtYear(year, bv.timing)));
+        const frameT = Math.max(0, Math.min(1, (progress - 0.36) / 0.34));
+        const roofT = Math.max(0, Math.min(1, (progress - 0.70) / 0.14));
+        const finishT = Math.max(0, Math.min(1, (progress - 0.78) / 0.22));
+        bv.padMesh.scale.set(1, Math.max(0.1, Math.min(1, progress / 0.36)), 1);
+        bv.wallMesh.visible = progress >= 0.36;
+        bv.wallMesh.scale.set(1, Math.max(0.25, bv.targetHeight * (1 - Math.pow(1 - frameT, 2))), 1);
+        bv.wallMat.color.lerpColors(framingColor, bv.baseColor, finishT);
+        bv.roofMesh.visible = progress >= 0.70;
+        bv.roofMesh.position.y = bv.targetHeight;
+        bv.roofMesh.scale.set(1, Math.max(0.05, roofT), 1);
+        if (bv.roofLabelMesh) {
+          bv.roofLabelMesh.visible = showRoofNumbers && year >= bv.timing.endYear;
+          bv.roofLabelMesh.position.y = bv.targetHeight + 1.15;
+        }
+        if (year >= bv.timing.endYear) standardBuiltParcels.add(homeKey(bv.data));
+      } else if (delta < -0.5) {
         const padT = (delta + 1.0) / 0.5;
         bv.padMesh.scale.set(1, Math.max(0.1, padT), 1);
         bv.wallMesh.visible = false;
@@ -855,7 +894,7 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
           bv.roofLabelMesh.visible = showRoofNumbers && finishT > 0.45;
           bv.roofLabelMesh.position.y = bv.targetHeight + 1.15;
         }
-        if (isAugustaWoods) augustaWoodsBuiltCount++;
+        if (isAugustaWoods) standardBuiltParcels.add(homeKey(bv.data));
       }
 
       const isSelected = bv.data.id === highlightedId;
@@ -863,13 +902,13 @@ export function createGisLayersRig(dataset: SpatialDataset): GisLayersRig {
       bv.roofMat.emissive.copy(isSelected ? highlightEmissive : zeroEmissive);
     }
 
-    lastStandardAwCount = augustaWoodsBuiltCount;
+    lastStandardAwCount = standardBuiltParcels.size;
 
     const { detailedBuiltCount, excavationStates, activeBuilds, pilotStage } =
       evaluateDetailedRigs(year, elapsedSec);
 
     return {
-      augustaWoodsBuiltCount: augustaWoodsBuiltCount + detailedBuiltCount,
+      augustaWoodsBuiltCount: lastStandardAwCount + detailedBuiltCount,
       excavationStates,
       activeBuilds,
       pilotStage,

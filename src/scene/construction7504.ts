@@ -1,4 +1,5 @@
 import * as THREE from "three/webgpu";
+import { constructionProgressAtYear, getConstructionTiming } from "../data/constructionTiming";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
   build7504AccessPath,
@@ -27,8 +28,7 @@ import {
 } from "./homeCatalog";
 import type { LotExcavationState } from "./terrain";
 import {
-  DEFAULT_BUILD_DURATION_YEARS,
-  describeNineMonthBuildStage,
+  describeConstructionStage,
   type ConstructionStageSummary,
 } from "./timeline";
 
@@ -351,7 +351,7 @@ function createRoofBadgeTexture7504(): THREE.CanvasTexture {
 }
 
 /**
- * Create the complete multi-step 9-month construction animation routine and
+ * Create the complete multi-step construction animation routine and
  * elevation-photo-textured residence for 7504 Augusta Woods Ter.
  */
 export function createPilotConstruction7504(
@@ -1512,9 +1512,8 @@ export function createPilotConstruction7504(
   };
 
   const update = (year: number, elapsedSec: number) => {
-    const stage = describeNineMonthBuildStage(year, building.yearBuilt);
-    const buildStart = building.yearBuilt - DEFAULT_BUILD_DURATION_YEARS;
-    const p = (year - buildStart) / DEFAULT_BUILD_DURATION_YEARS;
+    const p = constructionProgressAtYear(year, getConstructionTiming(building));
+    const stage = describeConstructionStage(p);
 
     // Pre-build: completely hidden
     if (p < 0) {
@@ -1861,7 +1860,7 @@ export function createPilotConstruction7504(
     roofShingleMat.emissive.copy(em);
 
     return {
-      isBuilt: year >= building.yearBuilt,
+      isBuilt: stage.completed,
       excavation: {
         id: building.id,
         pitRingWorldXZ,

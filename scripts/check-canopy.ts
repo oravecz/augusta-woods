@@ -1,5 +1,6 @@
 // bun scripts/check-canopy.ts
 import assert from "node:assert/strict";
+import { constructionYearAtProgress, getConstructionTiming } from "../src/data/constructionTiming";
 import { existsSync, readFileSync } from "node:fs";
 import type * as THREE from "three/webgpu";
 import type { CanopyRecord, GeoJsonFeatureCollection, ParcelProperties } from "../src/types/spatial";
@@ -172,12 +173,34 @@ assert.ok(
 );
 
 // During excavation, leave enough room for the articulated backhoe and the trucks.
+// At 4858, inferred Jan-2005 planting predates its estimated April start. The
+// tree is outside the footprint/driveway but inside the real backhoe work pad.
+const stagingHome = sites.find((b) => b.address === "4858 AUGUSTA WOODS CT")!;
+assert.ok(stagingHome);
+const stagingTiming = getConstructionTiming(stagingHome);
+const stagingTrees = snapshot(constructionYearAtProgress(0.07, stagingTiming));
+assert.ok(!stagingTrees.has("-152,42"), "4858 backhoe work pad must defer the same-year inferred planting");
+assert.ok(stagingTrees.has("-157,35"), "nearby tree outside the equipment envelope survives");
+assert.ok(snapshot(stagingTiming.endYear + 0.4).has("-152,42"), "4858 work-pad landscaping returns after construction");
+assert.ok(last.has("-152,42"), "retain the observed present-day canopy");
+
+// This older survivor lies beside 4907's inferred staging position, outside
+// the footprint and drive. Equipment placement must not erase survey evidence.
+const survivorHome = sites.find((b) => b.address === "4907 AUGUSTA WOODS CT")!;
+assert.ok(survivorHome);
+assert.ok(first.has("-70,-23"), "4907 mature tree exists before development");
+assert.ok(
+  snapshot(constructionYearAtProgress(0.07, getConstructionTiming(survivorHome))).has("-70,-23"),
+  "4907 mature survivor stays beside the inferred work pad"
+);
+assert.ok(last.has("-70,-23"), "4907 mature survivor remains in the present-day canopy");
+
 const primary = primaryResidenceIds(sites);
 for (const b of sites) {
   if (!primary.has(b.id) || b.yearBuilt < 1990) continue;
   const profile = findHomeStyleProfile(b.streetNumber, b.address);
   if (!profile) continue;
-  const digging = positions(snapshot(b.yearBuilt + profile.completionOffsetYears - 0.7));
+  const digging = positions(snapshot(constructionYearAtProgress(0.07, getConstructionTiming(b))));
   if (b.streetNumber === "7504") {
     assert.equal(inBox(digging, -108, -134, -94, -81).length, 0, "7504 work drive");
     continue;

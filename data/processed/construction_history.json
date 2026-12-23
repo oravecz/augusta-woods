@@ -1,0 +1,2546 @@
+{
+  "schemaVersion": 1,
+  "sourcePortal": "https://publicaccess.co.delaware.oh.us/genoarecords/",
+  "reviewedAt": "2026-12-23",
+  "method": "Dates visually reviewed in original township files. Permits are animation start proxies, not observed digging dates. Final zoning/site approvals are named as such. Missing endpoints remain estimates.",
+  "properties": [
+    {
+      "parcelNo": "31733201014002",
+      "address": "4802 AUGUSTA WOODS CT",
+      "lot": "LOT 3862",
+      "yearBuilt": 2005,
+      "permits": [],
+      "events": [
+        {
+          "date": "2006-03-08",
+          "kind": "site-incomplete-notice",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 10,
+          "detail": "The March 8 letter in 4832's file states that 4802's temporary zoning certificate will expire April 5, 2006 and that a compliant mailbox is still needed. This establishes an existing temporary certificate and outstanding site item by the letter date; its issuance date is not stated.",
+          "dateEvidence": "typed letter dated on page 9, continuation on page 10; both inspected visually"
+        },
+        {
+          "date": "2006-05-11",
+          "kind": "as-built-survey",
+          "sourceFile": "2008246-4802-augusta-woods-ct.pdf",
+          "page": 2,
+          "detail": "McSteen & Associates mortgage location survey depicts the two-story dwelling, concrete driveway, deck and exterior photograph; occupied-by field says VACANT and work says NONE OBSERVED. The sheet footer is dated 5/11/2006 7:05 PM; no separate field-observation date is stated, so this is a dated survey document, not an exact physical completion date.",
+          "dateEvidence": "typed survey footer inspected visually"
+        }
+      ],
+      "notes": [
+        "No indexed original new-home permit or original typed temporary/final certificate is included in this property's files. The 2008 deck file preserves a construction-era survey, and 4832's file supplies cross-referenced 2006 temporary-compliance evidence.",
+        "Excluded later permits: 2008246 (September 30, 2008, 36-square-foot deck enlargement); 2010256 (September 29, 2010, attached garage addition); 2025312 (November 24, 2025, deck/patio addition). The latter two files repeat the May 11, 2006 survey.",
+        "The April 5, 2006 temporary-certificate expiry mentioned in 4832's file is a deadline, not an issuance or observed completion date. No issuance date has been back-calculated.",
+        "Auditor yearBuilt 2005 does not establish an exact start or completion date; no county building final/occupancy approval was found."
+      ],
+      "coverage": "ambiguous",
+      "sources": [
+        {
+          "file": "20040715-4832-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AQ1%C3%81bNRTEnqw6oZ8xnj%C3%89kZP%C3%81s0YVQzjA0Wr5QTuma5oOS6H1dK3C5eJLYNpNRKPsmFiTvtTvfZNb5HMAqCedV8w%3D/?ViewerMode=PDF",
+          "pages": 11
+        },
+        {
+          "file": "2008246-4802-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AWjVW5hpY%C3%89frVZQlEXfG3gAM9PWhlWwO9oWT3OpWEXaaw%C3%81%C3%81rSu31TtpfKc%C3%811Jp1NcHPsSbN1D%C3%89EoImcpWTCfPQU%3D/?ViewerMode=PDF",
+          "pages": 3
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014003",
+      "address": "4832 AUGUSTA WOODS CT",
+      "lot": "LOT 3863",
+      "yearBuilt": 2004,
+      "permits": [
+        {
+          "number": "20040715",
+          "issuedDate": "2004-09-22",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 3,
+          "status": "original",
+          "notes": "Original new-SFR permit for lot 3863. Same number revised August 31, 2005 to cover added front porch and rear bump-outs; revision retains original permit date rather than restarting construction."
+        }
+      ],
+      "events": [
+        {
+          "date": "2004-09-22",
+          "kind": "permit-issued",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Original township zoning permit issued for a new SFR; this is authorization, not evidence of excavation.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2005-08-19",
+          "kind": "as-built-survey",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 2,
+          "detail": "Bauer, Davidson & Merchant mortgage location survey dated August 19, 2005 depicts the residence, covered porch, rear cantilevers and concrete drive and certifies actual field measurements. Sheet revised August 30, 2005; no separate date of field measurements is stated.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2005-08-24",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 7,
+          "detail": "Date of Inspection is August 24, 2005, while preparation DATE is August 23. Checklist has landscaping and final as-built plot plan in NO; notes flag unfinished final grade/drainage and discrepancies in porch/bump-outs on the survey. No mailbox is noted.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2005-08-31",
+          "kind": "other",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Same zoning permit revised for added covered porch and rear bump-outs; not a new-house start date or renewal.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2005-08-31",
+          "kind": "temporary-compliance",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 6,
+          "detail": "Typed temporary certificate authorizes temporary occupancy subject to landscaping and compliant mailbox by February 28, 2006. That deadline is not an observed completion date.",
+          "dateEvidence": "typed certificate inspected visually"
+        },
+        {
+          "date": "2006-03-08",
+          "kind": "site-incomplete-notice",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 9,
+          "detail": "Dated zoning-violation letter states the T-COC expired February 28 and a follow-up inspection found continuing non-compliance, specifically missing compliant mailbox numbers. The follow-up inspection date itself is not given.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2006-04-28",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20040715-4832-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Revision cover is annotated 'Complete 4/28/06'. Page 9's violation letter has an April 4 request to check whether mailbox numbers were installed and a circled '4/28 - yes'. Taken together these document administrative zoning follow-up completed April 28, not a typed final certificate or exact physical completion date.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Three indexed PDFs substantially duplicate the original permit, revision, surveys, temporary certificate and violation letter. Primary citations use 20040715-4832-augusta-woods-ct.pdf; the cover is clearer in duplicate -2 page 1 and the letter in -3 page 4.",
+        "The August 23, 2004 topographic/plot plan (drainage revision September 22) is a preconstruction design document, not evidence that foundation work already existed.",
+        "The August 24 inspection date is preferred over the August 23 checklist preparation date.",
+        "March 2006 annotations on the temporary certificate indicate landscaping was complete but mailbox addressing remained outstanding for both 4832 and 4802.",
+        "No typed final zoning certificate or county building final/occupancy approval was found. April 28, 2006 is supported by handwritten completion/follow-up annotations only."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20040715-4832-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AQ1%C3%81bNRTEnqw6oZ8xnj%C3%89kZP%C3%81s0YVQzjA0Wr5QTuma5oOS6H1dK3C5eJLYNpNRKPsmFiTvtTvfZNb5HMAqCedV8w%3D/?ViewerMode=PDF",
+          "pages": 11
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014004",
+      "address": "4858 AUGUSTA WOODS CT",
+      "lot": "LOT 3864",
+      "yearBuilt": 2005,
+      "permits": [],
+      "events": [
+        {
+          "date": "2006-08-01",
+          "kind": "as-built-survey",
+          "sourceFile": "2022248-4858-augusta-woods-ct.pdf",
+          "page": 2,
+          "detail": "Scioto Land Surveying Service AS-BUILT FOR GOSSING CONSTRUCTION CO., lot 3864, depicts the residence and concrete driveway with spot elevations. Explicit statement: actual field survey performed August 1, 2006; also signed and dated August 1. Later fence overlays do not change the survey date.",
+          "dateEvidence": "explicit actual field survey date in original survey inspected visually"
+        }
+      ],
+      "notes": [
+        "Only indexed permit file supplied is 2022248 for a 2022 fence, but pages 2 and 12 preserve the original-era August 1, 2006 as-built survey.",
+        "No original house permit, typed temporary/final zoning certificate, or county building final/occupancy approval was found. The survey is evidence of the house's existence at field-survey date, not an exact completion date.",
+        "The October 11, 2022 approval stamped onto the survey concerns the fence and must not drive original house timing."
+      ],
+      "coverage": "ambiguous",
+      "sources": [
+        {
+          "file": "2022248-4858-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AYBut25UdNiBDNjW5B5uuPVa6SdJchPyT35zJ5bSg2oubHquo9cdntHcp7BEyxBoGNHLd2C9XqJLOvXVgVj9%C3%89%C3%81E%3D/?ViewerMode=PDF",
+          "pages": 13
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014010",
+      "address": "4863 AUGUSTA WOODS CT",
+      "lot": "LOT 3871",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000531",
+          "issuedDate": "2000-06-23",
+          "sourceFile": "2000531-4863-augusta-woods-ct.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original zoning application writes the permit as 200531; catalog normalizes it as 2000531. Diamondback Homes new home, lot 3871."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-06-23",
+          "kind": "permit-issued",
+          "sourceFile": "2000531-4863-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Original township new-home zoning permit issued; not an observed work start.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-05-31",
+          "kind": "as-built-survey",
+          "sourceFile": "2000531-4863-augusta-woods-ct.pdf",
+          "page": 4,
+          "detail": "Hoy mortgage location survey dated May 31, 2001 depicts the two-story brick/frame dwelling, wood deck and concrete drive. Survey date is separate from the June 18 compliance stamp.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-05-31",
+          "kind": "other",
+          "sourceFile": "2000531-4863-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Zoning checklist dated May 31 has all six site items checked YES. There is no separate inspection-completion date field filled on this sheet; this event records the dated checklist rather than asserting a separate field visit.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-06-18",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000531-4863-augusta-woods-ct.pdf",
+          "page": 4,
+          "detail": "Certificate-of-Compliance-issued stamp is handwritten June 18, 2001; the application cover also says COC 6-18-01. A typed certificate is absent.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Initial house permit June 23, 2000; mortgage survey and site checklist follow May 31, 2001, with COC issuance annotated June 18.",
+        "Original permit was not treated as excavation date; no foundation observation or county building final/occupancy approval found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000531-4863-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/Aa5Z5verwdThQYe4bBsDNKHGw7Nr%C3%89%C3%89hGdOdZGdmvisL55HJ4u9bPxCYMZoaItCAJB%C3%89GJb%C3%89DD1%C3%81xARtgA%C3%81370CmM%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014005",
+      "address": "4882 AUGUSTA WOODS CT",
+      "lot": "LOT 3865",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010762",
+          "issuedDate": "2001-08-10",
+          "sourceFile": "20010762-4882-augusta-woods-ct.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Diamondback Homes SFR zoning permit, lot 3865."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-08-10",
+          "kind": "permit-issued",
+          "sourceFile": "20010762-4882-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Original township SFR zoning permit issued; no digging date stated.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-06-18",
+          "kind": "as-built-survey",
+          "sourceFile": "20010762-4882-augusta-woods-ct.pdf",
+          "page": 5,
+          "detail": "Hoy mortgage location survey dated June 18, 2002 depicts two-story brick/frame residence, patio, deck and concrete driveway. Fax headers are inconsistent and do not replace the survey date.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-06-19",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20010762-4882-augusta-woods-ct.pdf",
+          "page": 4,
+          "detail": "Inspection completion date is June 19, 2002; checklist DATE is June 18. All six items have YES checks, with an overwritten landscaping mark.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-06-20",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010762-4882-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance grants authority to occupy, dated June 20, 2002.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Cover's handwritten COC annotation appears to say June 19, 2002, matching inspection completion, while the typed certificate is June 20; retain June 20 as formal certificate date.",
+        "Survey fax header includes a spurious January 1, 1993 timestamp; the survey itself is dated June 18, 2002.",
+        "No county building final/occupancy approval or actual excavation date found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010762-4882-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AQ4UEIKF%C3%89i05XMwrvvusp0uiwYbVnJxTDxvPF5DniCGooz5JqEN9F6lnJnubgMWh8rN9KCWsBE55TpPid4DeyY0%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014009",
+      "address": "4889 AUGUSTA WOODS CT",
+      "lot": "LOT 3870",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010761",
+          "issuedDate": "2001-08-10",
+          "sourceFile": "20010761-4889-augusta-woods-ct.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Diamondback Homes SFR zoning permit, lot 3870."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-08-10",
+          "kind": "permit-issued",
+          "sourceFile": "20010761-4889-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Original township SFR zoning permit issued; does not establish actual work start.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-05-30",
+          "kind": "as-built-survey",
+          "sourceFile": "20010761-4889-augusta-woods-ct.pdf",
+          "page": 5,
+          "detail": "Mortgage location survey dated May 30, 2002 depicts two-story stucco/frame house, deck/patio and concrete drive. A later compliance stamp is June 4.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-06-03",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20010761-4889-augusta-woods-ct.pdf",
+          "page": 4,
+          "detail": "Inspection completion date June 3, 2002. Other site items are checked YES but landscaping is marked in progress, with note NOT SEEDED / NO SOD; therefore this sheet does not establish all-site-item completion.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-06-04",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010761-4889-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance grants occupancy, dated June 4, 2002; also matches cover and survey stamp.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Typed final compliance follows the June 3 checklist despite its landscaping note; preserve both rather than assuming exact physical completion June 4.",
+        "Later permit 2020138 is a 2020 deck and excluded from original-house timing.",
+        "No county building final/occupancy approval or actual excavation date found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010761-4889-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AXOOJvGc7TvcEwvggd1oKqXkjYTrhAdgBzQWZPRxsX6K%C3%89mAMD6rqS1dtCK7zkZdVnq1aWRPjfWJm2sSVD792s7Y%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014006",
+      "address": "4900 AUGUSTA WOODS CT",
+      "lot": "LOT 3866",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000707",
+          "issuedDate": "2000-08-30",
+          "sourceFile": "2000707-4900-augusta-woods-ct.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes SFR zoning permit, lot 3866; original writes shortened permit number 200707."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-08-30",
+          "kind": "permit-issued",
+          "sourceFile": "2000707-4900-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Original township new-SFR zoning permit issued; not an excavation observation.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-22",
+          "kind": "as-built-survey",
+          "sourceFile": "2000707-4900-augusta-woods-ct.pdf",
+          "page": 7,
+          "detail": "Foundation Location Survey dated March 22, 2001 depicts the foundation footprint of 4900; certification continues on page 8 and states actual field measurements. This establishes surveyed foundation presence, not a digging start.",
+          "dateEvidence": "dated original foundation survey inspected visually"
+        },
+        {
+          "date": "2001-04-30",
+          "kind": "other",
+          "sourceFile": "2000707-4900-augusta-woods-ct.pdf",
+          "page": 6,
+          "detail": "Zoning checklist dated April 30, 2001 marks landscaping NO and driveway/parking only half complete. This is the form date; no separate inspection-completion date is present.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-08-02",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000707-4900-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Typed temporary certificate grants temporary occupancy pending completion of landscaping by September 2001; its date reads '2st day of August 2001' (malformed ordinal for day 2).",
+          "dateEvidence": "typed certificate inspected visually"
+        },
+        {
+          "date": "2001-08-02",
+          "kind": "other",
+          "sourceFile": "2000707-4900-augusta-woods-ct.pdf",
+          "page": 4,
+          "detail": "Earlier March 22 foundation survey updated and recertified with August 2, 2001 signature and added screen porch/concrete drive. This is a recertification date, not a new field-measurement date.",
+          "dateEvidence": "handwritten recertification inspected visually"
+        }
+      ],
+      "notes": [
+        "No final township compliance certificate found; September 2001 in the temporary certificate is a landscaping deadline and not recorded as completion.",
+        "The August 2 recertified survey retains its March 22 title date and is marked New As Built showing porch. Earlier foundation survey pages 7-8 are used for the March 22 foundation evidence.",
+        "Later 2017286 garage-addition file is excluded from original-house timing.",
+        "No county building final/occupancy approval or actual excavation date found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000707-4900-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/ARemejsStqaWJxXE7FR6owB0%C3%81HRB9w0xddxs8OwI%C3%81jx6UFVIT8d6Lv8ilRIZM%C3%81IQONxzgwyNdXvdx3Ln1KIT8C8%3D/?ViewerMode=PDF",
+          "pages": 8
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014008",
+      "address": "4907 AUGUSTA WOODS CT",
+      "lot": "LOT 3869",
+      "yearBuilt": 2004,
+      "permits": [
+        {
+          "number": "20040587",
+          "issuedDate": "2004-07-21",
+          "sourceFile": "20040587-4907-augusta-woods-ct.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Meeks Builders new-SFR zoning permit, lot corrected on form to 3869."
+        }
+      ],
+      "events": [
+        {
+          "date": "2004-07-21",
+          "kind": "permit-issued",
+          "sourceFile": "20040587-4907-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Original township new-SFR zoning permit issued; not an observed construction start.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2004-09-14",
+          "kind": "foundation-observed",
+          "sourceFile": "20040587-4907-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Hoy mortgage location survey dated September 14, 2004 explicitly labels poured wall foundation at 4907; received October 22. Foundation presence is dated by survey, not receipt stamp.",
+          "dateEvidence": "dated original survey inspected visually"
+        },
+        {
+          "date": "2005-06-10",
+          "kind": "as-built-survey",
+          "sourceFile": "20040587-4907-augusta-woods-ct-2.pdf",
+          "page": 3,
+          "detail": "Hoy mortgage location survey dated June 10, 2005 depicts stone/stucco residence, concrete porch and concrete drive; later stamp explicitly marked Temp. issued June 28.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2005-06-17",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20040587-4907-augusta-woods-ct-2.pdf",
+          "page": 2,
+          "detail": "Date of Inspection is June 17, 2005; preparation DATE June 14. No mailbox is noted; other site improvements pass. As-built item notes it was received June 28.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2005-06-28",
+          "kind": "temporary-compliance",
+          "sourceFile": "20040587-4907-augusta-woods-ct-2.pdf",
+          "page": 1,
+          "detail": "Typed temporary certificate authorizes temporary occupancy with compliant mailbox required by December 14, 2005.",
+          "dateEvidence": "typed certificate inspected visually"
+        },
+        {
+          "date": "2005-07-01",
+          "kind": "zoning-compliance",
+          "sourceFile": "20040587-4907-augusta-woods-ct-2.pdf",
+          "page": 4,
+          "detail": "Typed final Certificate of Compliance grants authority to occupy, dated July 1, 2005; cover also annotates COC Complete 7/1/05.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "June 17 actual inspection date is preferred to the June 14 checklist preparation date.",
+        "The temporary certificate deadline December 14 is superseded by the July 1 typed final certificate; it is not a physical completion date.",
+        "No county building final/occupancy approval or actual digging date found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20040587-4907-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AQpT3SSbBJKglxreo%C3%89ZeQQZv%C3%89zHtDRrv9bm4zZ1YqazvaQRqEyma%C3%81pJd38NCKAX1Ktmsx7TFAY%C3%81eNiMK%C3%89iSnLQI%3D/?ViewerMode=PDF",
+          "pages": 4
+        },
+        {
+          "file": "20040587-4907-augusta-woods-ct-2.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AaKLl36Wz5aKOgXmf%C3%89wBDvt0qlzTqM03MS6HXwyLJWKiBajxoaBnWZOJDNdQknxt%C3%89vxb5BhkxKSP0g2R63cZ1qk%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014001",
+      "address": "4914 AUGUSTA WOODS CT",
+      "lot": "LOT 3867",
+      "yearBuilt": 1988,
+      "permits": [],
+      "events": [],
+      "notes": [
+        "Only supplied indexed file is permit 20010019, issued January 16, 2001, for a 24-by-32-foot pole barn/accessory building (768 square feet); visually verified on page 1. It is not the original house.",
+        "Auditor yearBuilt 1988 is supplied context only. No original-house permit or dated house-construction/compliance evidence found; accessory permit dates excluded."
+      ],
+      "coverage": "only later work found",
+      "sources": []
+    },
+    {
+      "parcelNo": "31733201014007",
+      "address": "4918 AUGUSTA WOODS CT",
+      "lot": "LOT 3868",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010277",
+          "issuedDate": "2001-03-29",
+          "sourceFile": "20010277-4918-augusta-woods-ct.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes SFR zoning permit, lot 3868."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-03-29",
+          "kind": "permit-issued",
+          "sourceFile": "20010277-4918-augusta-woods-ct.pdf",
+          "page": 1,
+          "detail": "Original township SFR zoning permit issued; application signed March 28. Permit date is not a digging date.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-01-11",
+          "kind": "as-built-survey",
+          "sourceFile": "20010277-4918-augusta-woods-ct.pdf",
+          "page": 5,
+          "detail": "Bauer, Davidson & Merchant mortgage location survey dated January 11, 2002 shows house and concrete driveway and certifies actual field measurements; no separate field-date label.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2002-01-11",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20010277-4918-augusta-woods-ct.pdf",
+          "page": 4,
+          "detail": "Inspection completion date January 11, 2002; all six site compliance items checked YES.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-01-14",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010277-4918-augusta-woods-ct.pdf",
+          "page": 3,
+          "detail": "Typed township final Certificate of Compliance dated January 14, 2002 correctly identifies 4918, lot 3868 and builder. It prints permit #200931, conflicting with the original application/checklist #20010277; address, lot and cover COC date support assignment to this house.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Typed certificate's permit #200931 is an apparent clerical discrepancy; original permit and checklist both identify #20010277. Do not silently relabel the printed certificate number.",
+        "No dated foundation observation, actual digging date, or county building final/occupancy approval found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010277-4918-augusta-woods-ct.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AZwpxS1jd5AWRSxVWXL5nByv1g00t2qp7g7LZ%C3%81RAsUZjwVASZKjSg7pFfEIFGA3NN1fnREwt89syv0Ef%C3%81diRqvc%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203011000",
+      "address": "7475 AUGUSTA WOODS TER",
+      "lot": "LOT 5612",
+      "yearBuilt": 2003,
+      "permits": [],
+      "events": [],
+      "notes": [
+        "No files indexed for this property in the assigned source inventory. No original construction dates extracted.",
+        "Auditor yearBuilt 2003 is supplied context only and does not establish actual start or completion."
+      ],
+      "coverage": "no indexed file",
+      "sources": []
+    },
+    {
+      "parcelNo": "31733201014011",
+      "address": "7478 FRASIER RD",
+      "lot": "LOT 3872",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010483",
+          "issuedDate": "2001-05-25",
+          "sourceFile": "20010483-7478-frasier-rd.pdf",
+          "page": 3,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes SFR zoning permit for lot 3872; address corrected from 7472 to 7478. Page 1 is a September 13, 2001 revision application for a screen porch, using the same original permit number."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-05-25",
+          "kind": "permit-issued",
+          "sourceFile": "20010483-7478-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Original township new-SFR zoning permit issued; corrected address and lot 3872 identify this house. No excavation date stated.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-07-11",
+          "kind": "as-built-survey",
+          "sourceFile": "20010483-7478-frasier-rd.pdf",
+          "page": 7,
+          "detail": "Foundation Location Survey dated July 11, 2001 shows 7478 foundation and wing wall; transmitted/received again January 11, 2002. The later fax/receipt and January 17 COC stamp do not change the foundation survey date.",
+          "dateEvidence": "dated original foundation survey inspected visually"
+        },
+        {
+          "date": "2001-09-13",
+          "kind": "other",
+          "sourceFile": "20010483-7478-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Revision application signed September 13, 2001 seeks addition of a 180-square-foot screen porch. DATE ISSUED is blank for this revision; event records application, not a newly issued permit.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-01-16",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20010483-7478-frasier-rd.pdf",
+          "page": 6,
+          "detail": "Inspection completion date January 16, 2002; checklist preparation DATE January 11. All six site items checked YES.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-01-17",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010483-7478-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Typed final township Certificate of Compliance dated January 17, 2002 grants authority to occupy; matches cover annotation and survey stamp.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Foundation survey predates the January 2002 fax/receipt; do not treat the retransmission as new construction.",
+        "Later 2022106 deck file repeats the July 11, 2001 foundation survey and otherwise concerns a 2022 deck.",
+        "No actual digging date or county building final/occupancy approval found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010483-7478-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AWJfnUnZDkmm5nIyebaPKRvTOhFlgZhn8EgmpelRtPqCCLus4x9Nanp7TEoHSTfgUc3I%C3%81KBogiPnCZXv7JKO%C3%8958%3D/?ViewerMode=PDF",
+          "pages": 8
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203012000",
+      "address": "7479 AUGUSTA WOODS TER",
+      "lot": "LOT 5613",
+      "yearBuilt": 2002,
+      "permits": [
+        {
+          "number": "20020488",
+          "issuedDate": "2002-05-20",
+          "sourceFile": "20020488-7479-augusta-woods-ter.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Diamondback Homes SFR zoning permit, lot 5613. BZA variance 2002-06 allows the front setback; it is a variance number, not a replacement permit."
+        }
+      ],
+      "events": [
+        {
+          "date": "2002-05-20",
+          "kind": "permit-issued",
+          "sourceFile": "20020488-7479-augusta-woods-ter.pdf",
+          "page": 1,
+          "detail": "Original township new-SFR zoning permit issued. Signature is May 17 and fax header May 16; neither supersedes issued May 20.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-01-17",
+          "kind": "as-built-survey",
+          "sourceFile": "20020488-7479-augusta-woods-ter.pdf",
+          "page": 5,
+          "detail": "Hoy mortgage location survey dated January 17, 2003 depicts two-story stone/stucco house, concrete drive/porch, patio and deck.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-01-21",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20020488-7479-augusta-woods-ter.pdf",
+          "page": 4,
+          "detail": "Inspection completion date January 21, 2003; preparation DATE January 20. Landscaping checked NO, while remaining applicable site items pass.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-01-21",
+          "kind": "temporary-compliance",
+          "sourceFile": "20020488-7479-augusta-woods-ter.pdf",
+          "page": 6,
+          "detail": "Typed temporary occupancy certificate dated January 21, 2003 conditions occupancy on landscaping completion by May 2003; not a final certificate.",
+          "dateEvidence": "typed certificate inspected visually"
+        },
+        {
+          "date": "2003-01-22",
+          "kind": "temporary-compliance",
+          "sourceFile": "20020488-7479-augusta-woods-ter.pdf",
+          "page": 8,
+          "detail": "Second typed version of temporary certificate dated January 22, 2003 repeats the landscaping condition and May 2003 deadline. It does not establish final compliance.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "File contains two temporary certificates one day apart: January 21 version says PD-1, January 22 version says SR. Both use permit 20020488, correct address and lot. Preserve both dates rather than choosing one silently.",
+        "No final township certificate or later all-site-item pass found. May 2003 is a deadline, not observed completion.",
+        "Catalog date December 7, 2012 is not an original construction/compliance date; original record dates are 2002-2003.",
+        "No actual digging date or county building final/occupancy approval found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20020488-7479-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/Ad3%C3%81MGXfXFnbxfCrVG3RAipxbNMNmGVwPcCFdu9wa8ZtjCUKbwGO8ShQ4pLIHtb1pc7JxVlPzc3retWXy74EPxg%3D/?ViewerMode=PDF",
+          "pages": 8
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203010000",
+      "address": "7482 AUGUSTA WOODS TER",
+      "lot": "LOT 5611",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010835",
+          "issuedDate": "2001-09-05",
+          "sourceFile": "20010835-7482-augusta-woods-ter.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Dyas Group new-SFR zoning permit, lot 5611."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-09-05",
+          "kind": "permit-issued",
+          "sourceFile": "20010835-7482-augusta-woods-ter.pdf",
+          "page": 1,
+          "detail": "Original township new-SFR zoning permit issued; application signed August 31. Neither date proves digging.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-06-13",
+          "kind": "as-built-survey",
+          "sourceFile": "20010835-7482-augusta-woods-ter.pdf",
+          "page": 5,
+          "detail": "Erlenbach mortgage location survey dated June 13, 2002 depicts two-story stucco/stone residence, concrete drive and porch, lot 5611. August 20 fax and October 30 COC stamp are later dates on the same survey.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2002-08-21",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20010835-7482-augusta-woods-ter.pdf",
+          "page": 4,
+          "detail": "Inspection completion date August 21, 2002, with preparation DATE August 20. All six site items checked YES; sheet also notes occupied.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-10-30",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010835-7482-augusta-woods-ter.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance dated October 30, 2002 grants authority to occupy; matches application annotation and survey stamp.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "August 16, 2002 reminder says permit is expiring on '9/5/01', an apparent year error relative to original September 5, 2001 issuance. Do not use that line to change the original date.",
+        "October 11, 2002 catalog date/late-fee payment note is not the final certificate date.",
+        "July 23, 2001 plot/grading plan is proposed work and not proof of a house/foundation at that date.",
+        "No actual digging date or county building final/occupancy approval found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010835-7482-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AYD%C3%81TVLmp%C3%81HwFGlFgFp4D9BtZzW12eEBHU6%C3%89J6qpg2btXYRbITMOKSqUTfv%C3%81UM%C3%813bnUDmJsfwSMbT5Pzn9VIWto%3D/?ViewerMode=PDF",
+          "pages": 9
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203013000",
+      "address": "7483 AUGUSTA WOODS TER",
+      "lot": "LOT 5614",
+      "yearBuilt": 2003,
+      "permits": [
+        {
+          "number": "20021263",
+          "issuedDate": "2002-12-20",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Schmid & McCathern SFR permit for lot 5614; original address 7472 corrected to 7483 with building-department confirmation dated March 10, 2003."
+        }
+      ],
+      "events": [
+        {
+          "date": "2002-12-20",
+          "kind": "permit-issued",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 1,
+          "detail": "Original township new-SFR zoning permit issued; application signed December 19. Corrected address and lot 5614 identify this house; no digging date stated.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-03-21",
+          "kind": "foundation-observed",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 4,
+          "detail": "Landmark Survey Group inspector explicitly states premises inspected at 10:00 on March 21, 2003, description FOUNDATION, with foundation photo and front-setback encroachment. Report/plat dated March 24, 2003 and faxed in April; these later dates are not the observation date.",
+          "dateEvidence": "explicit report inspection date visually verified against rendered page"
+        },
+        {
+          "date": "2003-12-19",
+          "kind": "other",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 12,
+          "detail": "Typed zoning-violation letter requires as-built survey and late fee for occupying the home before a Certificate of Compliance. This establishes occupancy by the letter date, without establishing first move-in date or county occupancy approval.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2004-01-28",
+          "kind": "as-built-survey",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 7,
+          "detail": "Ohio Surveying House Location Survey dated and signed January 28, 2004 depicts existing house and concrete drive at lot 5614. February 12 fax/received header is later. No separate actual field-date label.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2004-01-29",
+          "kind": "other",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 8,
+          "detail": "Township fee notice states home already occupied and permit expired, assessing late fee and renewal fee. This is not evidence a renewal was actually issued.",
+          "dateEvidence": "typed original inspected visually"
+        },
+        {
+          "date": "2004-01-29",
+          "kind": "site-completion-unverified",
+          "sourceFile": "20021263-7483-augusta-woods-ter.pdf",
+          "page": 9,
+          "detail": "Date of Inspection January 29, 2004; preparation DATE January 28. Address, sidewalks, downspout drains, driveway and as-built are checked YES; landscaping marked snowed. Occupied is noted, but full-site completion is not established.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Original permit number appears as 20021263 on application; checklist shortens it as 2001263. Original lot/address and associated correspondence establish identity.",
+        "The foundation report header and plat date March 24 must not replace explicit March 21 inspection/photo date.",
+        "November 18, 2003 reminder has a handwritten report from homeowner dated December 1 saying starting to move in, followed by December 18 'yes occupied' annotation. These are reports/administrative notes, not first-occupancy approvals.",
+        "No typed temporary/final township compliance certificate or county building final/occupancy approval found. Snow-covered landscaping at January 29 inspection prevents a confident all-site-item pass.",
+        "Renewal fee was requested January 29, 2004 because original permit expired; no renewed issuance date extracted. Permit issuance is not treated as groundbreaking."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20021263-7483-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AbF86fO2JxXralZ06vGYQe%C3%81VCNKZom0095aGxJl7vqSK1c5SKv9NqcXJgvs6K5ImDiAMNiq9R%C3%81rfezxZ8edH6WI%3D/?ViewerMode=PDF",
+          "pages": 13
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014012",
+      "address": "7494 FRASIER RD",
+      "lot": "LOT 3873",
+      "yearBuilt": 2003,
+      "permits": [
+        {
+          "number": "20021110",
+          "issuedDate": "2002-10-31",
+          "sourceFile": "20021110-7494-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new single-family home, porch and screened porch, Forestwood Construction, lot 3873. Date Issued is October 31, 2002; issuance does not establish digging."
+        }
+      ],
+      "events": [
+        {
+          "date": "2002-10-31",
+          "kind": "permit-issued",
+          "sourceFile": "20021110-7494-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new single-family home, porch and screened porch, Forestwood Construction, lot 3873. Date Issued is October 31, 2002; issuance does not establish digging.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-09-15",
+          "kind": "as-built-survey",
+          "sourceFile": "20021110-7494-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Mortgage-location survey dated September 15, 2003 shows residence, concrete driveway/patio, wood deck and screened porch on lot 3873; certification states actual field measurements. This is a dated survey record, not a county building final.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2003-10-24",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20021110-7494-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date and checklist date are October 24, 2003. Landscaping is marked NO; address, sidewalks, downspout drains, driveway/parking and as-built plan are YES.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-11-03",
+          "kind": "temporary-compliance",
+          "sourceFile": "20021110-7494-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed township temporary zoning-compliance certificate grants temporary occupancy authority subject to completing landscaping by April 30, 2004. That future deadline is not an observed completion date.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Catalog decision date 10/29/2012 conflicts with the original: the application and checklist show permit issuance 10/31/2002. The catalog date is not used as a construction date.",
+        "No final zoning certificate or county building final/occupancy approval found in this packet. The handwritten TCOC annotation and survey stamp corroborate November 3, 2003 only as temporary compliance."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20021110-7494-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AQ6lk0F8RK1z2a6QjOiglqA4oBQQwAokX2AIct%C3%89c3TdQdtDCUAfbmYGKi2%C3%89DUIQ%C3%89ZxUxbxlCnCUSd%C3%89302VEZrU4%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203009000",
+      "address": "7504 AUGUSTA WOODS TER",
+      "lot": "LOT 5610",
+      "yearBuilt": 2006,
+      "permits": [
+        {
+          "number": "2005620",
+          "issuedDate": "2005-12-08",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new single-family residence, Gossing Construction, lot 5610 and parcel 317-332-03-009-000; permit issuance is not an observed start of excavation."
+        }
+      ],
+      "events": [
+        {
+          "date": "2005-12-08",
+          "kind": "permit-issued",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 1,
+          "detail": "Original new single-family residence, Gossing Construction, lot 5610 and parcel 317-332-03-009-000; permit issuance is not an observed start of excavation.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2006-02-01",
+          "kind": "foundation-observed",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 3,
+          "detail": "Explicit inspector report says premises were inspected February 1, 2006, describes FOUNDATION and includes a foundation photograph.",
+          "dateEvidence": "explicit report inspection date inspected visually"
+        },
+        {
+          "date": "2006-02-02",
+          "kind": "foundation-observed",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 4,
+          "detail": "Mortgage-location plat dated February 2, 2006 labels the measured structure FOUNDATION; corroborates the documented foundation stage.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2006-02-03",
+          "kind": "other",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 4,
+          "detail": "Township received stamp on foundation plat; this is a receipt date, not the field observation date.",
+          "dateEvidence": "typed received stamp inspected visually"
+        },
+        {
+          "date": "2006-09-14",
+          "kind": "as-built-survey",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 7,
+          "detail": "Scioto Land Surveying as-built states spot elevations are based on actual field survey performed September 14, 2006; depicts residence and concrete drive.",
+          "dateEvidence": "explicit field-survey date inspected visually"
+        },
+        {
+          "date": "2006-09-20",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 11,
+          "detail": "Date of Inspection is September 20, 2006. Address identification and landscaping are NO; drains and driveway/parking are YES. Notes question the unsigned/unsealed grading survey. The form-preparation DATE is September 19.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2006-09-25",
+          "kind": "other",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 9,
+          "detail": "Township letter requests re-submission of the certified final as-built when the builder is ready for the zoning-compliance inspection; occupancy/use still requires a certificate.",
+          "dateEvidence": "typed letter date inspected visually"
+        },
+        {
+          "date": "2006-10-10",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 6,
+          "detail": "Date of Inspection and form date are October 10, 2006; all six listed township zoning/site items, including address identification and landscaping, are YES. This is not a county structural/code inspection.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2006-10-12",
+          "kind": "zoning-compliance",
+          "sourceFile": "2005620-7504-augusta-woods-ter.pdf",
+          "page": 5,
+          "detail": "Typed township final Certificate of Compliance grants authority to occupy the premises; corroborating COC stamp is on page 7. This is a zoning-authorization milestone, not an exact last day of physical work.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Independently visually corroborated the detailed pilot chronology in output/research/7504-construction-pilot/README.md.",
+        "The foundation report header is October 25, 2005, but the explicit inspection is February 1, 2006; the header is not a foundation observation. February 2008 fax headers identify later transmission, not construction.",
+        "The report boilerplate names Franklin County, while its address, lot and accompanying plat match this Delaware County property.",
+        "Use the typed final certificate date October 12, 2006 rather than the handwritten COC annotation on page 1. The September 21 fee letter on page 10 is marked VOID and does not establish issuance of a temporary certificate.",
+        "No county building final/occupancy record or exact excavation start is established by this township packet."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2005620-7504-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/ATmmEU%C3%81zTQQvDXatqs9awI2Vfx10oZyupM5ZT5BAUiuSZwtGBOjNkjYcVZGKoh1GGdNVHpkkLb44PFBPpG5XU2I%3D/?ViewerMode=PDF",
+          "pages": 13
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102048000",
+      "address": "7505 FRASIER RD",
+      "lot": "LOT 3892",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "2000384",
+          "issuedDate": "2000-05-19",
+          "sourceFile": "2000384-7505-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Initial original single-family-residence permit for Silvestri, lot 3892. Handwritten annotation explicitly says replaced by ZP 200730, September 12, 2000; initial issuance does not establish physical work."
+        },
+        {
+          "number": "2000730",
+          "issuedDate": "2000-09-12",
+          "sourceFile": "2000730-7505-frasier-rd.pdf",
+          "page": 1,
+          "status": "replacement",
+          "notes": "Replacement house permit; page 1 explicitly says replaces 200384, May 19, 2000. Lot 3892 remains the subject, with revised house dimensions. This is not a newly inferred construction start."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-05-19",
+          "kind": "permit-issued",
+          "sourceFile": "2000384-7505-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Initial original single-family-residence permit for Silvestri, lot 3892. Handwritten annotation explicitly says replaced by ZP 200730, September 12, 2000; initial issuance does not establish physical work.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2000-09-12",
+          "kind": "permit-issued",
+          "sourceFile": "2000730-7505-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Replacement house permit; page 1 explicitly says replaces 200384, May 19, 2000. Lot 3892 remains the subject, with revised house dimensions. This is not a newly inferred construction start.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-09",
+          "kind": "foundation-observed",
+          "sourceFile": "2000730-7505-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation Location Survey dated March 9, 2001 shows the residence/foundation outline on lot 3892. It is a measured-location record, not the day digging began.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2001-04-30",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2000730-7505-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Checklist dated April 30, 2001 has landscaping NO and the other five listed site items YES; a TCO payment annotation reads May 3.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-05-03",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000730-7505-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed temporary zoning certificate dated May 3, 2001 authorizes temporary occupancy with landscaping to be completed by July 2001; that deadline is not observed finish.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Source permit numbers are written as 200384 and 200730; filenames/catalog normalize them to 2000384 and 2000730. Both permits and replacement context are preserved.",
+        "Foundation survey p5 has a later revision April 27, 2001 and April 30 fax headers; March 9 is the printed survey date, while the revision/fax dates do not establish a new foundation start.",
+        "The temporary certificate/checklist says Frasier Woods rather than Frasier Road, but house number, lot 3892 and permit identify this property. No final zoning certificate or county building final/occupancy record found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000384-7505-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AV%C3%81eL0Ya54j2%C3%89g2Xwd7%C3%89AyiNLmFmN8qPVE2f2F3nCgpvqxmzl38W5WlB5QqjpC%C3%81qK1fecAbSJfGfbPolW%C3%816IYCg%3D/?ViewerMode=PDF",
+          "pages": 2
+        },
+        {
+          "file": "2000730-7505-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/ATe5BRbSx%C3%81KSmYhdkhUsrynwmSVJ5s4AQ2g8JK%C3%89F7NyYeArUkAtRbnrpyFXmc8IKcUItA5pcUCEGahIPNHOzV9M%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014013",
+      "address": "7506 FRASIER RD",
+      "lot": "LOT 3874",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010575",
+          "issuedDate": "2001-06-21",
+          "sourceFile": "20010575-7506-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original single-family-residence township permit, Silvestri Custom Homes, lot 3874; issuance is not a physical start date."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-06-21",
+          "kind": "permit-issued",
+          "sourceFile": "20010575-7506-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original single-family-residence township permit, Silvestri Custom Homes, lot 3874; issuance is not a physical start date.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-07-02",
+          "kind": "foundation-observed",
+          "sourceFile": "20010575-7506-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation Location Survey dated July 2, 2001 shows the measured structure outline on lot 3874. June 5, 2002 is a later fax header, not the foundation date.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2002-06-07",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20010575-7506-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date is June 7, 2002; checklist was prepared June 5. All six site-compliance items are YES. This is township zoning review, not a county structural final.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-07-02",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010575-7506-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed township final Certificate of Compliance, July 2, 2002, grants authority to occupy lot 3874; survey stamp and application COC annotation corroborate the date.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Auditor yearBuilt 2001 is retained as metadata, while final township zoning compliance is documented in 2002.",
+        "Excluded subsequent deck permit 20010976, 2020 accessory-structure permit 2020179 and 2025 pool/fence permit 2025241 from original-house chronology. Original construction and later-work packets contain no county building final/occupancy record tied to the original home."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010575-7506-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AcJRL1sCyCGE4iku4Sl3iKid2G6fQMC5SAgJdy9AW6EkYm6v51%C3%81QMCxuul%C3%81tobt4tVRbVCLkd6Vr2fGAqHtxQ3Q%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733201014014",
+      "address": "7522 FRASIER RD",
+      "lot": "LOT 3875",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000385",
+          "issuedDate": "2000-05-19",
+          "sourceFile": "2000385-7522-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Silvestri single-family home, lot 3875; township Date Issued is May 19, 2000, not proof of first excavation."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-05-19",
+          "kind": "permit-issued",
+          "sourceFile": "2000385-7522-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original Silvestri single-family home, lot 3875; township Date Issued is May 19, 2000, not proof of first excavation.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-08",
+          "kind": "foundation-observed",
+          "sourceFile": "2000385-7522-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation Location Survey dated March 8, 2001 depicts lot 3875 and #7522. April 23, 2001 is a later fax date.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2001-04-23",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2000385-7522-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Checklist dated April 23, 2001 marks landscaping NO; the other five site items are YES. Permit number is mistyped 200383, but address and lot are 7522/3875.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-04-27",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000385-7522-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed temporary zoning certificate dated April 27, 2001 for 7522 Frasier Road, lot 3875, grants temporary occupancy subject to landscaping by July 2001. Certificate prints permit #200383, a discrepancy with this file and application.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "File 2000604-7522-frasier-rd.pdf is misindexed under this address: its lot 3876, corrected checklist address 7534, and plot-plan annotation identify 7534 Frasier Road. Its dates are recorded under 7534, not used for 7522.",
+        "Application permit is 200385 (normalized 2000385); temporary certificate/checklist use 200383. Matching address, lot and builder support retaining the certificate with an explicit number discrepancy.",
+        "No final zoning certificate or county building final/occupancy approval for lot 3875 found. Landscaping deadline is not an observed completion date."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000385-7522-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AQmKnMwQ9y9RaXrIV5b68DuN2SGanOxFzg25%C3%89k8Row%C3%89Mi37ia0Ol0j%C3%896lfXw7DqwX63PQLgEsetKrW0R2IyBLzU%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203008000",
+      "address": "7528 AUGUSTA WOODS TER",
+      "lot": "LOTS 5608 AND 5609",
+      "yearBuilt": 1985,
+      "permits": [],
+      "events": [],
+      "notes": [
+        "Legacy Auditor yearBuilt 1985 is metadata only; no original 1985 house construction file is indexed in the assigned records.",
+        "Reviewed later-work files: 2015107 (pavilion/fireplace), 2016096 (pool fence), and 2021100 (addition/garage and driveway changes). Their permits and site plans do not establish original construction start or completion. No dated original-house events selected."
+      ],
+      "coverage": "only later work found",
+      "sources": []
+    },
+    {
+      "parcelNo": "31733102032000",
+      "address": "7534 FRASIER RD",
+      "lot": "LOT 3876",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000604",
+          "issuedDate": "2000-07-24",
+          "sourceFile": "2000604-7522-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Tempesta Homes residence permit. Application retains 7522 Frasier Road, but lot is 3876; p3 checklist corrects the address to 7534 and p2 has handwritten 7534. This permit is assigned by lot/corrected address, not the index. Issuance is not proof of digging."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-07-24",
+          "kind": "permit-issued",
+          "sourceFile": "2000604-7522-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original Tempesta Homes residence permit. Application retains 7522 Frasier Road, but lot is 3876; p3 checklist corrects the address to 7534 and p2 has handwritten 7534. This permit is assigned by lot/corrected address, not the index. Issuance is not proof of digging.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-06-01",
+          "kind": "as-built-survey",
+          "sourceFile": "2000604-7522-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Landmark Survey Group mortgage-location plat dated June 1, 2001 depicts the residence, concrete porch features and concrete driveway. Identified through lot 3876 and corrected checklist in the same file.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-06-14",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2000604-7522-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Checklist dated June 14, 2001, permit 200604 and lot 3876, has address corrected from 7522 to 7534 Frasier Road. All six listed site items are YES.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-06-22",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000604-7522-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Township CERTIFICATE OF COMPLIANCE ISSUED stamp reads June 22, 2001; matching COC annotation appears on application p1. No separate typed certificate is included. This is documentary zoning close-out, not independently observed physical finish.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Batch index lists no files for 7534, but original lot-3876 file was recovered inside the 7522 assignment as 2000604-7522-frasier-rd.pdf. Preserve this index/address correction with all citations.",
+        "Application p1 and site-plan title p2 still say 7522; p2 handwritten 7534 and p3 corrected address, lot 3876, builder and house geometry distinguish the file from Silvestri lot 3875 at genuine 7522.",
+        "The p2 site plan has a separate handwritten 200383; it does not establish a second issued permit or a replacement date. No unsupported replacement relationship inferred.",
+        "No county building final/occupancy record found; no observed first excavation or dated foundation-stage inspection found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000604-7522-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/Af58VM12lTva%C3%89VDbcv1h8YNrhd9oTJYKNTlVvaixscouAu9IT7TYWopibYo7o%C3%89LxVBiDHQvj1%C3%893F%C3%89rjKs%C3%89mUj1E%3D/?ViewerMode=PDF",
+          "pages": 4
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102047000",
+      "address": "7547 FRASIER RD",
+      "lot": "LOT 3891",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000382",
+          "issuedDate": "2000-05-19",
+          "sourceFile": "2000382-7547-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes single-family home, lot 3891; original application Date Issued is May 19, 2000. Issuance is administrative, not a measured physical start."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-05-19",
+          "kind": "permit-issued",
+          "sourceFile": "2000382-7547-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original Romanelli & Hughes single-family home, lot 3891; original application Date Issued is May 19, 2000. Issuance is administrative, not a measured physical start.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-26",
+          "kind": "foundation-observed",
+          "sourceFile": "2000382-7547-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation Location Survey dated March 26, 2001 shows lot 3891/#7547. Later fax timestamps are not the survey observation date.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2001-05-18",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2000382-7547-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Checklist dated May 18, 2001 marks landscaping NO; sidewalk entry is crossed/altered and has a NO check. The remaining site items are YES.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-05-31",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000382-7547-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed temporary zoning certificate is dated May 31, 2001, authorizing temporary occupancy and requiring landscaping by August 2001. This is the selected typed certificate date despite earlier handwritten annotations.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Handwritten TCOC annotation on application p1 and temporary COC stamp on survey p5 read May 30, 2001; typed certificate p3 is May 31. Preserve the disagreement; neither proves landscaping completion.",
+        "Checklist original-permit-date entry says 5/19/01, whereas original application p1 issued date is 5/19/00; retain the original application date.",
+        "Later 2022 denied concrete-pad/deck file, 2023 incomplete/voided application 2023125, 2024 swim-spa permit 2024158, and 2025 deck permit 2025217 are excluded from original-home chronology. No final original zoning certificate or county building final/occupancy record found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000382-7547-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/ATMKjVY3CAb2kxVBgjgiDn4RznPNPn2CDs0iYv%C3%891mYUzs7Sdw2TZauZxoTl1ivhYEIHeU3pbbb30J7GKOMUZVPc%3D/?ViewerMode=PDF",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102033000",
+      "address": "7550 FRASIER RD",
+      "lot": "LOT 3877",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010008",
+          "issuedDate": "2001-01-08",
+          "sourceFile": "20010008-7550-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes residence, lot 3877; Date Issued is January 8, 2001. The applicant-signature date appears 1-8-00, inconsistent with issuance and January 2001 plot plan; it is not used as an issued/start date."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-01-08",
+          "kind": "permit-issued",
+          "sourceFile": "20010008-7550-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original Romanelli & Hughes residence, lot 3877; Date Issued is January 8, 2001. The applicant-signature date appears 1-8-00, inconsistent with issuance and January 2001 plot plan; it is not used as an issued/start date.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-26",
+          "kind": "foundation-observed",
+          "sourceFile": "20010008-7550-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation Location Survey dated March 26, 2001 shows lot 3877/#7550. September 20, 2001 is a later transmission date.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2001-09-21",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20010008-7550-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date is September 21, 2001; form DATE is September 20. Landscaping is NO, other listed site items YES; note says no mailbox installed per Karen at R&H.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-10-05",
+          "kind": "temporary-compliance",
+          "sourceFile": "20010008-7550-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed temporary township zoning certificate dated October 5, 2001 authorizes temporary occupancy pending landscaping by November 2001. A later handwritten TCOC annotation differs.",
+          "dateEvidence": "typed certificate inspected visually"
+        }
+      ],
+      "notes": [
+        "Application p1 handwritten TCOC reads 10-8-01; typed original certificate p3 reads October 5, 2001. Typed date selected and conflict preserved.",
+        "Temporary-certificate permit number is visually 20010008, matching application/file; OCR misreads it as 20010002.",
+        "No final original zoning certificate or county building final/occupancy approval found. November landscaping deadline does not establish completion."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010008-7550-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AYQkLd3Q%C3%816NhZGHkjlTBnLERRiDBL3E4z76HRr1q%C3%89xD2GZJuwoMllU2%C3%89StI7%C3%81yDPV6rVc0M%C3%89PtV%C3%81l8OgwhjlSY4%3D/?ViewerMode=PDF",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203014000",
+      "address": "7553 AUGUSTA WOODS TER",
+      "lot": "LOT 5615",
+      "yearBuilt": 2005,
+      "permits": [],
+      "events": [
+        {
+          "date": "2005-09-23",
+          "kind": "as-built-survey",
+          "sourceFile": "2009253-7553-augusta-woods-ter.pdf",
+          "page": 2,
+          "detail": "Erlenbach mortgage-location survey dated September 23, 2005 depicts #7553, lot 5615, a stone/stucco two-story home, porch and concrete drive. Preserved in a later fence packet; establishes a dated measured-location record, not an original permit or county building final.",
+          "dateEvidence": "typed survey date inspected visually"
+        }
+      ],
+      "notes": [
+        "Only indexed file is a 2009 fence application; its later fence non-compliance/denial is not original-house completion. The packet nevertheless preserves the 2005 mortgage-location survey.",
+        "Survey lot is visually 5615 in both title and diagram; OCR misreads the title as 6616. Adjacent lot 5616 label is not the subject lot.",
+        "No original house permit, foundation-stage date, temporary/final zoning certificate or county original building final/occupancy document found. Auditor yearBuilt 2005 retained as metadata."
+      ],
+      "coverage": "only later work found",
+      "sources": [
+        {
+          "file": "2009253-7553-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AT96XroLt5MXjVr5hBUPmFEQWCA0deLZTUwW1Sw%C3%89PT7yXxc5%C3%89%C3%81UbUqmG5VwDg2CWxKwc%C3%89XdKbEiitpkrXWJubU8%3D/?ViewerMode=PDF",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203006000",
+      "address": "7560 AUGUSTA WOODS TER",
+      "lot": "LOT 5607",
+      "yearBuilt": 2003,
+      "permits": [],
+      "events": [],
+      "notes": [
+        "Assigned files 2023055 (fence and 10 by 12 accessory building) and 2025253 (fence) contain later residential improvements only; no original 2003 residence permit or close-out found.",
+        "Reused Benchmark location exhibit is dated October 19, 2021 and marks EXISTING RESIDENCE. It is not a 2003 foundation/as-built event. Later certificates authorize the fence/accessory work, not original house completion.",
+        "Auditor yearBuilt 2003 is retained as metadata; no exact original construction-start or completion date selected."
+      ],
+      "coverage": "only later work found",
+      "sources": []
+    },
+    {
+      "parcelNo": "31733102046000",
+      "address": "7563 FRASIER RD",
+      "lot": "LOT 3890",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000434",
+          "issuedDate": "2000-06-08",
+          "sourceFile": "2000434-7563-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes single-family residence, lot 3890; Date Issued June 8, 2000. This does not establish physical excavation start."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-06-08",
+          "kind": "permit-issued",
+          "sourceFile": "2000434-7563-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original Romanelli & Hughes single-family residence, lot 3890; Date Issued June 8, 2000. This does not establish physical excavation start.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-26",
+          "kind": "foundation-observed",
+          "sourceFile": "2000434-7563-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Foundation Location Survey dated March 26, 2001 depicts lot 3890/#7563. Fax header March 27 is later transmission.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2001-05-14",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2000434-7563-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Checklist dated May 14, 2001 has landscaping NO and the other five listed site items YES.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-05-31",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000434-7563-frasier-rd.pdf",
+          "page": 2,
+          "detail": "Typed temporary zoning certificate dated May 31, 2001 permits temporary occupancy with landscaping due by August 2001; deadline is not an observation.",
+          "dateEvidence": "typed certificate inspected visually"
+        },
+        {
+          "date": "2001-08-30",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000434-7563-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Township CERTIFICATE OF COMPLIANCE ISSUED stamp on survey reads August 30, 2001. No separate typed final certificate is included; this stamp is documentary final zoning close-out.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "May 30 payment notation on checklist is a TCO fee/payment date; typed temporary certificate is May 31.",
+        "Final COC stamp is distinct from the earlier temporary certificate. No county building final/occupancy approval or exact physical completion/start is established."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000434-7563-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AeLj7qSxAeOK3erUQZ4tzIqodR4LDgkUzN%C3%89N6%C3%89dB88aq9wiBH9udMKCK1Vz8ZagxwM7nDS3W%C3%89n3%C3%814QmLDsFycHc%3D/?ViewerMode=PDF",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203004000",
+      "address": "7566 AUGUSTA WOODS TER",
+      "lot": "LOTS 5605 AND 5606",
+      "yearBuilt": 2002,
+      "permits": [],
+      "events": [],
+      "notes": [
+        "Only indexed records are 2008019 (detached storage garage/accessory building) and 2016137 (roofed patio). They do not establish original 2002 house permit issuance or completion.",
+        "February 1, 2008 GARAGE ADDITION SITE PLAN and its later reuse are proposed later-work plans, not original-home foundation/as-built evidence. No original-house dated events selected.",
+        "This is lot 5605/5606, parcel 31733203004000; do not mix it with 7566 Frasier Road, lot 3878. Auditor yearBuilt 2002 retained as metadata."
+      ],
+      "coverage": "only later work found",
+      "sources": []
+    },
+    {
+      "parcelNo": "31733102034000",
+      "address": "7566 FRASIER RD",
+      "lot": "LOT 3878",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "2000938",
+          "issuedDate": "2000-12-12",
+          "sourceFile": "2000938-7566-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original Romanelli & Hughes residence, lot 3878; Date Issued December 12, 2000. Permit does not identify the first day of work."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-12-12",
+          "kind": "permit-issued",
+          "sourceFile": "2000938-7566-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original Romanelli & Hughes residence, lot 3878; Date Issued December 12, 2000. Permit does not identify the first day of work.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-26",
+          "kind": "foundation-observed",
+          "sourceFile": "2000938-7566-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Foundation Location Survey dated March 26, 2001 depicts lot 3878/#7566. Later fax transmissions do not move this milestone.",
+          "dateEvidence": "typed foundation survey date inspected visually"
+        },
+        {
+          "date": "2001-09-04",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2000938-7566-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Handwritten top note says inspections 9-4-01; form-preparation DATE is August 29, 2001. All six listed site items are YES. Lower note speculates about closing/moving; it is not an actual occupancy record.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-09-06",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000938-7566-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Township final CERTIFICATE OF COMPLIANCE ISSUED stamp reads September 6, 2001, corroborated by COC 9-6-01 annotation on application p1. No separate typed final certificate included.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Excluded June 2001 deck permit 20010586 from original-home chronology. No county original building final/occupancy approval found.",
+        "Property is lot 3878, parcel 31733102034000; distinct from 7566 Augusta Woods Terrace."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000938-7566-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/ASTfdnYmQL3JGLlCZCazGNQezZVqt0ZyD5eSDgn1rvCdbvqPTDvnT1tEGDfwulxz7V40zmXhSSKoLDxrn5m9b2M%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203003000",
+      "address": "7572 AUGUSTA WOODS TER",
+      "lot": "LOT 5604",
+      "yearBuilt": 2015,
+      "permits": [
+        {
+          "number": "2015160",
+          "issuedDate": "2015-08-11",
+          "sourceFile": "2015160-7572-augusta-woods-ter.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original 3 Pillar Homes single-family residence, lot 5604. Date of Action approves August 11, 2015; plot-plan township stamp on p2 agrees. Application signed August 4 and received August 7 are earlier administrative dates, not issued or digging dates."
+        }
+      ],
+      "events": [
+        {
+          "date": "2015-08-11",
+          "kind": "permit-issued",
+          "sourceFile": "2015160-7572-augusta-woods-ter.pdf",
+          "page": 1,
+          "detail": "Original 3 Pillar Homes single-family residence, lot 5604. Date of Action approves August 11, 2015; plot-plan township stamp on p2 agrees. Application signed August 4 and received August 7 are earlier administrative dates, not issued or digging dates.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Original 3-page house packet contains the application/approval, a proposed plot plan and an Auditor vacant-land printout. No foundation observation, original as-built, temporary/final zoning certificate, county building final or original occupancy approval appears. Original completion remains unresolved; no completion event is inferred from yearBuilt 2015.",
+        "The original proposed plot plan is dated May 4, 2015, with June revisions; it certifies preparation from client/engineering information for obtaining a permit, not an actual foundation survey. Revision notes such as moved/revised foundation describe design changes and do not prove physical work.",
+        "Reviewed all pages of later fence file 2016129 and pool file 2019223. They contain later-work approvals, proposed/reused plans and associated correspondence/attachments, but no original-home temporary/final certificate. Their June 9, 2016 fence and August 15, 2019 pool approvals are excluded from house completion.",
+        "Auditor records already label yearBuilt 2015, but a house approved August 11, 2015 must not be animated as demonstrably complete in early 2015. No exact excavation date is inferred from the permit."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2015160-7572-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/Ab%C3%89Rl%C3%89OxH98nrzlLfs3yC1Ys%C3%89z6QM23vspaBlsotaT6bY84HT%C3%897cA3UTCcQiI8lck7F3irwJxbGNquWlq3BTQPc%3D/?ViewerMode=PDF",
+          "pages": 3
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102045000",
+      "address": "7579 FRASIER RD",
+      "lot": "LOT 3889",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000381",
+          "issuedDate": "2000-05-19",
+          "sourceFile": "2000381-7579-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; paper abbreviates the number as 200381. Issuance is authorization, not a physical start date."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-05-19",
+          "kind": "permit-issued",
+          "sourceFile": "2000381-7579-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; paper abbreviates the number as 200381. Issuance is authorization, not a physical start date.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-23",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2000381-7579-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Dated zoning checklist marks landscaping incomplete and identifies the case as T-COC; other listed site requirements are marked yes. Landscaping has overlapping marks, so the typed temporary certificate remains the clearer statement of its unfinished status.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-26",
+          "kind": "as-built-survey",
+          "sourceFile": "2000381-7579-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Bauer, Davidson & Merchant foundation location survey for lot 3889 locates the built foundation/house footprint. Survey date is March 26, 2001, not the fax transmission dates and not OCR misreading 2007.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-05-31",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000381-7579-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Township grants temporary occupancy; landscaping (sod or seed entire lot) remains due by August 2001. This is not a final certificate or evidence that landscaping was completed by the deadline.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "No final zoning certificate, county building final, county occupancy approval, or dated digging/foundation photograph was found in the supplied original file.",
+        "March 30, 2001 closing notation on page 4 is an administrative scheduling note, not a construction-completion finding.",
+        "2018018 is a later deck alteration/redecking file. Its attached 2005 mortgage survey is later evidence of an existing house, not the original completion date."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000381-7579-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AXadDtEA%C3%81hS9whZuGWL2v1lkusvkTh1sack0npuzCfOGmFdJrAyBxq%C3%814Qp7LgMq7IqqmjckBpYDAkD0w7iaxqmA%3D/?ViewerMode=PDF",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203002000",
+      "address": "7582 AUGUSTA WOODS TER",
+      "lot": "LOT 5603",
+      "yearBuilt": 2003,
+      "permits": [
+        {
+          "number": "20030660",
+          "issuedDate": "2003-07-15",
+          "sourceFile": "20030660-7582-augusta-woods-ter.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; issuance does not establish when physical work began."
+        }
+      ],
+      "events": [
+        {
+          "date": "2003-07-15",
+          "kind": "permit-issued",
+          "sourceFile": "20030660-7582-augusta-woods-ter.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; issuance does not establish when physical work began.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-08-06",
+          "kind": "foundation-observed",
+          "sourceFile": "20030660-7582-augusta-woods-ter.pdf",
+          "page": 8,
+          "detail": "Hoy mortgage location survey dated August 6, 2003 depicts a CONCRETE BLOCK FOUNDATION at 7582 on lot 5603. It establishes a foundation by the survey date, not the digging date. Faxed copy is August 25, 2004.",
+          "dateEvidence": "handwritten survey date on original inspected visually"
+        },
+        {
+          "date": "2004-08-27",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20030660-7582-augusta-woods-ter.pdf",
+          "page": 7,
+          "detail": "Date of Inspection is August 27, 2004; checklist preparation DATE is August 25. Address, sidewalks, drains, driveway/parking and landscaping are marked yes, but final as-built requirement says need driveway surveyed in.",
+          "dateEvidence": "handwritten original inspected visually; explicit Date of Inspection"
+        },
+        {
+          "date": "2004-09-08",
+          "kind": "as-built-survey",
+          "sourceFile": "20030660-7582-augusta-woods-ter.pdf",
+          "page": 5,
+          "detail": "Hoy mortgage location survey dated September 8, 2004 shows the two-story stone/stucco house, concrete porch and concrete drive. Fax header February 1, 2005 is transmission, not survey date.",
+          "dateEvidence": "handwritten survey date on original inspected visually"
+        },
+        {
+          "date": "2005-02-03",
+          "kind": "zoning-compliance",
+          "sourceFile": "20030660-7582-augusta-woods-ter.pdf",
+          "page": 3,
+          "detail": "Typed township final Certificate of Compliance grants authority to occupy the premises under permit 20030660. This is zoning approval, not a county structural/code final or an exact physical completion date.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "The typed February 3, 2005 certificate agrees with the handwritten COC 2/3/05 on page 1 and issued stamp on page 5.",
+        "The Auditor yearBuilt 2003 is not the date of final zoning approval; the record contains a 2003 foundation and a 2005 zoning certificate.",
+        "20020061-7582-augusta-woods-ter.pdf is misindexed: page 1 states lot 3879 and an 18 by 12 foot addition, while page 2 explicitly identifies 7582 FRASIER ROAD, lot 3879. It is later work on the Frasier Road property and supplies no original construction date for this Terrace house.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20030660-7582-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/ATaGU3RBFyIycoxlx8zw8SqoEGEdURXUj5uG%C3%89Vr1T2%C3%89aTO1v%C3%81MgMYkFFO88nFIn8qZDNRDlbDg5237YH0pcoaT0%3D/?ViewerMode=PDF",
+          "pages": 11
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102035000",
+      "address": "7582 FRASIER RD",
+      "lot": "LOT 3879",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010004",
+          "issuedDate": "2001-01-05",
+          "sourceFile": "20010004-7582-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; issuance does not establish when physical work began."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-01-05",
+          "kind": "permit-issued",
+          "sourceFile": "20010004-7582-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; issuance does not establish when physical work began.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-22",
+          "kind": "as-built-survey",
+          "sourceFile": "20010004-7582-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Foundation location survey for lot 3879 locates the existing foundation/house footprint; March 22, 2001 is the survey date. March 23 and August 30 fax timestamps are not observation dates.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-09-04",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20010004-7582-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Inspection completion date September 4, 2001; all six site zoning checklist requirements are marked yes. Form preparation DATE is August 31, 2001.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2001-09-06",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010004-7582-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Foundation survey bears a CERTIFICATE OF COMPLIANCE ISSUED stamp annotated 9-6-01; the permit application page 1 independently says COC 9-6-01. No typed final certificate is supplied.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Final zoning date rests on two matching handwritten annotations, not a typed certificate; site checklist inspection date is September 4, two days earlier.",
+        "The lot 3879 2002 addition file is indexed under 7582 Augusta Woods Terrace (20020061). It is subsequent work and is not used as original completion.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010004-7582-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AVN3JpMu%C3%81DM32mBunDTOytx1Cm8jmJe3my%C3%89r8GesUDpbi7u96hnmaxrmdpSWHVF6f%C3%817Li0ELynzX67rhO3llx6I%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102044000",
+      "address": "7595 FRASIER RD",
+      "lot": "LOT 3888",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010408",
+          "issuedDate": "2001-05-03",
+          "sourceFile": "20010408-7595-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; issuance does not establish when physical work began."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-05-03",
+          "kind": "permit-issued",
+          "sourceFile": "20010408-7595-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; issuance does not establish when physical work began.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-04-29",
+          "kind": "as-built-survey",
+          "sourceFile": "20010408-7595-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Bauer, Davidson & Merchant mortgage location survey dated April 29, 2002 shows the existing house footprint, screened porch and concrete drive. April 30 fax header is not the survey date.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2002-05-01",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20010408-7595-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date May 1, 2002; landscaping marked no, other six-item checklist entries yes. Form preparation DATE is April 30, 2002; T-COC requested and later fee paid.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2002-05-15",
+          "kind": "other",
+          "sourceFile": "20010408-7595-frasier-rd.pdf",
+          "page": 7,
+          "detail": "Township violation letter expressly states the home is being used before a Certificate of Compliance, and refers to an April 30 telephone discussion about the temporary-compliance fee. It documents use by this time, not code approval or an exact first occupancy date.",
+          "dateEvidence": "typed dated township letter inspected visually"
+        },
+        {
+          "date": "2002-05-21",
+          "kind": "temporary-compliance",
+          "sourceFile": "20010408-7595-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed temporary certificate grants conditional occupancy; lot landscaping remains to be completed by July 2002. No final certificate in this packet.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "Separate 20020408-7595-frasier-rd.pdf page 1 is a May 17, 2002 T-COC fee/administrative zoning certificate ($25), not a new-house construction permit or a final approval. Typed temporary Certificate of Compliance in the original permit file is dated May 21, 2002 and is preferred for that event.",
+        "The landscaping deadline is not evidence of completion. No final zoning certificate, county building final, county occupancy approval or dated digging observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010408-7595-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AY7J4P%C3%890H6tlBdU1SrYEJgkVpHb2w4UIoeUDnznvhNeV%C3%89ggxs9jJdmNLXLWNNfpQK4xJ0IZB%C3%814TlRc%C3%89m9qAEEjE%3D/?ViewerMode=PDF",
+          "pages": 7
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102036000",
+      "address": "7598 FRASIER RD",
+      "lot": "LOT 3880",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000837",
+          "issuedDate": "2000-10-17",
+          "sourceFile": "2000837-7598-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; paper abbreviates the number as 200837. Issuance does not establish physical work beginning."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-10-17",
+          "kind": "permit-issued",
+          "sourceFile": "2000837-7598-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; paper abbreviates the number as 200837. Issuance does not establish physical work beginning.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-23",
+          "kind": "as-built-survey",
+          "sourceFile": "2000837-7598-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Foundation location survey for lot 3880 is dated March 23, 2001 and locates the built foundation/house footprint. August 30 fax timestamp is later transmission.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-09-04",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2000837-7598-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Inspection completion date September 4, 2001; all six site zoning checklist requirements marked yes. Form DATE is August 31, 2001.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2001-09-06",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000837-7598-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Survey CERTIFICATE OF COMPLIANCE ISSUED stamp is annotated 9-6-01; page 1 also has COC 9-6-01. No typed final certificate supplied.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Final zoning date is supported by two matching handwritten annotations, not a typed certificate.",
+        "2007335 deck/enclosure and 2026223 fence files concern subsequent improvements; their approvals do not date original construction. The deck file includes a later February 7, 2002 mortgage survey.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000837-7598-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AYaO2h695irGh%C3%81aWStgkF8b9XzhPv8WnzAioLExzvNPx%C3%89TFEL3OljK5PBpXgib1MwYArYjxUzKVNNOyP7gsQs9I%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203015000",
+      "address": "7601 AUGUSTA WOODS TER",
+      "lot": "LOT 5616",
+      "yearBuilt": 2003,
+      "permits": [
+        {
+          "number": "20030266",
+          "issuedDate": "2003-04-09",
+          "sourceFile": "2014156-7601-augusta-woods-ter.pdf",
+          "page": 2,
+          "status": "original",
+          "notes": "Original house permit evidence survives only as a zoning-certificate stamp (#20030266 issued 4-9-03) on a proposed house/plot plan copied into the 2014 fence file. New-home application and original compliance packet were not supplied. Issuance is not evidence of a built house or foundation."
+        }
+      ],
+      "events": [
+        {
+          "date": "2003-04-09",
+          "kind": "permit-issued",
+          "sourceFile": "2014156-7601-augusta-woods-ter.pdf",
+          "page": 2,
+          "detail": "Original house permit evidence survives only as a zoning-certificate stamp (#20030266 issued 4-9-03) on a proposed house/plot plan copied into the 2014 fence file. New-home application and original compliance packet were not supplied. Issuance is not evidence of a built house or foundation.",
+          "dateEvidence": "handwritten original inspected visually"
+        }
+      ],
+      "notes": [
+        "Indexed file 2014156 is the July 10, 2014 fence permit, not original house construction. Its page 2 plan bears an older zoning permit stamp dated April 9, 2003; permit number and date were checked visually at enlarged scale.",
+        "The older plan is proposed, with floor/foundation/grade elevations and house roof plan; it is not identified as a foundation or as-built field survey. No physical-stage event is extracted from it.",
+        "No original construction file, final zoning certificate, county building final, county occupancy approval or dated excavation/foundation observation supplied."
+      ],
+      "coverage": "only later work found",
+      "sources": [
+        {
+          "file": "2014156-7601-augusta-woods-ter.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AbKOVEvrfB5YXk%C3%89MEjvDKosVcm9grvJraW7qKGq4MQZ3Tex2Q2o3lGnDAJ0vwzxLQeZYUiVXxdPaurjmYXyMr3c%3D/?ViewerMode=PDF",
+          "pages": 3
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733203001000",
+      "address": "7604 AUGUSTA WOODS TER",
+      "lot": "LOT 5602",
+      "yearBuilt": 2004,
+      "permits": [],
+      "events": [],
+      "notes": [
+        "No files assigned for parcel 31733203001000, lot 5602; original permit, foundation evidence, as-built survey and temporary/final approvals remain unverified. Auditor yearBuilt 2004 is retained as metadata, not converted into an exact construction date."
+      ],
+      "coverage": "no indexed file",
+      "sources": []
+    },
+    {
+      "parcelNo": "31733102043000",
+      "address": "7611 FRASIER RD",
+      "lot": "LOT 3887",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000422",
+          "issuedDate": "2000-06-02",
+          "sourceFile": "2000422-7611-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; paper abbreviates number as 200422. Issuance is authorization, not a physical start date."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-06-02",
+          "kind": "permit-issued",
+          "sourceFile": "2000422-7611-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; paper abbreviates number as 200422. Issuance is authorization, not a physical start date.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-23",
+          "kind": "as-built-survey",
+          "sourceFile": "2000422-7611-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation location survey for lot 3887 is dated March 23, 2001; handwritten note says as-built does not show deck. It locates the existing house/foundation footprint.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-03-27",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "2000422-7611-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Dated zoning checklist marks landscaping no, remaining six-item site requirements yes; T-COC noted. No separate inspection completion date provided.",
+          "dateEvidence": "handwritten original inspected visually; dated checklist"
+        },
+        {
+          "date": "2001-05-03",
+          "kind": "temporary-compliance",
+          "sourceFile": "2000422-7611-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed signed temporary certificate grants conditional occupancy, with landscaping due by July 2001. It does not establish final lot completion.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "No final zoning certificate found in supplied original packet.",
+        "20010114 is a February 2001 deck permit; 2007124 is a 2007 glass/screen enclosure addition. Neither is used as original house-completion evidence.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000422-7611-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AWkAPp0TtSeK2aWlL%C3%89BbT6GBA8HkDq5FcFexFMXGRLzaZgYH1l2GSpi2lzyUcSHsE6B1NmcAU%C3%89P7D6aaU9I6Xps%3D/?ViewerMode=PDF",
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102037000",
+      "address": "7614 FRASIER RD",
+      "lot": "LOT 3881",
+      "yearBuilt": 2000,
+      "permits": [
+        {
+          "number": "2000574",
+          "issuedDate": "2000-07-13",
+          "sourceFile": "2000574-7614-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-home permit dated July 13, 2000. Paper number is 200574 and property address was corrected from 4863 Augusta Woods Ct to 7614 Frasier Rd, with lot 3881 retained. Issuance does not date physical work."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-07-13",
+          "kind": "permit-issued",
+          "sourceFile": "2000574-7614-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-home permit dated July 13, 2000. Paper number is 200574 and property address was corrected from 4863 Augusta Woods Ct to 7614 Frasier Rd, with lot 3881 retained. Issuance does not date physical work.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-02-15",
+          "kind": "as-built-survey",
+          "sourceFile": "2000574-7614-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Myers mortgage location survey dated February 15, 2001 shows an existing two-story stucco/stone house and masonry garage at 7614, lot 3881. Later May fax and June compliance stamp are not the survey date.",
+          "dateEvidence": "typed survey date inspected visually at enlarged scale"
+        },
+        {
+          "date": "2001-05-25",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2000574-7614-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Checklist note explicitly says Inspection 5/25, Curtains up OCCUPIED; all six site requirements marked yes. The form preparation DATE is 5/23/01. A $300 late occupancy fee is recorded.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection note"
+        },
+        {
+          "date": "2001-06-01",
+          "kind": "other",
+          "sourceFile": "2000574-7614-frasier-rd.pdf",
+          "page": 8,
+          "detail": "Builder letter remits $300 penalty for occupancy prior to certificate issuance. This confirms earlier use, not county code approval or exact initial occupancy.",
+          "dateEvidence": "typed dated builder letter inspected visually"
+        },
+        {
+          "date": "2001-06-05",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000574-7614-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed signed final township Certificate of Compliance grants authority to occupy; survey and application annotations agree on June 5, 2001.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "Inspection note gives May 25, 2001, while checklist preparation is May 23; the explicit inspection note is used for the inspection event.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000574-7614-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AeW3CDZlXvcVu72Eu5ANFSPZNKix%C3%894X9iJwqHsBecomAYFbJLjSGH8VmhKkrjJZ6wKQCKlS%C3%81OPXxpQGw2R5of%C3%894%3D/?ViewerMode=PDF",
+          "pages": 8
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102042000",
+      "address": "7627 FRASIER RD",
+      "lot": "LOT 3886",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "2000931",
+          "issuedDate": "2000-12-06",
+          "sourceFile": "2000931-7627-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-home zoning permit; paper abbreviates number as 200931. Issuance does not date excavation."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-12-06",
+          "kind": "permit-issued",
+          "sourceFile": "2000931-7627-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-home zoning permit; paper abbreviates number as 200931. Issuance does not date excavation.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-03-23",
+          "kind": "as-built-survey",
+          "sourceFile": "2000931-7627-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Foundation location survey for lot 3886 dated March 23, 2001 locates built foundation/house footprint; November fax header is later transmission.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-11-30",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2000931-7627-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date November 30, 2001; all six site zoning checklist entries are yes. Form preparation date is November 29; marginal notes include crossed-out inspection/scheduling notes and are not treated as separate reliable approvals.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2001-12-03",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000931-7627-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance grants authority to occupy; page 1 and survey stamp also show December 3, 2001.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000931-7627-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AenhsOs%C3%89tsL2%C3%89MCAsmIX5lXjUCMibCc%C3%89zIv4IUYDdpLVLG%C3%81DBlhQEQGN5nLdzn36%C3%8910FX%C3%89RE5cdUr9AqsIKHOOU%3D/?ViewerMode=PDF",
+          "pages": 7
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102038000",
+      "address": "7628 FRASIER RD",
+      "lot": "LOT 3882",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "20010010",
+          "issuedDate": "2001-01-09",
+          "sourceFile": "20010010-7628-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; issuance does not establish when physical work began."
+        }
+      ],
+      "events": [
+        {
+          "date": "2001-01-09",
+          "kind": "permit-issued",
+          "sourceFile": "20010010-7628-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; issuance does not establish when physical work began.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-12-12",
+          "kind": "as-built-survey",
+          "sourceFile": "20010010-7628-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Bauer, Davidson & Merchant mortgage location survey dated December 12, 2001 shows house, screened porch and concrete drive on lot 3882.",
+          "dateEvidence": "typed survey date inspected visually"
+        },
+        {
+          "date": "2001-12-13",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20010010-7628-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date December 13, 2001; all six printed site items marked yes, but handwritten exception requires trash removal from neighboring lot. Form preparation date is December 12. The exception means full site compliance was not yet unqualified.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2002-01-04",
+          "kind": "other",
+          "sourceFile": "20010010-7628-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Handwritten follow-up says neighboring-lot trash is still in violation 1/4/02. This is an unresolved site-cleanup issue, not a county building inspection.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2002-01-09",
+          "kind": "zoning-compliance",
+          "sourceFile": "20010010-7628-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance grants authority to occupy. Margin still says gravel pile needs to be removed from neighboring lot; preserve this unresolved cleanup caveat rather than infer its completion.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "Final certificate is dated January 9, 2002 and agrees with page 1 and survey stamp; its marginal trash/gravel cleanup note is retained as a caveat.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20010010-7628-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AaPj0xC95r9wWX4TcftkIimiswededcjWp19cgIMBuW6IUVs18%C3%89kutwZYzj8SukHeC5s%C3%89rm8Irh13dF8jSXCUfY%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102039000",
+      "address": "7638 FRASIER RD",
+      "lot": "LOT 3883",
+      "yearBuilt": 2002,
+      "permits": [
+        {
+          "number": "20020709",
+          "issuedDate": "2002-07-16",
+          "sourceFile": "20020709-7638-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; issuance does not establish when physical work began."
+        }
+      ],
+      "events": [
+        {
+          "date": "2002-07-16",
+          "kind": "permit-issued",
+          "sourceFile": "20020709-7638-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; issuance does not establish when physical work began.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-04-24",
+          "kind": "as-built-survey",
+          "sourceFile": "20020709-7638-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Hoy mortgage location survey dated April 24, 2003 shows the two-story brick/stucco home, wood deck and concrete drive on lot 3883. April 24 fax header agrees, but is not the date basis.",
+          "dateEvidence": "handwritten survey date on original inspected visually"
+        },
+        {
+          "date": "2003-05-06",
+          "kind": "zoning-inspection-failed",
+          "sourceFile": "20020709-7638-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date May 6, 2003; landscaping marked no. Driveway entry includes an initial no/short note and a later yes/OK correction, but landscaping remains incomplete and T-COC is recorded. Form preparation date is April 30.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2003-05-09",
+          "kind": "temporary-compliance",
+          "sourceFile": "20020709-7638-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed temporary Certificate of Compliance grants conditional occupancy; landscaping required by June 30, 2003. It is not a final approval.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "Catalog decision date November 19, 2012 is inconsistent with the original permit and temporary certificate. Original visually read permit is July 16, 2002 and typed temporary compliance May 9, 2003; the catalog date is not used as construction evidence.",
+        "No final zoning certificate found; June 30 landscaping deadline does not establish actual completion.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20020709-7638-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/Ab8L6EpRpbAeGhGzvLUG8U2FjAEQ%C3%89riUN%C3%81WL1f1k%C3%81PCSqd4q8BpPw3dE1xrS8eMxCLGnrx%C3%89ANZtk%C3%895cSsb38rS4%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102041000",
+      "address": "7639 FRASIER RD",
+      "lot": "LOT 3885",
+      "yearBuilt": 2001,
+      "permits": [
+        {
+          "number": "2000946",
+          "issuedDate": "2000-12-15",
+          "sourceFile": "2000946-7639-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-home zoning permit; paper abbreviates number as 200946. Address includes lot 3885 / 7639 Frasier Road. Permit issuance does not date physical work."
+        }
+      ],
+      "events": [
+        {
+          "date": "2000-12-15",
+          "kind": "permit-issued",
+          "sourceFile": "2000946-7639-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-home zoning permit; paper abbreviates number as 200946. Address includes lot 3885 / 7639 Frasier Road. Permit issuance does not date physical work.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2001-07-12",
+          "kind": "as-built-survey",
+          "sourceFile": "2000946-7639-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Hoy mortgage location survey dated July 12, 2001 shows a two-story brick/frame house and concrete drive on lot 3885. July 16 and August 22 fax timestamps are later transmissions.",
+          "dateEvidence": "handwritten survey date on original inspected visually at enlarged scale"
+        },
+        {
+          "date": "2001-08-24",
+          "kind": "zoning-compliance",
+          "sourceFile": "2000946-7639-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance grants authority to occupy; page 1 and survey stamp agree on August 24, 2001.",
+          "dateEvidence": "typed certificate"
+        },
+        {
+          "date": "2001-08-24",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "2000946-7639-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date August 24, 2001; all six site zoning checklist requirements yes. Form preparation date is August 22 and Closing Friday is a scheduling annotation.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        }
+      ],
+      "notes": [
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "2000946-7639-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/AWQBrPDsvZD5Hfug%C3%81i4O0JsoWpeuU5GxSmpt%C3%89rXW2%C3%89xFpue9i5c%C3%89%C3%81cO2lpyVr4KYXpmYDzx8lG2ySyC%C3%81olKcxy0%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    },
+    {
+      "parcelNo": "31733102040000",
+      "address": "7646 FRASIER RD",
+      "lot": "LOT 3884",
+      "yearBuilt": 2002,
+      "permits": [
+        {
+          "number": "20020845",
+          "issuedDate": "2002-08-20",
+          "sourceFile": "20020845-7646-frasier-rd.pdf",
+          "page": 1,
+          "status": "original",
+          "notes": "Original new-house zoning permit; issuance does not establish when physical work began."
+        }
+      ],
+      "events": [
+        {
+          "date": "2002-08-20",
+          "kind": "permit-issued",
+          "sourceFile": "20020845-7646-frasier-rd.pdf",
+          "page": 1,
+          "detail": "Original new-house zoning permit; issuance does not establish when physical work began.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-04-24",
+          "kind": "as-built-survey",
+          "sourceFile": "20020845-7646-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Hoy mortgage location survey initial date April 24, 2003; the retained sheet is revised July 9, 2003 and shows house, garage and concrete drive. This supports an existing house at the initial survey but does not establish that every detail on the revised drawing existed April 24.",
+          "dateEvidence": "handwritten survey date on original inspected visually"
+        },
+        {
+          "date": "2003-07-09",
+          "kind": "other",
+          "sourceFile": "20020845-7646-frasier-rd.pdf",
+          "page": 5,
+          "detail": "Mortgage location survey bears REV. 7-9-03. This is a drawing-revision date; no separate field visit or exact physical completion is inferred.",
+          "dateEvidence": "handwritten original inspected visually"
+        },
+        {
+          "date": "2003-07-09",
+          "kind": "zoning-inspection-passed",
+          "sourceFile": "20020845-7646-frasier-rd.pdf",
+          "page": 4,
+          "detail": "Inspection completion date July 9, 2003; all six township site zoning checklist requirements are marked yes with OK. Preparation date is the same day.",
+          "dateEvidence": "handwritten original inspected visually; explicit inspection completion date"
+        },
+        {
+          "date": "2003-07-14",
+          "kind": "zoning-compliance",
+          "sourceFile": "20020845-7646-frasier-rd.pdf",
+          "page": 3,
+          "detail": "Typed final township Certificate of Compliance grants authority to occupy; page 1 and survey stamp agree on July 14, 2003.",
+          "dateEvidence": "typed certificate"
+        }
+      ],
+      "notes": [
+        "2020158 deck and 2026261 pool/fence files concern later improvements and supply no original house completion date.",
+        "No county building final, county occupancy approval or dated excavation observation found."
+      ],
+      "coverage": "original construction file reviewed",
+      "sources": [
+        {
+          "file": "20020845-7646-frasier-rd.pdf",
+          "url": "https://publicaccess.co.delaware.oh.us/genoarecords/api/Document/Afwl0REgfrojMWOqayQiI3CyZVcM%C3%89b17KCc7GhAlTuUPxvfv4NUhAD4D%C3%81q6AFnYa6mT48WBtD5hrxxdHCzDNXQA%3D/?ViewerMode=PDF",
+          "pages": 5
+        }
+      ]
+    }
+  ]
+}

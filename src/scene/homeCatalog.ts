@@ -7,8 +7,6 @@ import { FACADE_SIDES, paintFacadePhoto, type FacadeFace } from "./facadeWrap";
 export interface HomeStyleProfile {
   streetNumber: string;
   streetMatch: "AUGUSTA WOODS CT" | "AUGUSTA WOODS TER";
-  /** Fractional offset within Auditor yearBuilt so same-year neighbors stagger naturally */
-  completionOffsetYears: number;
   /** Predominant siding color, sampled from the home's elevation photo */
   wallRgb: [number, number, number];
   roofRgb: [number, number, number];
@@ -26,7 +24,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4802",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.22,
     wallRgb: [192, 183, 166],
     roofRgb: [84, 72, 66],
     trimHex: "#d8ccbb",
@@ -34,7 +31,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4832",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.15,
     wallRgb: [207, 179, 129],
     roofRgb: [53, 43, 37],
     trimHex: "#f5f1e8",
@@ -42,7 +38,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4858",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.56,
     wallRgb: [195, 187, 170],
     roofRgb: [35, 38, 43],
     trimHex: "#f0ece2",
@@ -50,7 +45,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4863",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.1,
     wallRgb: [189, 158, 133],
     roofRgb: [86, 70, 56],
     trimHex: "#f2ece0",
@@ -58,7 +52,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4882",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.08,
     wallRgb: [114, 85, 79],
     roofRgb: [70, 59, 54],
     trimHex: "#f3efe6",
@@ -66,7 +59,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4889",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.34,
     wallRgb: [211, 201, 174],
     roofRgb: [102, 84, 66],
     trimHex: "#ede7d9",
@@ -74,7 +66,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4900",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.48,
     wallRgb: [144, 142, 141],
     roofRgb: [39, 41, 46],
     trimHex: "#e8e3d6",
@@ -82,7 +73,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4907",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.46,
     wallRgb: [200, 187, 167],
     roofRgb: [90, 76, 62],
     trimHex: "#d8ccb8",
@@ -90,7 +80,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "4918",
     streetMatch: "AUGUSTA WOODS CT",
-    completionOffsetYears: 0.62,
     wallRgb: [214, 187, 149],
     roofRgb: [89, 73, 59],
     trimHex: "#eee8da",
@@ -100,7 +89,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7475",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.1,
     wallRgb: [212, 212, 212],
     roofRgb: [94, 82, 68],
     trimHex: "#f2efe7",
@@ -108,7 +96,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7479",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.16,
     wallRgb: [184, 172, 161],
     roofRgb: [46, 50, 56],
     trimHex: "#ebe6da",
@@ -116,7 +103,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7482",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.84,
     wallRgb: [214, 202, 186],
     roofRgb: [101, 83, 66],
     trimHex: "#f1ece0",
@@ -124,7 +110,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7483",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.28,
     wallRgb: [169, 151, 144],
     roofRgb: [63, 50, 44],
     trimHex: "#dfd3b9",
@@ -132,7 +117,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7504",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0,
     wallRgb: [112, 122, 126],
     roofRgb: [38, 42, 48],
     trimHex: "#f2efe8",
@@ -140,7 +124,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7528",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0,
     wallRgb: [167, 156, 139],
     roofRgb: [87, 79, 69],
     trimHex: "#d8ceb8",
@@ -148,7 +131,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7553",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.82,
     wallRgb: [198, 155, 116],
     roofRgb: [74, 63, 53],
     trimHex: "#f0eae0",
@@ -156,7 +138,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7560",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.48,
     wallRgb: [189, 171, 165],
     roofRgb: [62, 50, 43],
     trimHex: "#e8e0d2",
@@ -164,7 +145,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7566",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.62,
     wallRgb: [223, 224, 201],
     roofRgb: [39, 44, 51],
     trimHex: "#f7f6f2",
@@ -172,7 +152,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7572",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0,
     wallRgb: [226, 229, 231],
     roofRgb: [44, 51, 60],
     trimHex: "#ffffff",
@@ -180,7 +159,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7582",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.68,
     wallRgb: [163, 150, 144],
     roofRgb: [91, 74, 58],
     trimHex: "#e6dcc8",
@@ -188,7 +166,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7601",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.86,
     wallRgb: [217, 199, 173],
     roofRgb: [94, 71, 56],
     trimHex: "#f2eee6",
@@ -196,7 +173,6 @@ export const AUGUSTA_WOODS_CT_TER_CATALOG: ReadonlyArray<HomeStyleProfile> = [
   {
     streetNumber: "7604",
     streetMatch: "AUGUSTA WOODS TER",
-    completionOffsetYears: 0.78,
     wallRgb: [163, 152, 142],
     roofRgb: [93, 75, 60],
     trimHex: "#eee9dd",

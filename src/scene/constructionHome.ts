@@ -1,4 +1,5 @@
 import * as THREE from "three/webgpu";
+import { constructionProgressAtYear, getConstructionTiming } from "../data/constructionTiming";
 import type { ElevationManifestEntry } from "../data/elevationsLoader";
 import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import type { ConstructionFleetPool } from "./constructionFleet";
@@ -15,8 +16,7 @@ import {
 import { standing01 } from "./preDevelopment";
 import type { LotExcavationState } from "./terrain";
 import {
-  DEFAULT_BUILD_DURATION_YEARS,
-  describeNineMonthBuildStage,
+  describeConstructionStage,
   type ConstructionStageSummary,
 } from "./timeline";
 
@@ -634,7 +634,7 @@ function createHouseRoofBadgeTexture(streetNumber: string): THREE.CanvasTexture 
 }
 
 /**
- * Create a complete, flush multi-stage 9-month construction & elevation-textured
+ * Create a complete, flush multi-stage construction & elevation-textured
  * residence rig for any home on Augusta Woods Ct or Augusta Woods Ter.
  */
 export function createNeighborhoodHomeRig(
@@ -647,9 +647,8 @@ export function createNeighborhoodHomeRig(
   const [cx, cz] = building.centroidXZ;
   const baseY = building.baseElevation;
   const isLegacyPre1990 = building.yearBuilt < 1990;
-  const effectiveYearBuilt = isLegacyPre1990
-    ? building.yearBuilt
-    : building.yearBuilt + profile.completionOffsetYears;
+  const timing = getConstructionTiming(building);
+  const effectiveYearBuilt = timing.endYear;
 
   const normalized = normalizeFootprintRing(building.ring, cx, cz);
   const cleanPts = cleanPolygonRing(normalized);
@@ -1313,9 +1312,8 @@ export function createNeighborhoodHomeRig(
       };
     }
 
-    const stage = describeNineMonthBuildStage(year, effectiveYearBuilt);
-    const buildStart = effectiveYearBuilt - DEFAULT_BUILD_DURATION_YEARS;
-    const p = (year - buildStart) / DEFAULT_BUILD_DURATION_YEARS;
+    const p = constructionProgressAtYear(year, timing);
+    const stage = describeConstructionStage(p);
 
     if (p < 0) {
       root.visible = false;
@@ -1499,7 +1497,7 @@ export function createNeighborhoodHomeRig(
     }
 
     return {
-      isBuilt: year >= effectiveYearBuilt,
+      isBuilt: stage.completed,
       excavation: {
         id: building.id,
         pitRingWorldXZ,
