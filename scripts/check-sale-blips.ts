@@ -1,5 +1,6 @@
 // Self-check for the gold $ shown when a lot or home sells: bun scripts/check-sale-blips.ts
 import assert from "node:assert/strict";
+import { ERA_CHAPTERS } from "../src/data/milestones";
 import { createDemSampler, joinBuildingsWithParcelsAndAddresses } from "../src/data/spatialLoader";
 import { crossedSales, planSaleBlips } from "../src/scene/saleBlips";
 import { TWO_WEEKS_YEARS } from "../src/scene/timeline";
@@ -39,5 +40,11 @@ assert.equal(hits(at - TWO_WEEKS_YEARS / 2, at), 1);
 assert.equal(hits(at, at + TWO_WEEKS_YEARS / 2), 0);
 assert.equal(hits(at + TWO_WEEKS_YEARS / 2, at - TWO_WEEKS_YEARS / 2), 0);
 assert.equal(hits(at - 2, at + 1), 0);
+
+// On the forward jump, 7553's marker must appear when the camera reaches the vacant lot.
+const sale7553 = ERA_CHAPTERS.find(ch => ch.id === "last-phase2-lot")!.minYear;
+const approach = sale7553 - TWO_WEEKS_YEARS / 10;
+assert.deepEqual(crossedSales(sales, approach, sale7553).map(s => s.parcelNo), ["31733203014000"]);
+assert.deepEqual(crossedSales(sales, approach, sale7553, true), [], "Skip sales en route to another card");
 
 console.log("sale blips ok");

@@ -5,6 +5,7 @@ import type { JoinedBuilding, SpatialDataset } from "../types/spatial";
 import {
   createTimelineCameraSpline,
   TIMELINE_CAMERA_WAYPOINTS,
+  type MilestoneFlight,
   type TimelineCameraSpline,
 } from "./cameraPath";
 import { dampCameraVector, type CameraViewport } from "./cameraFraming";
@@ -48,7 +49,8 @@ export interface AppCallbacks {
   onYearUpdated?: (
     year: number,
     augustaWoodsBuiltCount: number,
-    segment: TimelineSegment
+    segment: TimelineSegment,
+    cardYear: number | null
   ) => void;
   onFpsUpdated?: (fps: number) => void;
   onBuildingHovered?: (building: JoinedBuilding | null) => void;
@@ -70,6 +72,7 @@ export class AugustaWoodsApp {
   private labelsRig: LabelsOverlayRig | null = null;
   private saleBlips: SaleBlipsRig | null = null;
   private cameraSpline!: TimelineCameraSpline;
+  private milestoneFlight: MilestoneFlight | null = null;
 
   private targetYear = TIMELINE_START_YEAR;
   private displayYear = TIMELINE_START_YEAR;
@@ -272,11 +275,22 @@ export class AugustaWoodsApp {
   }
 
   setYear(year: number, immediate = false): void {
+    this.milestoneFlight = null;
     const clamped = clampYear(year);
     this.targetYear = clamped;
     if (immediate) {
       this.displayYear = clamped;
     }
+  }
+
+  jumpToMilestone(year: number): void {
+    this.setYear(year);
+    if (this.isOrbitMode) return;
+    this.milestoneFlight = this.cameraSpline.createMilestoneFlight(
+      this.displayYear, this.targetYear, this.elapsedSec, this.camera.position, this.activeCamTarget
+    );
+    this.cameraVelocity.set(0, 0, 0);
+    this.cameraTargetVelocity.set(0, 0, 0);
   }
 
   stepTimeline(deltaSteps: number): { stepIndex: number; year: number } {
@@ -289,6 +303,7 @@ export class AugustaWoodsApp {
   }
 
   setPlaying(playing: boolean): void {
+    if (playing) this.milestoneFlight = null;
     this.isPlaying = playing;
   }
 
@@ -297,6 +312,7 @@ export class AugustaWoodsApp {
   }
 
   setOrbitMode(enabled: boolean): void {
+    if (enabled) this.milestoneFlight = null;
     this.isOrbitMode = enabled;
     this.controls.enabled = enabled;
     // OrbitControls sets touch-action: none even when disabled. Let swipes scroll the story.
@@ -348,7 +364,7 @@ export class AugustaWoodsApp {
     }
   }
 
-  private applyYear(year: number): void {
+  private applyYear(year: number, cardYear: number | null = year): void {
     this.terrainRig.updateYear(year);
     const res = this.gisRig.updateYear(year, this.elapsedSec);
     this.terrainRig.setLotExcavationStates(res.excavationStates);
@@ -360,7 +376,8 @@ export class AugustaWoodsApp {
     this.callbacks.onYearUpdated?.(
       year,
       res.augustaWoodsBuiltCount,
-      getSegmentForYear(year)
+      getSegmentForYear(year),
+      cardYear
     );
   }
 
@@ -409,8 +426,14 @@ export class AugustaWoodsApp {
       );
     }
 
-    // Ease in steps rather than years, which change pace ~13x where quiet and build eras meet
-    if (this.displayYear !== this.targetYear) {
+    const flight = this.milestoneFlight?.(
+      this.elapsedSec, this.camera.position, this.activeCamTarget, this.cameraViewport
+    );
+    if (flight) {
+      this.displayYear = flight.year;
+      if (this.displayYear === this.targetYear) this.milestoneFlight = null;
+    } else if (this.displayYear !== this.targetYear) {
+      // Ease in steps rather than years, which change pace ~13x where quiet and build eras meet
       const step = yearToStepIndexFloat(this.displayYear);
       const diff = yearToStepIndexFloat(this.targetYear) - step;
       const rate = Math.abs(diff) <= 4 ? 7.0 : 9.5;
@@ -423,7 +446,7 @@ export class AugustaWoodsApp {
     // Always apply the final date, so a stop exactly on a milestone opens its card
     const arrived = this.displayYear === this.targetYear && this.displayYear !== this.lastAppliedYear;
     if (arrived || Math.abs(this.displayYear - this.lastAppliedYear) > 0.0005) {
-      this.applyYear(this.displayYear);
+      this.applyYear(this.displayYear, flight?.cardYear);
     } else if (getSegmentForYear(this.displayYear).isBuildPeriod) {
       // Keep active construction vehicles, backhoes, mixers & framing crews smoothly animated
       const live = this.gisRig.updateLiveBuilds(this.displayYear, this.elapsedSec);
@@ -434,9 +457,11 @@ export class AugustaWoodsApp {
       this.controls.update();
       this.activeCamTarget.copy(this.controls.target);
     } else {
-      this.updateCameraGoalForFrame();
-      dampCameraVector(this.camera.position, this.cameraVelocity, this.desiredCamPos, dt);
-      dampCameraVector(this.activeCamTarget, this.cameraTargetVelocity, this.desiredCamTarget, dt);
+      if (!flight) {
+        this.updateCameraGoalForFrame();
+        dampCameraVector(this.camera.position, this.cameraVelocity, this.desiredCamPos, dt);
+        dampCameraVector(this.activeCamTarget, this.cameraTargetVelocity, this.desiredCamTarget, dt);
+      }
       this.camera.lookAt(this.activeCamTarget);
     }
 
@@ -465,7 +490,7 @@ export class AugustaWoodsApp {
       const w = this.container.clientWidth || window.innerWidth;
       const h = this.container.clientHeight || window.innerHeight;
       this.labelsRig.update(this.camera, w, h, this.displayYear);
-      this.saleBlips?.update(this.camera, w, h, this.displayYear);
+      this.saleBlips?.update(this.camera, w, h, this.displayYear, this.milestoneFlight !== null);
     }
 
     this.rafFrames++;

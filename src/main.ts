@@ -195,7 +195,8 @@ async function bootstrap(): Promise<void> {
       onYearUpdated: (
         year,
         builtCount,
-        segment: TimelineSegment
+        segment: TimelineSegment,
+        cardYear
       ) => {
         currentTimelineYear = year;
         hudYear.textContent = formatTimelineDate(year);
@@ -212,7 +213,7 @@ async function bootstrap(): Promise<void> {
         if (hoveredBuilding) {
           renderInspector(hoveredBuilding);
         }
-        updateNarrativeForYear(year);
+        if (cardYear !== null) updateNarrativeForYear(cardYear);
         updateMilestoneNav(app.getTargetYear());
       },
       onFpsUpdated: (fps) => {
@@ -249,11 +250,6 @@ async function bootstrap(): Promise<void> {
     );
     syncedScrollY = targetScrollY;
     window.scrollTo({ top: targetScrollY, behavior: "instant" as ScrollBehavior });
-  };
-
-  const setTimelineYear = (year: number): void => {
-    app.setYear(year);
-    syncScrollToProgress(yearToProgress(year));
   };
 
   const stopPlayback = (): void => {
@@ -373,7 +369,8 @@ async function bootstrap(): Promise<void> {
 
   const jumpTo = (year: number): void => {
     stopPlayback();
-    setTimelineYear(year);
+    app.jumpToMilestone(year);
+    syncScrollToProgress(yearToProgress(year));
   };
 
   for (const [btn, delta] of [[milestonePrevBtn, -1], [milestoneNextBtn, 1]] as const) {

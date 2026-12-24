@@ -1,5 +1,5 @@
 import * as THREE from "three/webgpu";
-import { constructionProgressAtYear, getConstructionTiming } from "../data/constructionTiming";
+import { constructionDateToYear, constructionProgressAtYear, getConstructionTiming } from "../data/constructionTiming";
 import type { JoinedBuilding } from "../types/spatial";
 import { yearToStepIndexFloat } from "./timeline";
 
@@ -33,7 +33,9 @@ export function planSaleBlips(buildings: JoinedBuilding[]): SaleBlip[] {
     .flatMap((b) =>
       b.ownershipHistory
         .filter((t) => t.amount > 0 && t.date >= FIRST_LOT_SALE)
-        .map(({ date, year }) => {
+        .map(({ date }) => {
+          // The stored fractional year is rounded and can fall just after a card's exact date.
+          const year = constructionDateToYear(date);
           // Roof trusses are up at 0.7 of the build
           const aboveRoof = constructionProgressAtYear(year, getConstructionTiming(b)) >= 0.7;
           const [x, z] = b.centroidXZ;
@@ -45,14 +47,14 @@ export function planSaleBlips(buildings: JoinedBuilding[]): SaleBlip[] {
 }
 
 /** Sales passed while time runs forward from one frame to the next. */
-export function crossedSales(sales: SaleBlip[], fromYear: number, toYear: number): SaleBlip[] {
-  if (toYear <= fromYear) return [];
+export function crossedSales(sales: SaleBlip[], fromYear: number, toYear: number, inTransit = false): SaleBlip[] {
+  if (inTransit || toYear <= fromYear) return [];
   if (yearToStepIndexFloat(toYear) - yearToStepIndexFloat(fromYear) > MAX_STEPS_PER_FRAME) return [];
   return sales.filter((s) => s.year > fromYear && s.year <= toYear);
 }
 
 export interface SaleBlipsRig {
-  update: (camera: THREE.PerspectiveCamera, width: number, height: number, year: number) => void;
+  update: (camera: THREE.PerspectiveCamera, width: number, height: number, year: number, inTransit: boolean) => void;
 }
 
 /** Pops a small gold $ over each lot or home as the timeline passes its sale. */
@@ -63,8 +65,8 @@ export function createSaleBlipsRig(container: HTMLElement, buildings: JoinedBuil
   let lastYear = Infinity;
 
   return {
-    update: (camera, width, height, year) => {
-      for (const sale of crossedSales(sales, lastYear, year)) {
+    update: (camera, width, height, year, inTransit) => {
+      for (const sale of crossedSales(sales, lastYear, year, inTransit)) {
         const el = document.createElement("div");
         el.className = "sale-blip";
         const icon = document.createElement("span");
