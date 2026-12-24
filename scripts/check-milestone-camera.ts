@@ -4,16 +4,18 @@ import { readFileSync } from "node:fs";
 import * as THREE from "three/webgpu";
 import { constructionDateToYear, getConstructionTiming } from "../src/data/constructionTiming";
 import { ERA_CHAPTERS } from "../src/data/milestones";
-import { createDemSampler, joinBuildingsWithParcelsAndAddresses } from "../src/data/spatialLoader";
-import { MILESTONE_REGION_BOUNDS, dampCameraVector, type CameraViewport } from "../src/scene/cameraFraming";
+import { createDemSampler, extractOuterRings, joinBuildingsWithParcelsAndAddresses } from "../src/data/spatialLoader";
+import { MILESTONE_FOCUS_STEPS, MILESTONE_REGION_BOUNDS, dampCameraVector, type CameraViewport } from "../src/scene/cameraFraming";
 import { createTimelineCameraSpline } from "../src/scene/cameraPath";
 import { PLAYBACK_SECONDS_PER_STEP, TIMELINE_END_YEAR, TOTAL_TIMELINE_STEPS, stepIndexToYear, yearToStepIndexFloat } from "../src/scene/timeline";
+import type { GeoJsonFeatureCollection, ParcelProperties } from "../src/types/spatial";
 
 const load = (file: string) => JSON.parse(readFileSync(new URL(`../data/processed/${file}`, import.meta.url), "utf8"));
 const heights = readFileSync(new URL("../data/processed/dem_heightmap_f32.bin", import.meta.url));
 const dem = createDemSampler(load("subdivision-manifest.json"), new Float32Array(heights.buffer, heights.byteOffset, heights.length / 4));
+const parcels: GeoJsonFeatureCollection<ParcelProperties> = load("parcels_meters.geojson");
 const buildings = joinBuildingsWithParcelsAndAddresses(load("buildings_meters.geojson"),
-  load("parcels_meters.geojson"), load("addresses_meters.geojson"), dem, {});
+  parcels, load("addresses_meters.geojson"), dem, {});
 const spline = createTimelineCameraSpline(dem, buildings);
 const homes = buildings.filter(b => b.isAugustaWoods).map(b => ({ b, timing: getConstructionTiming(b) }));
 assert.equal(new Set(homes.map(h => h.b.parcelNo)).size, 44, "Camera covers all residential parcels, including Frasier Road");
@@ -65,6 +67,13 @@ const focusCenter = (id: string) => {
   const points = focusPoints(id);
   return points.reduce((v, p) => v.add(p), new THREE.Vector3()).divideScalar(points.length);
 };
+// 7553 was still vacant. Check the actual lot at grade, independently of the card's focus setting.
+const lot7553 = parcels.features.find(({ properties }) => properties.ADDR1 === "7553 AUGUSTA WOODS TER");
+assert.ok(lot7553);
+const boundary7553 = extractOuterRings(lot7553.geometry).flat().map(([x, z]) =>
+  new THREE.Vector3(x, dem.sampleRelativeY(x, z), z));
+assert.ok(boundary7553.length > 0);
+const saleStep = yearToStepIndexFloat(chapter("last-phase2-lot").minYear);
 const metrics: Array<Record<string, string | number>> = [];
 let projectionChecks = 0;
 for (const viewport of viewports) {
@@ -83,6 +92,42 @@ for (const viewport of viewports) {
     assert.ok(position.distanceTo(target) < 2200, `${viewport.name}: too far to read at ${year}`);
   }
   assert.ok(shown / underway > 0.78, `${viewport.name}: only ${shown / underway} of active homes in view`);
+  for (let offset = 0; offset <= MILESTONE_FOCUS_STEPS; offset += 0.25) {
+    spline.evaluate(stepIndexToYear(saleStep + offset), 47, position, target, options);
+    aim(position, target);
+    const lot = boundary7553.map(project);
+    assert.ok(lot.every(inView), `${viewport.name}: 7553 lot clipped at +${offset} steps`);
+    const center = new THREE.Box3().setFromPoints(lot).getCenter(new THREE.Vector3());
+    assert.ok(Math.abs(center.x) < 0.4 && Math.abs(center.y) < 0.4, `${viewport.name}: 7553 off center`);
+  }
+  // Exercise every arrow in both directions, writing into the same vectors the flight starts from.
+  for (const [i, from] of ERA_CHAPTERS.entries()) for (const to of [ERA_CHAPTERS[i - 1], ERA_CHAPTERS[i + 1]]) {
+    if (!to) continue;
+    const route = `${viewport.name}: ${from.id} to ${to.id}`;
+    spline.evaluate(from.minYear, 0, position, target, options);
+    const flight = spline.createMilestoneFlight(from.minYear, to.minYear, 0, position, target);
+    const neighborhood = from.focus.region === "neighborhood" && to.focus.region === "neighborhood"
+      ? focusPoints(from.id) : null;
+    const crossesMap = [from.id, to.id].includes("last-phase2-lot") && [from.id, to.id].includes("frasier-buildout");
+    for (let frame = 0; frame <= 60; frame++) {
+      const { year, cardYear } = flight(frame / 60, position, target, options);
+      if (frame === 15) assert.equal(cardYear, null, `${route} changed cards before leaving`);
+      if (frame === 45) assert.equal(cardYear, to.minYear, `${route} kept the old card too long`);
+      if (frame === 60) assert.equal(year, to.minYear, `${route} missed the date`);
+      if (neighborhood) {
+        aim(position, target);
+        assert.ok(neighborhood.every(p => inView(project(p))), `${route} lost the neighborhood during the jump`);
+      }
+      if (crossesMap && frame === 30) {
+        aim(position, target);
+        assert.ok([...boundary7553, ...focusPoints("frasier-buildout")].every(p => inView(project(p))),
+          `${route} should show both sales as the card changes`);
+      }
+    }
+    const endPos = position.clone(), endTarget = target.clone();
+    spline.evaluate(to.minYear, 1, position, target, options);
+    assert.ok(position.equals(endPos) && target.equals(endTarget), `${route} missed the destination view`);
+  }
   // Each card must open on its actual parcel/region, before the next card takes over.
   for (const [i, ch] of ERA_CHAPTERS.entries()) {
     const start = yearToStepIndexFloat(ch.minYear);

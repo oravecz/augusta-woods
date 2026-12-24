@@ -263,6 +263,11 @@ function evalHermite(
   return out;
 }
 
+/** A null cardYear keeps the visible card, including when a second click interrupts the flight. */
+export type MilestoneFlight = (
+  elapsedSec: number, outPos: THREE.Vector3, outTarget: THREE.Vector3, viewport: CameraViewport
+) => { year: number; cardYear: number | null };
+
 export interface TimelineCameraSpline {
   evaluate: (
     year: number,
@@ -271,6 +276,9 @@ export interface TimelineCameraSpline {
     outTarget: THREE.Vector3,
     viewport?: CameraViewport
   ) => void;
+  createMilestoneFlight: (
+    fromYear: number, toYear: number, startTime: number, fromPos: THREE.Vector3, fromTarget: THREE.Vector3
+  ) => MilestoneFlight;
 }
 
 export function createTimelineCameraSpline(
@@ -428,5 +436,39 @@ export function createTimelineCameraSpline(
     clampAboveTerrain(outPos);
   };
 
-  return { evaluate };
+  // The arrows can skip years of close-ups between two wide shots. Fly from the
+  // visible pose (even mid-jump) to the destination framing in one second.
+  const createMilestoneFlight: TimelineCameraSpline["createMilestoneFlight"] =
+    (fromYear, toYear, startTime, fromPos, fromTarget) => {
+      const fromStep = yearToStepIndexFloat(fromYear), toStep = yearToStepIndexFloat(toYear);
+      const origin = fromTarget.clone();
+      const start = new THREE.Spherical().setFromVector3(fromPos.clone().sub(origin));
+      const orbit = new THREE.Spherical();
+      return (elapsedSec, outPos, outTarget, viewport) => {
+        const t = THREE.MathUtils.smoothstep(elapsedSec - startTime, 0, 1);
+        evaluate(toYear, elapsedSec, outPos, outTarget, viewport);
+        if (t === 1) return { year: toYear, cardYear: toYear };
+
+        // Interpolating world positions cuts inside the orbit and zooms in during a turn.
+        orbit.setFromVector3(outPos.sub(outTarget));
+        const turn = orbit.theta - start.theta;
+        orbit.theta = start.theta + t * Math.atan2(Math.sin(turn), Math.cos(turn));
+        orbit.phi = THREE.MathUtils.lerp(start.phi, orbit.phi, t);
+        // Rise over long pans such as 7553 to Frasier Rd. Two neighborhood
+        // views already span the trip, so they need no extra zoom.
+        const halfFov = THREE.MathUtils.degToRad(viewport.verticalFov ?? 42) / 2;
+        const spanDistance = origin.distanceTo(outTarget) / (2 * Math.tan(halfFov));
+        const lift = Math.max(0, spanDistance - Math.max(start.radius, orbit.radius));
+        orbit.radius = start.radius * (orbit.radius / start.radius) ** t + 4 * t * (1 - t) * lift;
+        outTarget.lerpVectors(origin, outTarget, t);
+        outPos.setFromSpherical(orbit).add(outTarget);
+        clampAboveTerrain(outPos);
+        return {
+          year: stepIndexToYear(THREE.MathUtils.lerp(fromStep, toStep, t)),
+          cardYear: t < 0.5 ? null : toYear,
+        };
+      };
+    };
+
+  return { evaluate, createMilestoneFlight };
 }
